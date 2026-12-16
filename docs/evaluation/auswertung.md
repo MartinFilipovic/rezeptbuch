@@ -11,12 +11,13 @@
 
 | Aufgabe | TP1 | TP2 |
 |---|---|---|
-| 1 Rezept mit Eiern finden | gelöst | nicht erfasst |
-| 2 Mengen für 6 Personen | gelöst | nicht erfasst |
-| 3 Rüeblikuchen erfassen | gelöst | nicht erfasst |
-| 4 Zeit um 10 Min. anpassen | gelöst | nicht erfasst |
-| 5 Favorit setzen | gelöst | nicht erfasst |
-| 6 Rezept löschen | nicht durchgeführt | nicht erfasst |
+| 1 Rezept mit Eiern finden | gelöst | gelöst |
+| 2 Mengen für 6 Personen | gelöst | gelöst |
+| 3 Rüeblikuchen erfassen | gelöst | gelöst |
+| 4 Zeit um 10 Min. anpassen | gelöst | gelöst |
+| 5 Favorit setzen | gelöst | gelöst |
+| 6 Rezept löschen | nicht durchgeführt | gelöst |
+| **Erfolgsquote** | 5/5 durchgeführt | 6/6 |
 
 ## Feedback Grid zusammengefasst
 

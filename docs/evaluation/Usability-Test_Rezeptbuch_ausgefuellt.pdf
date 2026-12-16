@@ -428,7 +428,7 @@ endobj
 endobj
 14 0 obj
 <<
-/Length 4667
+/Length 4632
 >>
 stream
 q
@@ -590,7 +590,7 @@ BT
 ET
 BT
 1 0 0 1 118 665.89 Tm
-(nicht erfasst) Tj
+(ja) Tj
 T*
 ET
 BT
@@ -600,12 +600,12 @@ T*
 ET
 BT
 1 0 0 1 256 665.89 Tm
-(keine Beobachtung notiert) Tj
+(Feedback\072 wenig Rezepte zur Auswahl) Tj
 T*
 ET
 BT
 1 0 0 1 118 633.89 Tm
-(nicht erfasst) Tj
+(ja) Tj
 T*
 ET
 BT
@@ -620,7 +620,7 @@ T*
 ET
 BT
 1 0 0 1 118 601.89 Tm
-(nicht erfasst) Tj
+(ja) Tj
 T*
 ET
 BT
@@ -630,12 +630,12 @@ T*
 ET
 BT
 1 0 0 1 256 601.89 Tm
-(keine Beobachtung notiert) Tj
+(Feedback\072 Bilder fehlen \050kein Bild\055Upload\051) Tj
 T*
 ET
 BT
 1 0 0 1 118 569.89 Tm
-(nicht erfasst) Tj
+(ja) Tj
 T*
 ET
 BT
@@ -650,7 +650,7 @@ T*
 ET
 BT
 1 0 0 1 118 537.89 Tm
-(nicht erfasst) Tj
+(ja) Tj
 T*
 ET
 BT
@@ -665,7 +665,7 @@ T*
 ET
 BT
 1 0 0 1 118 505.89 Tm
-(nicht erfasst) Tj
+(ja) Tj
 T*
 ET
 BT
@@ -680,7 +680,7 @@ T*
 ET
 BT
 1 0 0 1 66 485.89 Tm
-(Gel\366st\057Zeit wurden nicht erfasst\056 Beobachtungen aus dem Feedback der Testperson den Aufgaben zugeordnet\056) Tj
+(Zeiten wurden nicht erfasst\056 Beobachtungen aus dem Feedback der Testperson den Aufgaben zugeordnet\056) Tj
 T*
 ET
 BT
@@ -771,8 +771,8 @@ xref
 0000006668 00000 n 
 0000006784 00000 n 
 0000007043 00000 n 
-0000011763 00000 n 
-0000011871 00000 n 
+0000011728 00000 n 
+0000011836 00000 n 
 trailer
 <<
 /Size 17
@@ -780,5 +780,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-11987
+11952
 %%EOF

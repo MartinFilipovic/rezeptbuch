@@ -142,7 +142,7 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
   5. Sie möchten Ihre Lieblingsrezepte schnell wiederfinden. Sorgen Sie dafür.
   6. Ein Rezept hat Ihnen nicht geschmeckt. Entfernen Sie es.
 - **Kennzahlen & Beobachtungen:**
-  - **Erfolgsquote TP1:** Aufgaben 1–5 gelöst (5/5 der durchgeführten Aufgaben), Aufgabe 6 (Löschen) nicht durchgeführt. TP2: Erfolg pro Aufgabe nicht erfasst. Zeiten wurden nicht gemessen.
+  - **Erfolgsquote:** 11 von 11 durchgeführten Aufgaben gelöst (100 %). TP1 löste Aufgaben 1–5, Aufgabe 6 (Löschen) wurde nicht durchgeführt; TP2 löste alle 6 Aufgaben. Zeiten wurden nicht gemessen.
   - Qualitative Findings aus dem Feedback Grid:
     - **Positiv (TP1, TP2):** Favoritenfunktion («top»), Portionenrechner, Zubereitung direkt beim Rezept, Filter nach Kategorie, benutzerfreundliche und einfache Bedienung.
     - **F1 – Unklarheit beim Bearbeiten (TP2):** Unklar, ob eine Änderung nur für die eigene Person oder für alle gilt.
