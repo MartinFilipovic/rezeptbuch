@@ -1,4 +1,4 @@
-import { DATABASE_URL, NETLIFY_DATABASE_URL } from '$app/env/private';
+import { DATABASE_URL, NETLIFY_DB_URL, NETLIFY_DATABASE_URL } from '$app/env/private';
 import { dev } from '$app/env';
 import { SCHEMA_SQL, seedDatabase } from './schema.ts';
 
@@ -20,8 +20,8 @@ export function getDb(): Promise<Db> {
 }
 
 async function connect(): Promise<Db> {
-	// Netlify DB (Neon) sets NETLIFY_DATABASE_URL automatically; any other Postgres works via DATABASE_URL
-	const url = DATABASE_URL || NETLIFY_DATABASE_URL;
+	// Netlify Database sets NETLIFY_DB_URL automatically; any other Postgres (e.g. Neon) works via DATABASE_URL
+	const url = DATABASE_URL || NETLIFY_DB_URL || NETLIFY_DATABASE_URL;
 	if (url) {
 		const { default: postgres } = await import('postgres');
 		// prepare: false keeps it compatible with connection poolers (Neon, Supabase)
@@ -35,11 +35,9 @@ async function connect(): Promise<Db> {
 		};
 	}
 	if (dev) {
-		// Local development without any setup: embedded Postgres (PGlite), stored in .data/
+		// Local development without any setup: embedded Postgres (PGlite), stored in .pglite/
 		const { PGlite } = await import('@electric-sql/pglite');
-		const { mkdirSync } = await import('node:fs');
-		mkdirSync('./.data', { recursive: true });
-		const pg = new PGlite('./.data/pglite');
+		const pg = new PGlite('./.pglite');
 		return {
 			query: async (text, params = []) => (await pg.query(text, params)).rows as never[],
 			exec: async (text) => {

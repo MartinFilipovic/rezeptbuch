@@ -5,7 +5,7 @@ Prototyp einer Rezeptbuch-App für Studierende, die günstig und schnell kochen 
 Stack: SvelteKit 3 (Svelte 5, TypeScript), Postgres (Netlify DB / Neon), Vitest. Deployment: Netlify.
 
 ## Befehle
-- `npm run dev` – Entwicklungsserver (ohne DATABASE_URL läuft lokal automatisch PGlite in `.data/`)
+- `npm run dev` – Entwicklungsserver (ohne DATABASE_URL läuft lokal automatisch PGlite in `.pglite/`)
 - `npm run test` – Unit- und Datenbanktests (Vitest, PGlite in-memory)
 - `npm run check` – Typen prüfen
 - `npm run build` – Produktions-Build (adapter-netlify)

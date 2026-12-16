@@ -11,4 +11,4 @@ npm install
 npm run dev
 ```
 
-Ohne `DATABASE_URL` nutzt die App lokal eine eingebettete Postgres-Datenbank (PGlite, Ordner `.data/`). Beim ersten Start werden Tabellen und Beispielrezepte angelegt.
+Ohne `DATABASE_URL` nutzt die App lokal eine eingebettete Postgres-Datenbank (PGlite, Ordner `.pglite/`). Beim ersten Start werden Tabellen und Beispielrezepte angelegt.
