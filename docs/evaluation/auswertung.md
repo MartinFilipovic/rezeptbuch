@@ -36,4 +36,6 @@
 | F2 | Bilder der Gerichte fehlen | TP1, TP2 | mittel | Bild-Upload beim Erfassen/Bearbeiten |
 | F3 | Zu wenige Rezepte | TP2 | gering | Mehr Beispielrezepte |
 | F4 | Wunsch nach Nährwerten (Kalorien, Protein) | TP1, TP2 | Idee | Nährwerte pro Portion erfassen, anzeigen und danach filtern |
+| F5 | Favoriten-Liste erst nach einem Moment gefunden (Nachfrage nach dem Test) | TP2 | gering | Rückmeldung nach «Favorit» mit Link zur Favoriten-Liste |
+| F6 | «Bisschen» Angst, aus Versehen zu löschen (Nachfrage nach dem Test) | TP2 | gering | «Rückgängig» nach dem Löschen anbieten |
 | P1 | Favoriten, Portionenrechner, Kategorie-Filter und einfache Bedienung wurden positiv hervorgehoben | TP1, TP2 | – | Beibehalten |

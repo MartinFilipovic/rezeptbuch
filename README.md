@@ -150,13 +150,17 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
     - **F2 – Bilder fehlen (TP1, TP2).**
     - **F3 – Wenig Rezepte (TP2).**
     - **F4 – Nährwerte gewünscht (TP1, TP2):** Kalorien pro Gericht; Empfehlungen nach Nährwertziel («heute 80 g Protein»).
+    - **F5 – Favoriten-Liste nicht sofort gefunden (TP2, Nachfrage nach dem Test):** «ja, aber brauchte einen Moment».
+    - **F6 – Unsicherheit beim Löschen (TP2, Nachfrage nach dem Test):** «bisschen» Angst, aus Versehen etwas zu löschen.
 - **Nachweise:** [Ausgefüllte, anonymisierte Protokolle (PDF)](docs/evaluation/Usability-Test_Rezeptbuch_ausgefuellt.pdf), [Auswertungstabelle](docs/evaluation/auswertung.md), [Testaufgaben/Vorlage](docs/evaluation/Usability-Test_Rezeptbuch_Vorlage.pdf)
-- **Zusammenfassung der Resultate:** Beide Testpersonen bewerteten die App als benutzerfreundlich und einfach zu bedienen; besonders Favoriten, Portionenrechner und Kategorie-Filter kamen gut an. Am meisten vermisst wurden Bilder der Gerichte und Nährwertangaben. Ein Verständnisproblem gab es beim Bearbeiten: Es war nicht klar, dass alle dieselbe Rezeptsammlung teilen.
+- **Zusammenfassung der Resultate:** Beide Testpersonen bewerteten die App als benutzerfreundlich und einfach zu bedienen; besonders Favoriten, Portionenrechner und Kategorie-Filter kamen gut an. Am meisten vermisst wurden Bilder der Gerichte und Nährwertangaben. Ein Verständnisproblem gab es beim Bearbeiten: Es war nicht klar, dass alle dieselbe Rezeptsammlung teilen. Kleinere Unsicherheiten zeigten sich beim Wiederfinden der Favoriten und beim Löschen.
 - **Abgeleitete Verbesserungen** (priorisiert):
   1. **Hinweis «Rezepte sind für alle sichtbar» beim Bearbeiten (F1):** behebt ein Verständnisproblem mit wenig Aufwand.
   2. **Bild-Upload (F2):** von beiden Testpersonen genannt; macht die Übersicht ansprechender.
   3. **Nährwerte pro Portion inkl. Filter, z. B. nach Protein (F4):** von beiden genannt, passt zur Zielgruppe.
-  4. **Mehr Beispielrezepte (F3):** geringer Aufwand.
+  4. **Rückmeldung nach «Favorit» mit Link zur Favoriten-Liste (F5):** z. B. «Zu Favoriten hinzugefügt – Favoriten anzeigen».
+  5. **Löschen rückgängig machen (F6):** nach dem Löschen kurz «Rückgängig» anbieten, statt nur einer Bestätigung davor.
+  6. **Mehr Beispielrezepte (F3):** geringer Aufwand.
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
