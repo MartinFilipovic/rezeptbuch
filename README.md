@@ -128,24 +128,32 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
 > **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
 
 - **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
-- **Ziele der Prüfung:** (Entwurf, ✏️ TODO Ivi: anpassen)
-  - Finden Testpersonen ohne Hilfe ein passendes günstiges/schnelles Rezept?
-  - Ist das Erfassen eines eigenen Rezepts verständlich und in angemessener Zeit machbar?
-  - Werden Portionenrechner, Bearbeiten und Löschen gefunden und verstanden?
-- **Vorgehen:** ✏️ TODO Ivi: _[moderiert/unmoderiert; remote/on-site; Thinking Aloud?]_
-- **Stichprobe:** ✏️ TODO Ivi: _[Mit wem wurde getestet? Profil; Anzahl]_
-- **Aufgaben/Szenarien:** (Entwurf)
-  1. «Du hast noch Eier zu Hause. Finde ein Rezept mit Eiern und öffne es.»
-  2. «Welches Rezept ist am günstigsten pro Portion?»
-  3. «Du kochst den Linsen-Dal für 6 Personen. Wie viele Gramm Linsen brauchst du?»
-  4. «Erfasse dein Lieblingsrezept (oder: Toast mit Käse, 2 Zutaten, 2 Schritte).»
-  5. «Ändere bei deinem Rezept die Zubereitungszeit auf 10 Minuten.»
-  6. «Markiere ein Rezept als Favorit und finde es danach über die Favoriten wieder.»
-  7. «Lösche dein erfasstes Rezept wieder.»
-- **Kennzahlen & Beobachtungen:** ✏️ TODO Ivi: _[z. B. Erfolgsquote je Aufgabe, Zeitbedarf, Anzahl Fehler/Hilfestellungen, SUS-Fragebogen, qualitative Findings]_
-- **Nachweise:** ✏️ TODO Ivi: _[anonymisierte Testprotokolle, z. B. in `docs/evaluation/`]_
-- **Zusammenfassung der Resultate:** ✏️ TODO Ivi
-- **Abgeleitete Verbesserungen:** ✏️ TODO Ivi
+- **Ziele der Prüfung:**
+  - Finden Testpersonen ohne Hilfe ein passendes Rezept (Suche, Filter)?
+  - Sind Portionenrechner, Erfassen, Bearbeiten, Favoriten und Löschen verständlich?
+  - Was fehlt der Zielgruppe noch (Input für Erweiterungen)?
+- **Vorgehen:** Moderierter Test mit der deployten Version; die Testpersonen lösten 6 Aufgaben, danach wurde mündlich Feedback nach dem Feedback Grid (gut / gestört / unklar / Ideen) eingeholt und vom Testleiter notiert. ✏️ TODO Ivi: _[on-site oder remote, Gerät (Handy/Laptop), Thinking Aloud ja/nein ergänzen]_
+- **Stichprobe:** 2 Testpersonen (TP1, TP2), Durchführung am 16.12.2026. ✏️ TODO Ivi: _[Profil ergänzen, z. B. Studierende, Alter, Kochgewohnheiten]_
+- **Aufgaben/Szenarien:** Ausgangslage: «Sie sind Student:in mit wenig Zeit und Budget und wollen Ihre Rezepte an einem Ort sammeln.»
+  1. Sie haben noch Eier im Kühlschrank. Finden Sie ein Rezept, in dem Eier vorkommen.
+  2. Heute Abend kommen 6 Freunde zum Essen. Finden Sie heraus, wie viel von jeder Zutat Sie dafür brauchen.
+  3. Ihre Mutter hat Ihnen ihr Rezept für Rüeblikuchen verraten. Halten Sie es so fest, dass Sie es später wiederfinden.
+  4. Beim Nachkochen merken Sie, dass der Kuchen 10 Minuten länger braucht. Passen Sie das an.
+  5. Sie möchten Ihre Lieblingsrezepte schnell wiederfinden. Sorgen Sie dafür.
+  6. Ein Rezept hat Ihnen nicht geschmeckt. Entfernen Sie es.
+- **Kennzahlen & Beobachtungen:** Erfolg und Zeit pro Aufgabe wurden in dieser Runde nicht protokolliert, erfasst wurde das Feedback Grid. Qualitative Findings:
+  - **Positiv (TP1, TP2):** Favoritenfunktion («top»), Portionenrechner, Zubereitung direkt beim Rezept, Filter nach Kategorie, benutzerfreundliche und einfache Bedienung.
+  - **F1 – Unklarheit beim Bearbeiten (TP2):** Unklar, ob eine Änderung nur für die eigene Person oder für alle gilt.
+  - **F2 – Bilder fehlen (TP1, TP2).**
+  - **F3 – Wenig Rezepte (TP2).**
+  - **F4 – Nährwerte gewünscht (TP1, TP2):** Kalorien pro Gericht; Empfehlungen nach Nährwertziel («heute 80 g Protein»).
+- **Nachweise:** [Ausgefüllte, anonymisierte Protokolle (PDF)](docs/evaluation/Usability-Test_Rezeptbuch_ausgefuellt.pdf), [Auswertungstabelle](docs/evaluation/auswertung.md), [Testaufgaben/Vorlage](docs/evaluation/Usability-Test_Rezeptbuch_Vorlage.pdf)
+- **Zusammenfassung der Resultate:** Beide Testpersonen bewerteten die App als benutzerfreundlich und einfach zu bedienen; besonders Favoriten, Portionenrechner und Kategorie-Filter kamen gut an. Am meisten vermisst wurden Bilder der Gerichte und Nährwertangaben. Ein Verständnisproblem gab es beim Bearbeiten: Es war nicht klar, dass alle dieselbe Rezeptsammlung teilen.
+- **Abgeleitete Verbesserungen** (priorisiert):
+  1. **Hinweis «Rezepte sind für alle sichtbar» beim Bearbeiten (F1):** behebt ein Verständnisproblem mit wenig Aufwand.
+  2. **Bild-Upload (F2):** von beiden Testpersonen genannt; macht die Übersicht ansprechender.
+  3. **Nährwerte pro Portion inkl. Filter, z. B. nach Protein (F4):** von beiden genannt, passt zur Zielgruppe.
+  4. **Mehr Beispielrezepte (F3):** geringer Aufwand.
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.

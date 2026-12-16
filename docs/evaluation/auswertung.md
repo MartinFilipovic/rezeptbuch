@@ -1,0 +1,27 @@
+# Auswertung Usability-Test vom 16.12.2026
+
+- **Getestete Version:** https://rezeptbuch-martin.netlify.app, Commit `7ca42b2`
+- **Testaufgaben und Protokollvorlage:** [Usability-Test_Rezeptbuch_Vorlage.pdf](Usability-Test_Rezeptbuch_Vorlage.pdf)
+- **Ausgefüllte Protokolle (anonymisiert):** [Usability-Test_Rezeptbuch_ausgefuellt.pdf](Usability-Test_Rezeptbuch_ausgefuellt.pdf)
+- **Stichprobe:** 2 Testpersonen (TP1, TP2)
+
+> Erfasst wurde das Feedback am Ende jedes Tests (Feedback Grid). Erfolg und Zeit pro Aufgabe wurden nicht protokolliert.
+
+## Feedback Grid zusammengefasst
+
+| Kategorie | TP1 | TP2 |
+|---|---|---|
+| Gut | Favoritenfunktion «top»; Portionen anpassbar; Zubereitung sichtbar, nicht nur Zutaten; Filter nach Kategorie (z. B. Frühstück) | Webseite «top»; benutzerfreundlich; einfache Bedienung |
+| Gestört / gefehlt | Bilder von Gerichten fehlen | Bilder fehlen; wenig Rezepte |
+| Unklar | – | Beim «Bearbeiten» unklar, ob die Änderung nur für ihn oder für alle gilt |
+| Ideen | Nährwerte pro Gericht (Kalorien usw.) | Empfehlungen nach Nährwertziel, z. B. «heute 80 g Protein» |
+
+## Findings
+
+| # | Finding | Quelle | Schwere | Abgeleitete Verbesserung |
+|---|---|---|---|---|
+| F1 | Unklar, ob Bearbeiten nur die eigene oder die gemeinsame Rezeptsammlung ändert | TP2 | mittel | Hinweis im Bearbeiten-Formular, dass Rezepte für alle sichtbar sind (kurzfristig); persönliche Sammlungen mit Konto (langfristig) |
+| F2 | Bilder der Gerichte fehlen | TP1, TP2 | mittel | Bild-Upload beim Erfassen/Bearbeiten |
+| F3 | Zu wenige Rezepte | TP2 | gering | Mehr Beispielrezepte |
+| F4 | Wunsch nach Nährwerten (Kalorien, Protein) | TP1, TP2 | Idee | Nährwerte pro Portion erfassen, anzeigen und danach filtern |
+| P1 | Favoriten, Portionenrechner, Kategorie-Filter und einfache Bedienung wurden positiv hervorgehoben | TP1, TP2 | – | Beibehalten |
