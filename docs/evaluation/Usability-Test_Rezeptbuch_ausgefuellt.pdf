@@ -89,7 +89,7 @@ endobj
 endobj
 10 0 obj
 <<
-/Length 4716
+/Length 4754
 >>
 stream
 q
@@ -291,7 +291,7 @@ T*
 ET
 BT
 1 0 0 1 256 601.89 Tm
-(keine Beobachtung notiert) Tj
+(Feedback\072 Bilder von Gerichten fehlen \050ausbauf\344hig\051) Tj
 T*
 ET
 BT
@@ -767,12 +767,12 @@ xref
 0000001498 00000 n 
 0000001610 00000 n 
 0000001868 00000 n 
-0000006637 00000 n 
-0000006745 00000 n 
-0000006861 00000 n 
-0000007120 00000 n 
-0000011887 00000 n 
-0000011995 00000 n 
+0000006675 00000 n 
+0000006783 00000 n 
+0000006899 00000 n 
+0000007158 00000 n 
+0000011925 00000 n 
+0000012033 00000 n 
 trailer
 <<
 /Size 17
@@ -780,5 +780,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-12111
+12149
 %%EOF
