@@ -1,0 +1,212 @@
+<script lang="ts">
+	import { CATEGORIES, SORT_OPTIONS, CATEGORY_EMOJI, costPerServing, formatChf } from '#lib/recipes.ts';
+	import type { PageProps } from './$types';
+
+	let { data }: PageProps = $props();
+
+	const hasFilter = $derived(Boolean(data.filter.q || data.filter.category));
+</script>
+
+<svelte:head>
+	<title>{data.filter.favorites ? 'Favoriten' : 'Rezepte'} · Kochbuch für Studis</title>
+</svelte:head>
+
+{#if data.deleted}
+	<div class="notice notice-success" role="status">
+		<span>«{data.deleted}» wurde gelöscht.</span>
+		<a href={data.filter.favorites ? '/?favoriten=1' : '/'}>Schliessen</a>
+	</div>
+{/if}
+
+<div class="intro">
+	<h1>{data.filter.favorites ? '★ Deine Favoriten' : 'Günstig & schnell kochen'}</h1>
+	<p class="hint">
+		{data.filter.favorites
+			? 'Rezepte, die du mit einem Stern markiert hast.'
+			: 'Finde ein Rezept nach Zutat, Kategorie, Zeit oder Preis.'}
+	</p>
+</div>
+
+<form method="GET" class="filters card" data-sveltekit-keepfocus>
+	{#if data.filter.favorites}<input type="hidden" name="favoriten" value="1" />{/if}
+	<div class="search">
+		<label for="q" class="visually-hidden">Suche</label>
+		<input
+			id="q"
+			name="q"
+			type="search"
+			placeholder="Suche nach Rezept oder Zutat, z. B. «Linsen»"
+			value={data.filter.q}
+		/>
+	</div>
+	<div>
+		<label for="kategorie" class="visually-hidden">Kategorie</label>
+		<select id="kategorie" name="kategorie" value={data.filter.category}>
+			<option value="">Alle Kategorien</option>
+			{#each CATEGORIES as c (c)}<option value={c}>{c}</option>{/each}
+		</select>
+	</div>
+	<div>
+		<label for="sortierung" class="visually-hidden">Sortierung</label>
+		<select id="sortierung" name="sortierung" value={data.filter.sort}>
+			{#each Object.entries(SORT_OPTIONS) as [key, label] (key)}<option value={key}>{label}</option>{/each}
+		</select>
+	</div>
+	<button class="btn btn-primary" type="submit">Suchen</button>
+</form>
+
+<p class="count" aria-live="polite">
+	{data.recipes.length}
+	{data.recipes.length === 1 ? 'Rezept' : 'Rezepte'}
+	{#if hasFilter}
+		gefunden · <a href={data.filter.favorites ? '/?favoriten=1' : '/'}>Filter zurücksetzen</a>
+	{/if}
+</p>
+
+{#if data.recipes.length === 0}
+	<div class="empty card">
+		{#if data.filter.favorites && !hasFilter}
+			<p>Du hast noch keine Favoriten. Öffne ein Rezept und tippe auf «☆ Favorit».</p>
+			<a class="btn" href="/">Zu allen Rezepten</a>
+		{:else if hasFilter}
+			<p>Kein Rezept passt zu deiner Suche.</p>
+			<a class="btn" href={data.filter.favorites ? '/?favoriten=1' : '/'}>Filter zurücksetzen</a>
+		{:else}
+			<p>Noch keine Rezepte vorhanden.</p>
+			<a class="btn btn-primary" href="/rezepte/neu">Erstes Rezept erfassen</a>
+		{/if}
+	</div>
+{:else}
+	<ul class="grid">
+		{#each data.recipes as recipe (recipe.id)}
+			{@const perServing = costPerServing(recipe.costChf, recipe.servings)}
+			<li>
+				<a class="recipe card" href="/rezepte/{recipe.id}">
+					<div class="thumb">
+						{#if recipe.imageUrl}
+							<img src={recipe.imageUrl} alt="" loading="lazy" />
+						{:else}
+							<span aria-hidden="true">{CATEGORY_EMOJI[recipe.category] ?? '🍽️'}</span>
+						{/if}
+						{#if recipe.isFavorite}<span class="fav" title="Favorit">★</span>{/if}
+					</div>
+					<div class="body">
+						<span class="badge">{recipe.category}</span>
+						<h2>{recipe.title}</h2>
+						<p class="meta">
+							<span>⏱ {recipe.prepMinutes} Min.</span>
+							{#if perServing !== null}<span>💰 {formatChf(perServing)} / Portion</span>{/if}
+						</p>
+					</div>
+				</a>
+			</li>
+		{/each}
+	</ul>
+{/if}
+
+<style>
+	.intro {
+		margin: 1rem 0;
+	}
+
+	.filters {
+		display: grid;
+		grid-template-columns: 1fr auto auto auto;
+		gap: 0.5rem;
+		padding: 0.75rem;
+	}
+
+	.count {
+		color: var(--muted);
+		margin: 1rem 0 0.5rem;
+	}
+
+	.grid {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+		gap: 1rem;
+	}
+
+	.recipe {
+		display: block;
+		height: 100%;
+		color: inherit;
+		text-decoration: none;
+		overflow: hidden;
+		transition: transform 0.1s;
+	}
+
+	.recipe:hover {
+		transform: translateY(-2px);
+		border-color: var(--primary);
+	}
+
+	.thumb {
+		position: relative;
+		aspect-ratio: 16 / 9;
+		background: var(--primary-soft);
+		display: grid;
+		place-items: center;
+		font-size: 3rem;
+	}
+
+	.thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.fav {
+		position: absolute;
+		top: 0.5rem;
+		right: 0.5rem;
+		font-size: 1.25rem;
+		color: #e5a000;
+		background: #fff;
+		border-radius: 999px;
+		width: 2rem;
+		height: 2rem;
+		display: grid;
+		place-items: center;
+	}
+
+	.body {
+		padding: 0.75rem 1rem 1rem;
+	}
+
+	.body h2 {
+		font-size: 1.1rem;
+		margin: 0.4rem 0;
+	}
+
+	.meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25rem 1rem;
+		color: var(--muted);
+		font-size: 0.9rem;
+		margin: 0;
+	}
+
+	.empty {
+		padding: 2rem;
+		text-align: center;
+	}
+
+	@media (max-width: 700px) {
+		.filters {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.search {
+			grid-column: 1 / -1;
+		}
+
+		.filters button {
+			grid-column: 1 / -1;
+		}
+	}
+</style>
