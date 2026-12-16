@@ -13,11 +13,11 @@ Stack: SvelteKit 3 (Svelte 5, TypeScript), Postgres (Netlify DB / Neon), Vitest.
 ## Struktur
 - `src/routes/` – Seiten: Übersicht `/`, Detail `/rezepte/[id]`, Erfassen `/rezepte/neu`, Bearbeiten `/rezepte/[id]/bearbeiten`
 - `src/lib/recipes.ts` – Typen und reine Funktionen (Validierung, Portionenrechner, Formatierung)
-- `src/lib/server/db.ts` – DB-Verbindung (postgres.js in Produktion, PGlite lokal)
+- `src/lib/server/db.ts` – DB-Verbindung (Netlify Database oder postgres.js in Produktion, PGlite lokal)
 - `src/lib/server/schema.ts` – Tabellen und Beispielrezepte (werden beim ersten Start angelegt)
 - `src/lib/server/recipes.ts` – Datenzugriff (CRUD, Suche, Favoriten)
 - `src/lib/components/RecipeForm.svelte` – gemeinsames Formular für Erfassen und Bearbeiten
-- `src/env.ts` – Umgebungsvariablen (`DATABASE_URL`, `NETLIFY_DATABASE_URL`)
+- `src/env.ts` – Umgebungsvariable `DATABASE_URL` (optional; sonst Netlify Database)
 
 ## Konventionen
 - Svelte 5 Runes (`$state`, `$derived`, `$props`), keine Legacy-Syntax.

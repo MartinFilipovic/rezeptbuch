@@ -240,4 +240,4 @@ npm run dev      # http://localhost:5173
 npm run test     # Tests
 ```
 
-Ohne `DATABASE_URL` nutzt die App lokal eine eingebettete Postgres-Datenbank (PGlite, Ordner `.pglite/`). Auf Netlify wird die Datenbank über `@netlify/database` automatisch bereitgestellt (`NETLIFY_DB_URL`). Alternativ kann jede Postgres-Datenbank (z. B. Neon) über die Umgebungsvariable `DATABASE_URL` verbunden werden.
+Ohne `DATABASE_URL` nutzt die App lokal eine eingebettete Postgres-Datenbank (PGlite, Ordner `.pglite/`). Auf Netlify wird die Datenbank über `@netlify/database` automatisch bereitgestellt und mit `getDatabase()` angesprochen. Alternativ kann jede Postgres-Datenbank (z. B. Neon) über die Umgebungsvariable `DATABASE_URL` verbunden werden.

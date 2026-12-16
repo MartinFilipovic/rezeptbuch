@@ -1,4 +1,4 @@
-import { DATABASE_URL, NETLIFY_DB_URL, NETLIFY_DATABASE_URL } from '$app/env/private';
+import { DATABASE_URL } from '$app/env/private';
 import { dev } from '$app/env';
 import { SCHEMA_SQL, seedDatabase } from './schema.ts';
 
@@ -20,12 +20,11 @@ export function getDb(): Promise<Db> {
 }
 
 async function connect(): Promise<Db> {
-	// Netlify Database sets NETLIFY_DB_URL automatically; any other Postgres (e.g. Neon) works via DATABASE_URL
-	const url = DATABASE_URL || NETLIFY_DB_URL || NETLIFY_DATABASE_URL;
-	if (url) {
+	if (DATABASE_URL) {
+		// Any Postgres (e.g. Neon, Supabase) via connection string
 		const { default: postgres } = await import('postgres');
-		// prepare: false keeps it compatible with connection poolers (Neon, Supabase)
-		const sql = postgres(url, { max: 1, prepare: false, idle_timeout: 20 });
+		// prepare: false keeps it compatible with connection poolers
+		const sql = postgres(DATABASE_URL, { max: 1, prepare: false, idle_timeout: 20 });
 		return {
 			query: async (text, params = []) =>
 				(await sql.unsafe(text, params as never[])) as unknown as never[],
@@ -45,7 +44,20 @@ async function connect(): Promise<Db> {
 			}
 		};
 	}
-	throw new Error('DATABASE_URL ist nicht gesetzt. Bitte eine Postgres-Datenbank verbinden.');
+	// Netlify Database: connection and driver are configured by Netlify at runtime
+	const { getDatabase } = await import('@netlify/database');
+	const { sql } = getDatabase();
+	const query = async (text: string, params: unknown[] = []) =>
+		(await sql.unsafe(text, params as never[], { rowMode: 'object' })) as unknown as never[];
+	return {
+		query,
+		// the serverless driver runs one statement per request
+		exec: async (text) => {
+			for (const statement of text.split(';').map((s) => s.trim()).filter(Boolean)) {
+				await query(statement);
+			}
+		}
+	};
 }
 
 async function init(): Promise<Db> {
