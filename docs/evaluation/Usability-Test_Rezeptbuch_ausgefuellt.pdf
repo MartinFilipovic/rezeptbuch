@@ -428,7 +428,7 @@ endobj
 endobj
 14 0 obj
 <<
-/Length 4632
+/Length 4714
 >>
 stream
 q
@@ -595,7 +595,7 @@ T*
 ET
 BT
 1 0 0 1 206 665.89 Tm
-(n\056 e\056) Tj
+(ca\056 2 Min\056) Tj
 T*
 ET
 BT
@@ -610,7 +610,7 @@ T*
 ET
 BT
 1 0 0 1 206 633.89 Tm
-(n\056 e\056) Tj
+(ca\056 2 Min\056) Tj
 T*
 ET
 BT
@@ -625,7 +625,7 @@ T*
 ET
 BT
 1 0 0 1 206 601.89 Tm
-(n\056 e\056) Tj
+(ca\056 2 Min\056) Tj
 T*
 ET
 BT
@@ -640,7 +640,7 @@ T*
 ET
 BT
 1 0 0 1 206 569.89 Tm
-(n\056 e\056) Tj
+(ca\056 3 Min\056) Tj
 T*
 ET
 BT
@@ -655,7 +655,7 @@ T*
 ET
 BT
 1 0 0 1 206 537.89 Tm
-(n\056 e\056) Tj
+(ca\056 2 Min\056) Tj
 T*
 ET
 BT
@@ -670,7 +670,7 @@ T*
 ET
 BT
 1 0 0 1 206 505.89 Tm
-(n\056 e\056) Tj
+(ca\056 2 Min\056) Tj
 T*
 ET
 BT
@@ -680,7 +680,7 @@ T*
 ET
 BT
 1 0 0 1 66 485.89 Tm
-(Zeiten wurden nicht erfasst\056 Beobachtungen aus dem Feedback der Testperson den Aufgaben zugeordnet\056) Tj
+(Zeiten\072 nachtr\344gliche Sch\344tzung des Testleiters \050nicht gestoppt\051\056 Beobachtungen aus dem Feedback der Testperson den Aufgaben zugeordnet\056) Tj
 T*
 ET
 BT
@@ -771,8 +771,8 @@ xref
 0000006668 00000 n 
 0000006784 00000 n 
 0000007043 00000 n 
-0000011728 00000 n 
-0000011836 00000 n 
+0000011810 00000 n 
+0000011918 00000 n 
 trailer
 <<
 /Size 17
@@ -780,5 +780,5 @@ trailer
 /Info 1 0 R
 >>
 startxref
-11952
+12034
 %%EOF

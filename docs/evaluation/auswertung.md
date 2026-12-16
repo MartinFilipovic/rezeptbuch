@@ -5,7 +5,7 @@
 - **Ausgefüllte Protokolle (anonymisiert):** [Usability-Test_Rezeptbuch_ausgefuellt.pdf](Usability-Test_Rezeptbuch_ausgefuellt.pdf)
 - **Stichprobe:** 2 Testpersonen (TP1, TP2)
 
-> Erfasst wurde das Feedback am Ende jedes Tests (Feedback Grid). Zeiten wurden nicht gemessen.
+> Erfasst wurde das Feedback am Ende jedes Tests (Feedback Grid). Zeiten wurden nicht gestoppt; für TP2 liegt eine nachträgliche Schätzung des Testleiters vor (ca. 2 Min. pro Aufgabe, Aufgabe 4 ca. 3 Min.).
 
 ## Aufgabenerfolg
 
