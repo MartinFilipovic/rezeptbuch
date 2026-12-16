@@ -19,16 +19,13 @@
 		return rows;
 	};
 
-	// Editable copy of the ingredient rows; reset when the server sends new values (e.g. after an error).
-	let rows = $state<Row[]>([]);
-	$effect.pre(() => {
-		rows = toRows(values);
-	});
+	// Input values live in the DOM (keyed rows keep them when rows are added or removed).
+	let rows = $derived(toRows(values));
 
 	let submitting = $state(false);
 
 	function addRow() {
-		rows.push({ key: nextKey++, amount: '', unit: '', name: '' });
+		rows = [...rows, { key: nextKey++, amount: '', unit: '', name: '' }];
 	}
 
 	function removeRow(key: number) {
@@ -159,16 +156,16 @@
 				<li class="ingredient">
 					<input
 						name="ingredient_amount"
-						bind:value={row.amount}
+						value={row.amount}
 						inputmode="decimal"
-						placeholder="200"
+						placeholder={i === 0 ? '200' : undefined}
 						aria-label="Menge Zutat {i + 1}"
 					/>
-					<input name="ingredient_unit" bind:value={row.unit} placeholder="g" aria-label="Einheit Zutat {i + 1}" />
+					<input name="ingredient_unit" value={row.unit} placeholder={i === 0 ? 'g' : undefined} aria-label="Einheit Zutat {i + 1}" />
 					<input
 						name="ingredient_name"
-						bind:value={row.name}
-						placeholder="Spaghetti"
+						value={row.name}
+						placeholder={i === 0 ? 'Spaghetti' : undefined}
 						aria-label="Name Zutat {i + 1}"
 					/>
 					<button

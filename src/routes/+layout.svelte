@@ -22,7 +22,7 @@
 		<nav aria-label="Hauptnavigation">
 			<a href="/" aria-current={onList ? 'page' : undefined}>Rezepte</a>
 			<a href="/?favoriten=1" aria-current={onFavorites ? 'page' : undefined}>Favoriten</a>
-			<a href="/rezepte/neu" class="nav-new" aria-current={onNew ? 'page' : undefined}>+ Neues Rezept</a>
+			<a href="/rezepte/neu" class="nav-new" aria-current={onNew ? 'page' : undefined}>+ Neu<span class="long">es Rezept</span></a>
 		</nav>
 	</div>
 </header>
@@ -100,8 +100,22 @@
 	}
 
 	@media (max-width: 520px) {
+		.header-inner {
+			flex-wrap: nowrap;
+			gap: 0.25rem;
+		}
+
 		.logo span {
 			display: none;
+		}
+
+		.long {
+			display: none;
+		}
+
+		nav a {
+			padding: 0.4rem 0.55rem;
+			font-size: 0.9rem;
 		}
 	}
 </style>

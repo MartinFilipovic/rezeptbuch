@@ -14,10 +14,7 @@
 	const recipe = $derived(data.recipe);
 
 	// Portion calculator: starts at the recipe's servings, resets when another recipe is shown.
-	let servings = $state(0);
-	$effect.pre(() => {
-		servings = data.recipe.servings;
-	});
+	let servings = $derived(data.recipe.servings);
 	const factor = $derived(servings / recipe.servings);
 	const steps = $derived(splitSteps(recipe.steps));
 	const perServing = $derived(costPerServing(recipe.costChf, recipe.servings));
