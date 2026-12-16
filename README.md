@@ -143,7 +143,7 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
   6. Ein Rezept hat Ihnen nicht geschmeckt. Entfernen Sie es.
 - **Kennzahlen & Beobachtungen:**
   - **Erfolgsquote:** 11 von 11 durchgeführten Aufgaben gelöst (100 %). TP1 löste Aufgaben 1–5, Aufgabe 6 (Löschen) wurde nicht durchgeführt; TP2 löste alle 6 Aufgaben.
-  - **Zeitbedarf TP2** (nachträgliche Schätzung des Testleiters, nicht gestoppt): ca. 2 Min. pro Aufgabe, Aufgabe 4 (Bearbeiten) ca. 3 Min.; passt zur Unklarheit beim Bearbeiten (F1). TP1: Zeiten nicht erfasst.
+  - **Zeitbedarf TP1 und TP2** (nachträgliche Schätzung des Testleiters, nicht gestoppt): ca. 2 Min. pro Aufgabe, Aufgabe 4 (Bearbeiten) ca. 3 Min.; passt zur Unklarheit beim Bearbeiten (F1).
   - Qualitative Findings aus dem Feedback Grid:
     - **Positiv (TP1, TP2):** Favoritenfunktion («top»), Portionenrechner, Zubereitung direkt beim Rezept, Filter nach Kategorie, benutzerfreundliche und einfache Bedienung.
     - **F1 – Unklarheit beim Bearbeiten (TP2):** Unklar, ob eine Änderung nur für die eigene Person oder für alle gilt.
