@@ -235,8 +235,8 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Vitest (MIT) – https://vitest.dev
   - Icons: System-Emojis des Betriebssystems, keine eingebundenen Bilddateien.
   - Beispielrezepte: Texte mit KI erstellt (siehe Kap. 6), allgemein bekannte Grundrezepte.
-- **Testskript & Materialien:** ✏️ TODO Ivi
-- **Rohdaten/Auswertung:** ✏️ TODO Ivi
+- **Testskript & Materialien:** [docs/evaluation/Usability-Test_Rezeptbuch_Vorlage.pdf](docs/evaluation/Usability-Test_Rezeptbuch_Vorlage.pdf)
+- **Rohdaten/Auswertung:** [Protokolle](docs/evaluation/Usability-Test_Rezeptbuch_ausgefuellt.pdf), [Auswertung](docs/evaluation/auswertung.md)
 
 ---
 
