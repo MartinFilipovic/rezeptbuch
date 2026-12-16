@@ -1,14 +1,243 @@
-# Kochbuch für Studis
+# Projektdokumentation - Kochbuch für Studis
 
-Prototyp einer Rezeptbuch-App für Studierende, die günstig und schnell kochen wollen. Modul Prototyping HS26, ZHAW.
+<!-- ENTWURF: Abschnitte mit «✏️ TODO Ivi» erfordern eigene Arbeit (Recherche, Skizzen, Mockup, Evaluation) und müssen vor der Abgabe selbst ausgefüllt bzw. überprüft werden. -->
 
-Die vollständige Projektdokumentation folgt in dieser Datei nach der Vorlage des Moduls.
+## Projektübersicht & Zugänge
 
-## Lokal starten
+| Angabe | Inhalt |
+|---|---|
+| Projekttitel | Kochbuch für Studis – Rezeptbuch-App für günstiges und schnelles Kochen |
+| Verfasser/in | ✏️ TODO Ivi: _[Name, Klasse]_ |
+| GitHub-Repository | https://github.com/MartinFilipovic/rezeptbuch |
+| Aktuelle App | ✏️ TODO Ivi: _[Netlify-Link, z. B. https://….netlify.app]_ |
+| Getestete Version | ✏️ TODO Ivi: _[Link; Commit/Tag, z. B. Tag `v0.1-usability-test` vom 16.12.2026]_ |
+| Testzugänge | Nicht erforderlich (keine Anmeldung) |
+| Figma / Referenz-Mockup | ✏️ TODO Ivi: _[Direkter Link zum eigenen Figma-Mockup]_ |
+| Weitere Artefakte [Optional] | _[Links, z. B. User Journey Map oder Projektboard]_ |
+
+> **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
+
+> **Testzugänge:** Verwendet eigens eingerichtete Testkonten mit unkritischen Daten. Bei einem öffentlichen Repository gebt ihr hier nur den vereinbarten Bereitstellungsweg an. Persönliche Passwörter, API-Schlüssel und andere Geheimnisse dürfen nicht im Repository stehen.
+
+## Inhaltsverzeichnis
+
+[Projektübersicht & Zugänge](#projektübersicht--zugänge)
+
+1. [Ausgangslage](#1-ausgangslage)
+2. [Lösungsidee](#2-lösungsidee)
+3. [Vorgehen & Artefakte](#3-vorgehen--artefakte)
+    1. [Understand & Define](#31-understand--define)
+    2. [Sketch](#32-sketch)
+    3. [Decide](#33-decide)
+    4. [Prototype](#34-prototype)
+    5. [Validate](#35-validate)
+4. [Erweiterungen [Optional]](#4-erweiterungen-optional)
+5. [Projektorganisation [Optional]](#5-projektorganisation-optional)
+6. [KI-Deklaration](#6-ki-deklaration)
+7. [Anhang [Optional]](#7-anhang-optional)
+
+> **Hinweis:** Massgeblich sind die im **Unterricht** und auf **Moodle** kommunizierten Anforderungen.
+
+## 1. Ausgangslage
+Studierende haben wenig Zeit und ein knappes Budget. Trotzdem möchten viele selbst kochen statt in der Mensa oder am Imbiss zu essen. Rezepte sind heute verstreut (Screenshots, Social Media, Notizen, Kochbücher der Eltern), und bei den meisten Rezepten ist nicht ersichtlich, was sie kosten oder wie sie sich für eine andere Anzahl Personen anpassen lassen.
+
+- **Problem:** Studierende finden im Alltag nicht schnell genug ein passendes Rezept, das günstig und in kurzer Zeit zubereitet ist, und haben ihre bewährten Rezepte nicht an einem Ort. ✏️ TODO Ivi: _[mit Beispielen aus eigener Recherche/Interviews illustrieren]_
+- **Ziele:**
+  - Eigene Rezepte an einem Ort erfassen, wiederfinden, anpassen und löschen.
+  - Auf einen Blick sehen, wie lange ein Rezept dauert und was eine Portion kostet.
+  - Rezepte nach Zutat (z. B. «was habe ich noch im Kühlschrank?»), Kategorie, Zeit und Preis finden.
+  - Mengen schnell auf die gewünschte Anzahl Portionen umrechnen (z. B. Meal Prep oder WG-Essen).
+- **Primäre Zielgruppe:** Studierende (ca. 19–30 Jahre), die allein oder in einer WG wohnen, mit wenig Zeit und Budget selbst kochen und vor allem mit dem Smartphone arbeiten.
+- **Weitere Stakeholder [Optional]:** Mitbewohnende (kochen mit), Dozierende des Moduls (Bewertung).
+
+## 2. Lösungsidee
+Eine mobile-taugliche Web-App, in der Studierende ihre Rezepte sammeln. Jedes Rezept zeigt Zeit, Portionen und Kosten pro Portion; die Übersicht lässt sich durchsuchen, filtern und nach Zeit oder Preis sortieren.
+
+- **Kernfunktionalität:**
+  1. **Rezept finden:** Übersicht → Suche nach Name oder Zutat, Filter nach Kategorie, Sortierung (neueste, schnellste, günstigste) → Rezept öffnen.
+  2. **Rezept kochen:** Detailseite → Portionen mit +/− anpassen, Zutatenmengen und Kosten werden umgerechnet → Zubereitungsschritte lesen.
+  3. **Rezept erfassen:** «+ Neues Rezept» → Formular (Grunddaten, Zutatenliste, Schritte) → Speichern → Detailseite mit Bestätigung.
+  4. **Rezept bearbeiten:** Detailseite → «Bearbeiten» → Formular mit bestehenden Daten → Speichern.
+  5. **Rezept löschen:** Detailseite → «Löschen» → Bestätigung → zurück zur Übersicht mit Meldung.
+  6. **Favoriten:** Detailseite → «☆ Favorit» → Rezept erscheint unter «Favoriten».
+- **Annahmen [Optional]:**
+  - Kosten pro Portion und Zubereitungszeit sind für die Zielgruppe die wichtigsten Auswahlkriterien.
+  - Die Suche nach Zutaten hilft, vorhandene Lebensmittel zu verwerten.
+  - Ein Formular mit separaten Feldern für Menge, Einheit und Zutat ist schnell genug ausfüllbar.
+- **Abgrenzung [Optional]:** Keine Benutzerkonten/Anmeldung (alle Testpersonen teilen sich eine Rezeptsammlung), kein Bild-Upload (nur Bild-Adresse), keine Nährwerte, keine automatische Preisermittlung (Kosten werden geschätzt eingegeben).
+
+## 3. Vorgehen & Artefakte
+Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse je Phase.
+
+### 3.1 Understand & Define
+- **Zielgruppenverständnis:** ✏️ TODO Ivi: _[Problemraumanalyse aus Übung 1–3 (Nutzer:innen / Bedürfnisse / Kontext / HMW), Recherche bestehender Lösungen (z. B. Rezept-Apps, Social Media), (Proto-)Persona]_
+  - Entwurf HMW-Fragen: «Wie könnten wir Studierenden helfen, mit wenig Zeit und Geld selbst zu kochen?», «Wie könnten wir Studierenden helfen, ihre bewährten Rezepte schnell wiederzufinden?»
+- **Wesentliche Erkenntnisse:** ✏️ TODO Ivi: _[Stichpunkte aus eigener Recherche]_
+
+### 3.2 Sketch
+- **Variantenüberblick:** ✏️ TODO Ivi: _[kurz]_
+- **Skizzen:** ✏️ TODO Ivi: _[Eigene Skizzen mehrerer Varianten (z. B. Kartenübersicht vs. Liste, Formular auf einer Seite vs. Schritt-für-Schritt-Assistent); Unterschiede kurz dokumentieren.]_
+
+### 3.3 Decide
+- **Gewählte Variante & Begründung:** ✏️ TODO Ivi: _[Entscheidkriterien nennen]_
+- **End-to-End-Ablauf:** ✏️ TODO Ivi: _[Beschreibung inkl. User Journey Map]_
+- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). ✏️ TODO Ivi: _[Screenshots mit kurzen Beschreibungen]_
+
+### 3.4 Prototype
+
+#### 3.4.1. Entwurf (Design)
+- **Informationsarchitektur:**
+  - Hauptnavigation (oben, immer sichtbar): «Rezepte» (Übersicht), «Favoriten» (gefilterte Übersicht), «+ Neues Rezept» (primäre Aktion, farbig hervorgehoben).
+  - Übersicht → Detail → Bearbeiten; von jeder Unterseite führt ein «Zurück»-Link eine Ebene nach oben.
+  - Seiten: Übersicht `/`, Detail `/rezepte/[id]`, Erfassen `/rezepte/neu`, Bearbeiten `/rezepte/[id]/bearbeiten`.
+- **User Interface Design:** ✏️ TODO Ivi: _[Screenshots der wichtigsten Screens mit kurzen Erläuterungen einfügen, z. B. in `docs/screenshots/`]_
+- **Designentscheidungen:**
+  - **Mobile first:** Gekocht wird mit dem Handy in der Hand. Grosse Touch-Ziele (mind. 44 px), einspaltiges Layout auf kleinen Bildschirmen, kompakte Navigation.
+  - **Kosten pro Portion statt Gesamtkosten** auf den Karten, weil Rezepte mit unterschiedlicher Portionenzahl sonst nicht vergleichbar sind.
+  - **Portionenrechner direkt bei den Zutaten** (+/−), mit Brüchen (½, ¼) statt Dezimalzahlen, weil Mengen so in der Küche lesbar sind.
+  - **Löschen mit Bestätigung im Seitenfluss** statt Browser-Dialog: Die Folge («kann nicht rückgängig gemacht werden») ist direkt sichtbar.
+  - **Rückmeldungen:** Erfolgsmeldung nach Speichern/Löschen, Fehlermeldungen direkt beim betroffenen Feld plus Zusammenfassung oben im Formular; Eingaben bleiben bei Fehlern erhalten.
+  - **Zutaten als Zeilen (Menge, Einheit, Name)** statt Freitext, damit der Portionenrechner Mengen umrechnen kann. Komma und Brüche («1,5», «1/2») werden akzeptiert.
+  - Warme, ruhige Farbgebung (Orange als Akzentfarbe für primäre Aktionen), Emoji je Kategorie als Platzhalter, wenn kein Bild vorhanden ist.
+
+#### 3.4.2. Umsetzung (Technik)
+- **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes) und TypeScript. Bibliotheken: [`postgres`](https://github.com/porsager/postgres) (Datenbanktreiber), [`@netlify/database`](https://www.npmjs.com/package/@netlify/database) (stellt die Netlify-Datenbank bereit), [`@sveltejs/adapter-netlify`](https://svelte.dev/docs/kit/adapter-netlify); für Entwicklung und Tests [`@electric-sql/pglite`](https://pglite.dev/) (eingebettetes Postgres) und Vitest.
+- **Tooling:** Visual Studio Code, Git/GitHub, Netlify. Den Einsatz von KI beschreibt Kapitel [6](#6-ki-deklaration).
+- **Vorgehen bei der Implementierung:** Die erste lauffähige Version (Mindestumfang: CRUD für Rezepte mit Datenbank) wurde mit dem KI-Agenten Claude Code erstellt, auf Basis der Kursunterlagen und der Anforderungen. Reihenfolge: Projekt-Setup → Datenmodell und Datenzugriff mit automatisierten Tests → Seiten und Formulare → Prüfung im Browser (Desktop und Handy-Ansicht) → Deployment. Jeder funktionierende Schritt wurde committet. Details zum Zusammenspiel siehe [Kap. 6](#6-ki-deklaration). ✏️ TODO Ivi: _[eigene Überarbeitungen nach der Evaluation ergänzen]_
+- **Struktur & Komponenten:**
+  - `src/routes/+page.svelte` / `+page.server.ts` – Übersicht mit Suche, Filter, Sortierung (GET-Parameter, damit Links teilbar sind und der Zurück-Button funktioniert)
+  - `src/routes/rezepte/[id]/` – Detailseite mit Portionenrechner; Form Actions `favorite` und `delete`
+  - `src/routes/rezepte/neu/` und `src/routes/rezepte/[id]/bearbeiten/` – Erfassen und Bearbeiten (Form Actions)
+  - `src/lib/components/RecipeForm.svelte` – gemeinsames Formular (dynamische Zutatenzeilen, Fehleranzeige)
+  - `src/lib/recipes.ts` – Typen und reine Funktionen: Validierung (`parseRecipeForm`), Umrechnung (`scaleAmount`), Formatierung (`formatAmount`, `formatChf`)
+  - `src/lib/server/` – Datenbankzugriff (`db.ts`, `schema.ts`, `recipes.ts`)
+  - Kein globaler Store nötig: Daten kommen über `load`-Funktionen; lokaler UI-State (z. B. Portionen, Lösch-Bestätigung) mit `$state`/`$derived`.
+- **Daten & Schnittstellen:**
+  - Postgres-Datenbank (Netlify Database). Tabellen `recipes` (Titel, Beschreibung, Kategorie, Zeit, Portionen, Kosten, Bild-Adresse, Schritte, Favorit, Zeitstempel) und `ingredients` (Rezept-ID, Position, Name, Menge, Einheit; `ON DELETE CASCADE`).
+  - Tabellen und Beispielrezepte werden beim ersten Zugriff automatisch angelegt (`src/lib/server/schema.ts`).
+  - Lesen über `load`-Funktionen, Schreiben über SvelteKit Form Actions (funktionieren auch ohne JavaScript, mit `use:enhance` ohne Neuladen). Validierung auf dem Server.
+  - Rezept und Zutaten werden in einer einzigen SQL-Anweisung gespeichert (atomar). Alle Abfragen sind parametrisiert (Schutz vor SQL-Injection).
+- **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut bei jedem Push auf `main` automatisch neu.
+- **Besondere Entscheidungen:**
+  - Keine Anmeldung: vereinfacht den Test, dafür sehen alle dieselben Rezepte.
+  - Lokal läuft ohne Einrichtung eine eingebettete Datenbank (PGlite), in Produktion Postgres. Dieselben SQL-Anweisungen für beide.
+  - Bilder nur per Adresse (URL) statt Upload, um den Mindestumfang nicht zu gefährden.
+
+### 3.5 Validate
+
+> **Hinweis:** Die Evaluation muss nachvollziehbar dokumentiert sein. Belegt die beschriebenen Beobachtungen und Resultate durch geeignete Nachweise und verlinkt diese im Feld «Nachweise». Die Materialien können im Repository abgelegt oder im Anhang aufgeführt werden. Personenbezogene Angaben sind zu anonymisieren.
+
+- **Getestete Version:** Separat deployt; Link und Commit/Tag siehe «Getestete Version» in der [Projektübersicht](#projektübersicht--zugänge).
+- **Ziele der Prüfung:** (Entwurf, ✏️ TODO Ivi: anpassen)
+  - Finden Testpersonen ohne Hilfe ein passendes günstiges/schnelles Rezept?
+  - Ist das Erfassen eines eigenen Rezepts verständlich und in angemessener Zeit machbar?
+  - Werden Portionenrechner, Bearbeiten und Löschen gefunden und verstanden?
+- **Vorgehen:** ✏️ TODO Ivi: _[moderiert/unmoderiert; remote/on-site; Thinking Aloud?]_
+- **Stichprobe:** ✏️ TODO Ivi: _[Mit wem wurde getestet? Profil; Anzahl]_
+- **Aufgaben/Szenarien:** (Entwurf)
+  1. «Du hast noch Eier zu Hause. Finde ein Rezept mit Eiern und öffne es.»
+  2. «Welches Rezept ist am günstigsten pro Portion?»
+  3. «Du kochst den Linsen-Dal für 6 Personen. Wie viele Gramm Linsen brauchst du?»
+  4. «Erfasse dein Lieblingsrezept (oder: Toast mit Käse, 2 Zutaten, 2 Schritte).»
+  5. «Ändere bei deinem Rezept die Zubereitungszeit auf 10 Minuten.»
+  6. «Markiere ein Rezept als Favorit und finde es danach über die Favoriten wieder.»
+  7. «Lösche dein erfasstes Rezept wieder.»
+- **Kennzahlen & Beobachtungen:** ✏️ TODO Ivi: _[z. B. Erfolgsquote je Aufgabe, Zeitbedarf, Anzahl Fehler/Hilfestellungen, SUS-Fragebogen, qualitative Findings]_
+- **Nachweise:** ✏️ TODO Ivi: _[anonymisierte Testprotokolle, z. B. in `docs/evaluation/`]_
+- **Zusammenfassung der Resultate:** ✏️ TODO Ivi
+- **Abgeleitete Verbesserungen:** ✏️ TODO Ivi
+
+## 4. Erweiterungen [Optional]
+Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
+
+> **Hinweis zur Bewertung:** Nur dokumentierte Erweiterungen werden bewertet. Für nicht dokumentierte Erweiterungen oder Erweiterungen, deren Beschreibung bzw. Nachweise die folgenden Vorgaben nicht erfüllen, werden keine Punkte vergeben.
+
+### 4.1 Software-Erweiterungen
+
+#### 4.1.1 Portionenrechner
+- **Beschreibung & Nutzen:** Auf der Detailseite lässt sich die Portionenzahl mit +/− anpassen. Alle Zutatenmengen und die geschätzten Kosten werden live umgerechnet und als gut lesbare Brüche (½, ¼, ⅓) angezeigt. Nutzen: Meal Prep und Kochen für die WG ohne Kopfrechnen.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt Anzeigen, Erfassen und Bearbeiten von Daten; die Umrechnung ist eine zusätzliche Funktion.
+- **Umsetzung:** Reine Funktionen `scaleAmount` und `formatAmount` in [`src/lib/recipes.ts`](src/lib/recipes.ts), UI in [`src/routes/rezepte/[id]/+page.svelte`](src/routes/rezepte/%5Bid%5D/+page.svelte) (`servings` als `$derived`-Wert, der überschrieben werden kann). Tests in [`src/lib/recipes.test.ts`](src/lib/recipes.test.ts).
+- **Nachweise:** ✏️ TODO Ivi: _[Screenshot Detailseite mit umgerechneten Mengen]_
+- **Bezug zur Evaluation:** Nein
+
+#### 4.1.2 Suche, Filter und Sortierung
+- **Beschreibung & Nutzen:** Volltextsuche über Titel, Beschreibung **und Zutaten**, Filter nach Kategorie und Favoriten, Sortierung nach neueste/schnellste/günstigste (pro Portion)/Name. Nutzen: Rezepte für vorhandene Zutaten und nach den Hauptkriterien der Zielgruppe (Zeit, Preis) finden.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt das Laden und Anzeigen; Suche, Filter und Sortierung gehen darüber hinaus.
+- **Umsetzung:** `listRecipes` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts) (parametrisierte SQL-Abfrage), Filterformular per GET in [`src/routes/+page.svelte`](src/routes/+page.svelte). Tests in [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts).
+- **Nachweise:** ✏️ TODO Ivi: _[Screenshot Übersicht mit Suchbegriff]_
+- **Bezug zur Evaluation:** Nein
+
+#### 4.1.3 Favoriten
+- **Beschreibung & Nutzen:** Rezepte können mit einem Stern als Favorit markiert und über die Navigation «Favoriten» gesammelt angezeigt werden.
+- **Abgrenzung zum Mindestumfang:** Zusätzliche Funktion über Erfassen/Bearbeiten hinaus.
+- **Umsetzung:** Form Action `favorite` in [`src/routes/rezepte/[id]/+page.server.ts`](src/routes/rezepte/%5Bid%5D/+page.server.ts), `setFavorite` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts).
+- **Nachweise:** ✏️ TODO Ivi: _[Screenshot]_
+- **Bezug zur Evaluation:** Nein
+
+<!-- Weitere geplante Erweiterungen (nach der Evaluation): Einkaufsliste aus mehreren Rezepten, Wochenplaner, Kochmodus mit Timer, Bild-Upload. -->
+
+### 4.2 Weitere Erweiterungen
+
+#### 4.2.1 Automatisierte Tests und Agenten-Konfiguration
+- **Beschreibung & Nutzen:** Unit- und Datenbanktests (Vitest mit In-Memory-Postgres) für Validierung, Umrechnung und alle Datenbankoperationen; `AGENTS.md` mit Projektkontext und Arbeitsregeln für KI-Agenten. Nutzen: Änderungen (auch durch KI) werden automatisch geprüft, Agenten arbeiten nach festen Konventionen.
+- **Abgrenzung zum Mindestumfang:** Tests und Agenten-Konfiguration sind nicht verlangt.
+- **Umsetzung:** [`src/lib/recipes.test.ts`](src/lib/recipes.test.ts), [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts), [`AGENTS.md`](AGENTS.md). Ausführen mit `npm run test`.
+- **Nachweise:** ✏️ TODO Ivi: _[Screenshot der Testausgabe «15 passed»]_
+- **Bezug zur Evaluation:** Nein
+
+## 5. Projektorganisation [Optional]
+
+- **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/`, Agenten-Kontext in `AGENTS.md`, Dokumentation in dieser README.
+- **Issue-Management:** ✏️ TODO Ivi: _[z. B. GitHub Issues mit User Story und Akzeptanzkriterien pro Funktion/Verbesserung]_
+- **Commit-Praxis:** Sprechende Commits nach Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`), ein Commit pro funktionierendem Schritt.
+
+## 6. KI-Deklaration
+Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
+
+<!-- ✏️ TODO Ivi: Diesen Entwurf prüfen und an die tatsächliche Arbeitsweise anpassen und ergänzen (z. B. eigener KI-Einsatz bei Recherche oder Texten). -->
+
+### 6.1 KI-Tools
+- **Eingesetzte Tools**: Claude (Anthropic), Modell Claude Opus 5.5, als Agent in Claude Code (Cloud-Umgebung über claude.ai).
+- **Zweck & Umfang**:
+  - Implementierung der ersten lauffähigen Version (alle Dateien in `src/`, Konfiguration, Tests) durch den Agenten.
+  - Beispielrezepte (Texte) in `src/lib/server/schema.ts` von der KI verfasst.
+  - Entwurf dieser Dokumentation (Gliederung gemäss Vorlage, technische Kapitel 3.4.2, 4, 5, Entwürfe für Ziele und Testaufgaben in 3.5).
+  - Nicht mit KI: ✏️ TODO Ivi _[z. B. Skizzen, Figma-Mockup (Vorgabe: ohne KI-Funktionen), Durchführung und Auswertung der Usability-Tests, …]_
+- **Eigene Leistung (Abgrenzung):** ✏️ TODO Ivi: _[Themenwahl, Zielgruppe, Anforderungen, Recherche, Skizzen, Mockup, Evaluation, Review und Überarbeitung des Codes, …]_
+
+### 6.2 Vorgehen mit KI
+- **Arbeitsablauf & Aufgabenverteilung:** Der Agent erhielt das Ziel (Rezeptbuch-App für Studierende), die Kursunterlagen (Aufgabenstellung, Folien, README-Vorlage) und die Vorgaben (SvelteKit, Datenbank, Netlify). Er arbeitete selbständig in der Schleife Planen → Umsetzen → Prüfen (Typprüfung, Tests, Build, Screenshots) und committete jeden funktionierenden Schritt. Konten (GitHub, Netlify) und Deployment-Freigaben blieben beim Studierenden. ✏️ TODO Ivi: _[wann und wie hast du eingegriffen?]_
+- **Prompt-Vorgehen & Kontext:** Auftrag in natürlicher Sprache auf Deutsch, ergänzt mit den Kursunterlagen als Kontext. Rückfragen des Agenten (z. B. zu Hosting und Konten) wurden im Chat beantwortet.
+- **Konfiguration & Werkzeuge:** [`AGENTS.md`](AGENTS.md) mit Projektbeschreibung, Befehlen, Struktur, Konventionen und Arbeitsregeln.
+- **Prüfung & Überarbeitung:** Automatisierte Tests (15 Tests), Typprüfung (`npm run check`), manuelle Prüfung im Browser durch den Agenten (Screenshots Desktop/Handy; dabei wurde z. B. ein Fehler gefunden, bei dem der Portionenrechner beim ersten Laden «0 Portionen» zeigte). Verwendete Bibliotheken sind etablierte Open-Source-Pakete (Lizenzen siehe Anhang). ✏️ TODO Ivi: _[eigenes Review und eigene Tests beschreiben]_
+
+### 6.3 Reflexion
+✏️ TODO Ivi: _[Nutzen, Grenzen, Risiken/Qualitätssicherung, …]_
+
+## 7. Anhang [Optional]
+
+> **Hinweis zu Quellen und Urheberrecht:** Bei Verwendung fremder Inhalte (z. B. Code, Texte, Bilder, Icons, Vorlagen oder Modelle) sind die Quellen und die geltenden Lizenzen bzw. Nutzungsbedingungen anzugeben und einzuhalten.
+
+- **Quellen:**
+  - SvelteKit, Svelte (MIT) – https://svelte.dev
+  - postgres.js (Unlicense) – https://github.com/porsager/postgres
+  - PGlite (Apache-2.0 / PostgreSQL License) – https://pglite.dev
+  - @netlify/database – https://www.npmjs.com/package/@netlify/database
+  - Vitest (MIT) – https://vitest.dev
+  - Icons: System-Emojis des Betriebssystems, keine eingebundenen Bilddateien.
+  - Beispielrezepte: Texte mit KI erstellt (siehe Kap. 6), allgemein bekannte Grundrezepte.
+- **Testskript & Materialien:** ✏️ TODO Ivi
+- **Rohdaten/Auswertung:** ✏️ TODO Ivi
+
+---
+
+### Lokal starten
 
 ```bash
 npm install
-npm run dev
+npm run dev      # http://localhost:5173
+npm run test     # Tests
 ```
 
-Ohne `DATABASE_URL` nutzt die App lokal eine eingebettete Postgres-Datenbank (PGlite, Ordner `.pglite/`). Beim ersten Start werden Tabellen und Beispielrezepte angelegt.
+Ohne `DATABASE_URL` nutzt die App lokal eine eingebettete Postgres-Datenbank (PGlite, Ordner `.pglite/`). Auf Netlify wird die Datenbank über `@netlify/database` automatisch bereitgestellt (`NETLIFY_DB_URL`). Alternativ kann jede Postgres-Datenbank (z. B. Neon) über die Umgebungsvariable `DATABASE_URL` verbunden werden.
