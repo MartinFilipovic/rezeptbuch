@@ -141,12 +141,14 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
   4. Beim Nachkochen merken Sie, dass der Kuchen 10 Minuten länger braucht. Passen Sie das an.
   5. Sie möchten Ihre Lieblingsrezepte schnell wiederfinden. Sorgen Sie dafür.
   6. Ein Rezept hat Ihnen nicht geschmeckt. Entfernen Sie es.
-- **Kennzahlen & Beobachtungen:** Erfolg und Zeit pro Aufgabe wurden in dieser Runde nicht protokolliert, erfasst wurde das Feedback Grid. Qualitative Findings:
-  - **Positiv (TP1, TP2):** Favoritenfunktion («top»), Portionenrechner, Zubereitung direkt beim Rezept, Filter nach Kategorie, benutzerfreundliche und einfache Bedienung.
-  - **F1 – Unklarheit beim Bearbeiten (TP2):** Unklar, ob eine Änderung nur für die eigene Person oder für alle gilt.
-  - **F2 – Bilder fehlen (TP1, TP2).**
-  - **F3 – Wenig Rezepte (TP2).**
-  - **F4 – Nährwerte gewünscht (TP1, TP2):** Kalorien pro Gericht; Empfehlungen nach Nährwertziel («heute 80 g Protein»).
+- **Kennzahlen & Beobachtungen:**
+  - **Erfolgsquote TP1:** Aufgaben 1–5 gelöst (5/5 der durchgeführten Aufgaben), Aufgabe 6 (Löschen) nicht durchgeführt. TP2: Erfolg pro Aufgabe nicht erfasst. Zeiten wurden nicht gemessen.
+  - Qualitative Findings aus dem Feedback Grid:
+    - **Positiv (TP1, TP2):** Favoritenfunktion («top»), Portionenrechner, Zubereitung direkt beim Rezept, Filter nach Kategorie, benutzerfreundliche und einfache Bedienung.
+    - **F1 – Unklarheit beim Bearbeiten (TP2):** Unklar, ob eine Änderung nur für die eigene Person oder für alle gilt.
+    - **F2 – Bilder fehlen (TP1, TP2).**
+    - **F3 – Wenig Rezepte (TP2).**
+    - **F4 – Nährwerte gewünscht (TP1, TP2):** Kalorien pro Gericht; Empfehlungen nach Nährwertziel («heute 80 g Protein»).
 - **Nachweise:** [Ausgefüllte, anonymisierte Protokolle (PDF)](docs/evaluation/Usability-Test_Rezeptbuch_ausgefuellt.pdf), [Auswertungstabelle](docs/evaluation/auswertung.md), [Testaufgaben/Vorlage](docs/evaluation/Usability-Test_Rezeptbuch_Vorlage.pdf)
 - **Zusammenfassung der Resultate:** Beide Testpersonen bewerteten die App als benutzerfreundlich und einfach zu bedienen; besonders Favoriten, Portionenrechner und Kategorie-Filter kamen gut an. Am meisten vermisst wurden Bilder der Gerichte und Nährwertangaben. Ein Verständnisproblem gab es beim Bearbeiten: Es war nicht klar, dass alle dieselbe Rezeptsammlung teilen.
 - **Abgeleitete Verbesserungen** (priorisiert):

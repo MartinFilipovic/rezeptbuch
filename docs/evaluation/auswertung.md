@@ -5,7 +5,18 @@
 - **Ausgefüllte Protokolle (anonymisiert):** [Usability-Test_Rezeptbuch_ausgefuellt.pdf](Usability-Test_Rezeptbuch_ausgefuellt.pdf)
 - **Stichprobe:** 2 Testpersonen (TP1, TP2)
 
-> Erfasst wurde das Feedback am Ende jedes Tests (Feedback Grid). Erfolg und Zeit pro Aufgabe wurden nicht protokolliert.
+> Erfasst wurde das Feedback am Ende jedes Tests (Feedback Grid). Zeiten wurden nicht gemessen.
+
+## Aufgabenerfolg
+
+| Aufgabe | TP1 | TP2 |
+|---|---|---|
+| 1 Rezept mit Eiern finden | gelöst | nicht erfasst |
+| 2 Mengen für 6 Personen | gelöst | nicht erfasst |
+| 3 Rüeblikuchen erfassen | gelöst | nicht erfasst |
+| 4 Zeit um 10 Min. anpassen | gelöst | nicht erfasst |
+| 5 Favorit setzen | gelöst | nicht erfasst |
+| 6 Rezept löschen | nicht durchgeführt | nicht erfasst |
 
 ## Feedback Grid zusammengefasst
 
