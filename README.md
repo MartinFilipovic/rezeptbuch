@@ -9,8 +9,8 @@
 | Projekttitel | Kochbuch für Studis – Rezeptbuch-App für günstiges und schnelles Kochen |
 | Verfasser/in | ✏️ TODO Ivi: _[Name, Klasse]_ |
 | GitHub-Repository | https://github.com/MartinFilipovic/rezeptbuch |
-| Aktuelle App | ✏️ TODO Ivi: _[Netlify-Link, z. B. https://….netlify.app]_ |
-| Getestete Version | ✏️ TODO Ivi: _[Link; Commit/Tag, z. B. Tag `v0.1-usability-test` vom 16.12.2026]_ |
+| Aktuelle App | https://rezeptbuch-martin.netlify.app |
+| Getestete Version | https://rezeptbuch-martin.netlify.app – Tag [`v0.1-usability-test`](https://github.com/MartinFilipovic/rezeptbuch/releases/tag/v0.1-usability-test) (Commit `7ca42b2`, 16.12.2026). ✏️ TODO Ivi: für die Abgabe separat deployen (z. B. Netlify-Permalink dieses Deploys) |
 | Testzugänge | Nicht erforderlich (keine Anmeldung) |
 | Figma / Referenz-Mockup | ✏️ TODO Ivi: _[Direkter Link zum eigenen Figma-Mockup]_ |
 | Weitere Artefakte [Optional] | _[Links, z. B. User Journey Map oder Projektboard]_ |
