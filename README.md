@@ -164,7 +164,7 @@ flowchart TD
   - **Erfolgsquote:** 12 von 12 Aufgaben gelöst (100 %). TP2 löste alle 6 Aufgaben im Test; TP1 löste Aufgaben 1–5 im Test und holte Aufgabe 6 (Löschen) direkt danach nach («sehr benutzerfreundlich», «einfach zu bedienen»).
   - **Zeitbedarf TP1 und TP2** (nachträgliche Schätzung des Testleiters, nicht gestoppt): ca. 2 Min. pro Aufgabe, Aufgabe 4 (Bearbeiten) ca. 3 Min. (TP1 Aufgabe 6: keine Zeitangabe); passt zur Unklarheit beim Bearbeiten (F1).
   - Qualitative Findings aus dem Feedback Grid:
-    - **Positiv (TP1, TP2):** Favoritenfunktion («top»), Portionenrechner, Zubereitung direkt beim Rezept, Filter nach Kategorie, benutzerfreundliche und einfache Bedienung.
+    - **Positiv (TP1, TP2):** Favoritenfunktion, Portionenrechner, Zubereitung direkt beim Rezept, Filter nach Kategorie, benutzerfreundliche und einfache Bedienung.
     - **F1 – Unklarheit beim Bearbeiten (TP2):** Unklar, ob eine Änderung nur für die eigene Person oder für alle gilt.
     - **F2 – Bilder fehlen (TP1, TP2).**
     - **F3 – Wenig Rezepte (TP2).**

@@ -25,7 +25,7 @@
 
 | Kategorie | TP1 | TP2 |
 |---|---|---|
-| Gut | Die Favoritenfunktion fand TP1 «top». Positiv fiel auf, dass sich die Mengen an die Anzahl Portionen anpassen lassen und dass beim Rezept nicht nur die Zutaten, sondern auch die Zubereitung steht. Auch die Filter nach Kategorie (z. B. Frühstück) wurden gelobt. | TP2 fand die Webseite benutzerfreundlich und einfach zu bedienen. |
+| Gut | Die Favoritenfunktion gefiel TP1 sehr. Positiv fiel auf, dass sich die Mengen an die Anzahl Portionen anpassen lassen und dass beim Rezept nicht nur die Zutaten, sondern auch die Zubereitung steht. Auch die Filter nach Kategorie (z. B. Frühstück) wurden gelobt. | TP2 fand die Webseite benutzerfreundlich und einfach zu bedienen. |
 | Gestört / gefehlt | Es fehlen Bilder der Gerichte. | Ebenfalls fehlende Bilder; ausserdem sind ihm zu wenige Rezepte vorhanden. |
 | Unklar | – | Beim Klick auf «Bearbeiten» war unklar, ob die Änderung nur für ihn selbst oder für alle Nutzenden gilt. |
 | Ideen | Nährwerte pro Gericht anzeigen, z. B. Kalorien. | Eine Suche bzw. Empfehlung nach Nährwertziel, z. B. wenn man sich vornimmt, «heute 80 g Protein» zu essen. |
@@ -40,7 +40,7 @@ Feedback pro Arbeitsschritt (= Testaufgabe). ➕ positiv, ⚠️ Usability-Probl
 | 2 Portionen anpassen | ➕ Portionen anpassbar | – |
 | 3 Rezept erfassen | ⚠️ F2 Bilder fehlen | ⚠️ F2 Bilder fehlen |
 | 4 Rezept bearbeiten | – («Rezept anklicken, danach ändern») | ⚠️ F1 unklar, ob Änderung für alle gilt |
-| 5 Favorit setzen | ➕ Favoritenfunktion «top» | ⚠️ F5 Favoriten-Liste erst nach einem Moment gefunden |
+| 5 Favorit setzen | ➕ Favoritenfunktion | ⚠️ F5 Favoriten-Liste erst nach einem Moment gefunden |
 | 6 Rezept löschen | ➕ «sehr benutzerfreundlich», «einfach zu bedienen» | ⚠️ F6 «bisschen» Angst, aus Versehen zu löschen |
 | Gesamt | ➕ Zubereitung sichtbar · 💡 F4 Nährwerte (Kalorien) | ➕ benutzerfreundlich, einfache Bedienung · 💡 F4 Empfehlung nach Nährwertziel |
 
