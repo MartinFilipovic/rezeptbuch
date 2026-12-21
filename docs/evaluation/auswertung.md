@@ -16,8 +16,10 @@
 | 3 Rüeblikuchen erfassen | gelöst | gelöst |
 | 4 Zeit um 10 Min. anpassen | gelöst | gelöst |
 | 5 Favorit setzen | gelöst | gelöst |
-| 6 Rezept löschen | gelöst (nach dem Test nachgeholt) | gelöst |
+| 6 Rezept löschen | gelöst¹ | gelöst |
 | **Erfolgsquote** | 6/6 | 6/6 |
+
+¹ direkt im Anschluss an den Test durchgeführt.
 
 ## Feedback Grid zusammengefasst
 
