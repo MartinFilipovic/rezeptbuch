@@ -90,6 +90,25 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
   - Hauptnavigation (oben, immer sichtbar): «Rezepte» (Übersicht), «Favoriten» (gefilterte Übersicht), «+ Neues Rezept» (primäre Aktion, farbig hervorgehoben).
   - Übersicht → Detail → Bearbeiten; von jeder Unterseite führt ein «Zurück»-Link eine Ebene nach oben.
   - Seiten: Übersicht `/`, Detail `/rezepte/[id]`, Erfassen `/rezepte/neu`, Bearbeiten `/rezepte/[id]/bearbeiten`.
+  - Workflows des Prototyps:
+
+```mermaid
+flowchart TD
+    U["Übersicht<br/>(Suche, Kategorie, Sortierung)"] -->|Rezept anklicken| D["Detailseite<br/>Zutaten, Zubereitung"]
+    U -->|"Favoriten (Navigation)"| F["Übersicht gefiltert:<br/>nur Favoriten"]
+    F -->|Rezept anklicken| D
+    U -->|"+ Neues Rezept"| N["Formular: Rezept erfassen"]
+    N -->|Speichern, Eingaben gültig| D
+    N -->|Eingaben ungültig| N
+    N -->|Abbrechen| U
+    D -->|"+ / − Portionen"| D
+    D -->|"☆ Favorit"| D
+    D -->|Bearbeiten| E["Formular: Rezept bearbeiten"]
+    E -->|Speichern| D
+    E -->|Abbrechen| D
+    D -->|"Löschen → Bestätigen"| U
+    D -->|"Löschen → Abbrechen"| D
+```
 - **User Interface Design:** ✏️ TODO Martin: _[Screenshots der wichtigsten Screens mit kurzen Erläuterungen einfügen, z. B. in `docs/screenshots/`]_
 - **Designentscheidungen:**
   - **Mobile first:** Gekocht wird mit dem Handy in der Hand. Grosse Touch-Ziele (mind. 44 px), einspaltiges Layout auf kleinen Bildschirmen, kompakte Navigation.
@@ -152,15 +171,15 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
     - **F4 – Nährwerte gewünscht (TP1, TP2):** Kalorien pro Gericht; Empfehlungen nach Nährwertziel («heute 80 g Protein»).
     - **F5 – Favoriten-Liste nicht sofort gefunden (TP2, Nachfrage nach dem Test):** «ja, aber brauchte einen Moment».
     - **F6 – Unsicherheit beim Löschen (TP2, Nachfrage nach dem Test):** «bisschen» Angst, aus Versehen etwas zu löschen.
-- **Nachweise:** [Ausgefüllte, anonymisierte Protokolle (PDF)](docs/evaluation/Usability-Test_Rezeptbuch_ausgefuellt.pdf), [Auswertungstabelle](docs/evaluation/auswertung.md), [Testaufgaben/Vorlage](docs/evaluation/Usability-Test_Rezeptbuch_Vorlage.pdf)
+- **Nachweise:** [Ausgefüllte, anonymisierte Protokolle (PDF)](docs/evaluation/Usability-Test_Rezeptbuch_ausgefuellt.pdf), [Auswertung mit Issue Map und Schweregraden](docs/evaluation/auswertung.md), [Testaufgaben/Vorlage](docs/evaluation/Usability-Test_Rezeptbuch_Vorlage.pdf)
 - **Zusammenfassung der Resultate:** Beide Testpersonen bewerteten die App als benutzerfreundlich und einfach zu bedienen; besonders Favoriten, Portionenrechner und Kategorie-Filter kamen gut an. Am meisten vermisst wurden Bilder der Gerichte und Nährwertangaben. Ein Verständnisproblem gab es beim Bearbeiten: Es war nicht klar, dass alle dieselbe Rezeptsammlung teilen. Kleinere Unsicherheiten zeigten sich beim Wiederfinden der Favoriten und beim Löschen.
-- **Abgeleitete Verbesserungen** (priorisiert):
-  1. **Hinweis «Rezepte sind für alle sichtbar» beim Bearbeiten (F1):** behebt ein Verständnisproblem mit wenig Aufwand.
-  2. **Bild-Upload (F2):** von beiden Testpersonen genannt; macht die Übersicht ansprechender.
-  3. **Nährwerte pro Portion inkl. Filter, z. B. nach Protein (F4):** von beiden genannt, passt zur Zielgruppe.
-  4. **Rückmeldung nach «Favorit» mit Link zur Favoriten-Liste (F5):** z. B. «Zu Favoriten hinzugefügt – Favoriten anzeigen».
-  5. **Löschen rückgängig machen (F6):** nach dem Löschen kurz «Rückgängig» anbieten, statt nur einer Bestätigung davor.
-  6. **Mehr Beispielrezepte (F3):** geringer Aufwand.
+- **Abgeleitete Verbesserungen** (priorisiert; Issue Map, Schweregrade nach Nielsen 0–4 und Handlungsempfehlungen siehe [Auswertung](docs/evaluation/auswertung.md)):
+  1. **Hinweis «Rezepte sind für alle sichtbar» beim Erfassen/Bearbeiten** (F1, Schweregrad 2, hohe Priorität, [#1](https://github.com/MartinFilipovic/rezeptbuch/issues/1)): behebt ein Verständnisproblem mit wenig Aufwand.
+  2. **Bild-Upload** (F2, Schweregrad 2, hohe Priorität, [#2](https://github.com/MartinFilipovic/rezeptbuch/issues/2)): von beiden Testpersonen genannt.
+  3. **Nährwerte pro Portion inkl. Filter** (F4, Anforderung, [#3](https://github.com/MartinFilipovic/rezeptbuch/issues/3)): von beiden genannt, passt zur Zielgruppe.
+  4. **Rückmeldung nach «Favorit» mit Link zur Favoriten-Liste** (F5, Schweregrad 1, [#4](https://github.com/MartinFilipovic/rezeptbuch/issues/4)).
+  5. **Löschen rückgängig machen** (F6, Schweregrad 1, [#5](https://github.com/MartinFilipovic/rezeptbuch/issues/5)).
+  6. **Mehr Beispielrezepte** (F3, Schweregrad 1, [#6](https://github.com/MartinFilipovic/rezeptbuch/issues/6)).
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
@@ -204,7 +223,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 ## 5. Projektorganisation [Optional]
 
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/`, Agenten-Kontext in `AGENTS.md`, Dokumentation in dieser README.
-- **Issue-Management:** ✏️ TODO Martin: _[z. B. GitHub Issues mit User Story und Akzeptanzkriterien pro Funktion/Verbesserung]_
+- **Issue-Management:** Jede Verbesserung aus der Evaluation und jede offene Doku-/Abgabeaufgabe ist ein [GitHub Issue](https://github.com/MartinFilipovic/rezeptbuch/issues) mit User Story, Akzeptanzkriterien und Labels (`evaluation`, `prio-hoch`, `prio-tief`, `documentation`). Commits referenzieren das Issue (z. B. `feat: … (closes #1)`).
 - **Commit-Praxis:** Sprechende Commits nach Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`), ein Commit pro funktionierendem Schritt.
 
 ## 6. KI-Deklaration

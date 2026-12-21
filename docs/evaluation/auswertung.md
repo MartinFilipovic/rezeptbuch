@@ -28,14 +28,41 @@
 | Unklar | – | Beim «Bearbeiten» unklar, ob die Änderung nur für ihn oder für alle gilt |
 | Ideen | Nährwerte pro Gericht (Kalorien usw.) | Empfehlungen nach Nährwertziel, z. B. «heute 80 g Protein» |
 
-## Findings
+## Issue Map
 
-| # | Finding | Quelle | Schwere | Abgeleitete Verbesserung |
-|---|---|---|---|---|
-| F1 | Unklar, ob Bearbeiten nur die eigene oder die gemeinsame Rezeptsammlung ändert | TP2 | mittel | Hinweis im Bearbeiten-Formular, dass Rezepte für alle sichtbar sind (kurzfristig); persönliche Sammlungen mit Konto (langfristig) |
-| F2 | Bilder der Gerichte fehlen | TP1, TP2 | mittel | Bild-Upload beim Erfassen/Bearbeiten |
-| F3 | Zu wenige Rezepte | TP2 | gering | Mehr Beispielrezepte |
-| F4 | Wunsch nach Nährwerten (Kalorien, Protein) | TP1, TP2 | Idee | Nährwerte pro Portion erfassen, anzeigen und danach filtern |
-| F5 | Favoriten-Liste erst nach einem Moment gefunden (Nachfrage nach dem Test) | TP2 | gering | Rückmeldung nach «Favorit» mit Link zur Favoriten-Liste |
-| F6 | «Bisschen» Angst, aus Versehen zu löschen (Nachfrage nach dem Test) | TP2 | gering | «Rückgängig» nach dem Löschen anbieten |
-| P1 | Favoriten, Portionenrechner, Kategorie-Filter und einfache Bedienung wurden positiv hervorgehoben | TP1, TP2 | – | Beibehalten |
+Feedback pro Arbeitsschritt (= Testaufgabe). ➕ positiv, ⚠️ Usability-Problem (Fx), 💡 Idee/Anforderung.
+
+| Arbeitsschritt | TP1 | TP2 |
+|---|---|---|
+| 1 Rezept finden (Suche/Filter) | ➕ Filter nach Kategorie | ⚠️ F3 wenig Rezepte zur Auswahl |
+| 2 Portionen anpassen | ➕ Portionen anpassbar | – |
+| 3 Rezept erfassen | ⚠️ F2 Bilder fehlen | ⚠️ F2 Bilder fehlen |
+| 4 Rezept bearbeiten | – («Rezept anklicken, danach ändern») | ⚠️ F1 unklar, ob Änderung für alle gilt |
+| 5 Favorit setzen | ➕ Favoritenfunktion «top» | ⚠️ F5 Favoriten-Liste erst nach einem Moment gefunden |
+| 6 Rezept löschen | ➕ «sehr benutzerfreundlich», «einfach zu bedienen» | ⚠️ F6 «bisschen» Angst, aus Versehen zu löschen |
+| Gesamt | ➕ Zubereitung sichtbar · 💡 F4 Nährwerte (Kalorien) | ➕ benutzerfreundlich, einfache Bedienung · 💡 F4 Empfehlung nach Nährwertziel |
+
+## Bewertung der Issues
+
+Schweregrad nach Nielsen: 0 = kein Problem, 1 = kosmetisch, 2 = klein, 3 = gross, 4 = Katastrophe.
+
+| # | Issue | Quelle | Schweregrad | Bewertung | GitHub-Issue |
+|---|---|---|---|---|---|
+| F1 | Unklar, ob Bearbeiten nur die eigene oder die gemeinsame Sammlung ändert | TP2 | 2 | Ändern mit hoher Priorität | [#1](https://github.com/MartinFilipovic/rezeptbuch/issues/1) |
+| F2 | Bilder der Gerichte fehlen | TP1, TP2 | 2 | Ändern mit hoher Priorität | [#2](https://github.com/MartinFilipovic/rezeptbuch/issues/2) |
+| F3 | Zu wenige Rezepte | TP2 | 1 | Ändern mit tiefer Priorität | [#6](https://github.com/MartinFilipovic/rezeptbuch/issues/6) |
+| F4 | Nährwerte gewünscht (Kalorien, Protein) | TP1, TP2 | – (Anforderung) | Ändern mit tiefer Priorität | [#3](https://github.com/MartinFilipovic/rezeptbuch/issues/3) |
+| F5 | Favoriten-Liste nicht sofort gefunden | TP2 | 1 | Ändern mit tiefer Priorität | [#4](https://github.com/MartinFilipovic/rezeptbuch/issues/4) |
+| F6 | Unsicherheit beim Löschen | TP2 | 1 | Ändern mit tiefer Priorität | [#5](https://github.com/MartinFilipovic/rezeptbuch/issues/5) |
+| P1 | Favoriten, Portionenrechner, Kategorie-Filter, einfache Bedienung positiv | TP1, TP2 | 0 | Nichts ändern | – |
+
+<!-- ✏️ TODO Martin: Schweregrade und Prioritäten prüfen und bei Bedarf anpassen (Entwurf). -->
+
+## Handlungsempfehlungen (hohe Priorität)
+
+- **F1:** Beim Erfassen und Bearbeiten einen gut sichtbaren Hinweis anzeigen, dass Rezepte für alle sichtbar sind. Langfristig: persönliche Sammlungen mit Benutzerkonto.
+- **F2:** Bild-Upload beim Erfassen/Bearbeiten; Bild auf Karte und Detailseite anzeigen.
+
+## Fazit zum Konzept
+
+Alle durchgeführten Aufgaben wurden gelöst, die zentralen Workflows (finden, anpassen, erfassen, bearbeiten, favorisieren, löschen) funktionieren. Das Konzept muss nicht grundsätzlich angepasst werden; die Issues betreffen Rückmeldungen und fehlende Zusatzinhalte (Bilder, Nährwerte).
