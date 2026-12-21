@@ -1,6 +1,11 @@
 import { defineConfig } from 'vitest/config';
-import adapter from '@sveltejs/adapter-netlify';
+import netlifyAdapter from '@sveltejs/adapter-netlify';
+import vercelAdapter from '@sveltejs/adapter-vercel';
 import { sveltekit } from '@sveltejs/kit/vite';
+
+// Vercel sets VERCEL=1 during its build; everywhere else the Netlify adapter is used.
+const env = (globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env;
+const onVercel = Boolean(env?.VERCEL);
 
 export default defineConfig({
 	plugins: [
@@ -10,7 +15,7 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter()
+			adapter: onVercel ? vercelAdapter() : netlifyAdapter()
 		})
 	],
 	test: {
