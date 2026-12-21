@@ -60,6 +60,30 @@ Schweregrad nach Nielsen: 0 = kein Problem, 1 = kosmetisch, 2 = klein, 3 = gross
 
 <!-- ✏️ TODO Martin: Schweregrade und Prioritäten prüfen und bei Bedarf anpassen (Entwurf). -->
 
+## Interpretation
+
+Die Rückmeldungen der beiden Testpersonen lassen sich den Usability-Heuristiken nach Nielsen zuordnen. Das hilft zu verstehen, *warum* ein Problem auftritt, und nicht nur *dass* es auftritt.
+
+| # | Beobachtung | Betroffene Heuristik | Deutung |
+|---|---|---|---|
+| F1 | Unklar, ob Bearbeiten für alle gilt | Übereinstimmung mit der realen Welt | Ein «Kochbuch» wird als persönlich verstanden. Dass alle dieselbe Sammlung teilen, ist nirgends sichtbar. Die längere Zeit bei Aufgabe 4 passt dazu. |
+| F2 | Bilder fehlen | Ästhetisches und minimalistisches Design | Rezepte werden visuell ausgewählt. Ohne Bilder unterscheiden sich die Karten nur durch Text und Emoji. |
+| F3 | Wenig Rezepte | – (Inhalt) | Mit 8 Beispielrezepten liefern Suche und Filter wenige Treffer; die App wirkt dadurch leerer, als sie ist. |
+| F4 | Nährwerte gewünscht | – (neue Anforderung) | Zeigt, dass die Zielgruppe neben Preis und Zeit auch auf Ernährung achtet. |
+| F5 | Favoriten-Liste erst nach einem Moment gefunden | Sichtbarkeit des Systemstatus | Nach dem Klick auf «Favorit» fehlt ein Hinweis, wo das Rezept nun zu finden ist. |
+| F6 | «Bisschen» Angst vor versehentlichem Löschen | Benutzerkontrolle und Freiheit | Es gibt zwar eine Bestätigung, aber kein Rückgängig. |
+
+**Was sich bewährt hat:** Die Kernfunktionen für die Zielgruppe (Kategorie-Filter, Portionenrechner, Favoriten) wurden von beiden Testpersonen ohne Hilfe genutzt und ausdrücklich gelobt. Diese Funktionen bleiben unverändert.
+
+## Grenzen des Tests
+
+- **Kleine Stichprobe:** Mit 2 Testpersonen lassen sich die gröbsten Probleme finden, aber keine verlässlichen Aussagen über Häufigkeiten machen.
+- **Keine gemessenen Zeiten:** Die Zeitangaben sind eine nachträgliche Schätzung des Testleiters.
+- **Testleiter = Entwickler:** Die Testpersonen könnten sich mit Kritik zurückgehalten haben.
+- **Teilweise Nachfragen nach dem Test:** F5 und F6 stammen aus Rückfragen nach dem Test und nicht aus direkter Beobachtung.
+
+Für eine zweite Testrunde nach den Verbesserungen sind darum vorgesehen: gestoppte Zeiten pro Aufgabe, lautes Denken während des Tests und zusätzliche Testpersonen.
+
 ## Handlungsempfehlungen (hohe Priorität)
 
 - **F1:** Beim Erfassen und Bearbeiten einen gut sichtbaren Hinweis anzeigen, dass Rezepte für alle sichtbar sind. Langfristig: persönliche Sammlungen mit Benutzerkonto.
