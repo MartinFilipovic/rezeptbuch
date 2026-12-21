@@ -1,18 +1,18 @@
 # Projektdokumentation - Kochbuch für Studis
 
-<!-- ENTWURF: Abschnitte mit «✏️ TODO Ivi» erfordern eigene Arbeit (Recherche, Skizzen, Mockup, Evaluation) und müssen vor der Abgabe selbst ausgefüllt bzw. überprüft werden. -->
+<!-- ENTWURF: Abschnitte mit «✏️ TODO Martin» erfordern eigene Arbeit (Recherche, Skizzen, Mockup, Evaluation) und müssen vor der Abgabe selbst ausgefüllt bzw. überprüft werden. -->
 
 ## Projektübersicht & Zugänge
 
 | Angabe | Inhalt |
 |---|---|
 | Projekttitel | Kochbuch für Studis – Rezeptbuch-App für günstiges und schnelles Kochen |
-| Verfasser/in | ✏️ TODO Ivi: _[Name, Klasse]_ |
+| Verfasser/in | ✏️ TODO Martin: _[Name, Klasse]_ |
 | GitHub-Repository | https://github.com/MartinFilipovic/rezeptbuch |
 | Aktuelle App | https://rezeptbuch-martin.netlify.app |
-| Getestete Version | https://rezeptbuch-martin.netlify.app – Commit [`7ca42b2`](https://github.com/MartinFilipovic/rezeptbuch/commit/7ca42b23326f4b37b5d1bc8460b9c3007274b7d0) (Usability-Test 16.12.2026). ✏️ TODO Ivi: auf GitHub Tag `v0.1-usability-test` für diesen Commit anlegen und den Netlify-Permalink dieses Deploys eintragen (Deploys → Deploy auswählen → Permalink) |
+| Getestete Version | https://rezeptbuch-martin.netlify.app – Commit [`7ca42b2`](https://github.com/MartinFilipovic/rezeptbuch/commit/7ca42b23326f4b37b5d1bc8460b9c3007274b7d0) (Usability-Test 16.12.2026). ✏️ TODO Martin: auf GitHub Tag `v0.1-usability-test` für diesen Commit anlegen und den Netlify-Permalink dieses Deploys eintragen (Deploys → Deploy auswählen → Permalink) |
 | Testzugänge | Nicht erforderlich (keine Anmeldung) |
-| Figma / Referenz-Mockup | ✏️ TODO Ivi: _[Direkter Link zum eigenen Figma-Mockup]_ |
+| Figma / Referenz-Mockup | ✏️ TODO Martin: _[Direkter Link zum eigenen Figma-Mockup]_ |
 | Weitere Artefakte [Optional] | _[Links, z. B. User Journey Map oder Projektboard]_ |
 
 > **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
@@ -41,7 +41,7 @@
 ## 1. Ausgangslage
 Studierende haben wenig Zeit und ein knappes Budget. Trotzdem möchten viele selbst kochen statt in der Mensa oder am Imbiss zu essen. Rezepte sind heute verstreut (Screenshots, Social Media, Notizen, Kochbücher der Eltern), und bei den meisten Rezepten ist nicht ersichtlich, was sie kosten oder wie sie sich für eine andere Anzahl Personen anpassen lassen.
 
-- **Problem:** Studierende finden im Alltag nicht schnell genug ein passendes Rezept, das günstig und in kurzer Zeit zubereitet ist, und haben ihre bewährten Rezepte nicht an einem Ort. ✏️ TODO Ivi: _[mit Beispielen aus eigener Recherche/Interviews illustrieren]_
+- **Problem:** Studierende finden im Alltag nicht schnell genug ein passendes Rezept, das günstig und in kurzer Zeit zubereitet ist, und haben ihre bewährten Rezepte nicht an einem Ort. ✏️ TODO Martin: _[mit Beispielen aus eigener Recherche/Interviews illustrieren]_
 - **Ziele:**
   - Eigene Rezepte an einem Ort erfassen, wiederfinden, anpassen und löschen.
   - Auf einen Blick sehen, wie lange ein Rezept dauert und was eine Portion kostet.
@@ -70,18 +70,18 @@ Eine mobile-taugliche Web-App, in der Studierende ihre Rezepte sammeln. Jedes Re
 Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse je Phase.
 
 ### 3.1 Understand & Define
-- **Zielgruppenverständnis:** ✏️ TODO Ivi: _[Problemraumanalyse aus Übung 1–3 (Nutzer:innen / Bedürfnisse / Kontext / HMW), Recherche bestehender Lösungen (z. B. Rezept-Apps, Social Media), (Proto-)Persona]_
+- **Zielgruppenverständnis:** ✏️ TODO Martin: _[Problemraumanalyse aus Übung 1–3 (Nutzer:innen / Bedürfnisse / Kontext / HMW), Recherche bestehender Lösungen (z. B. Rezept-Apps, Social Media), (Proto-)Persona]_
   - Entwurf HMW-Fragen: «Wie könnten wir Studierenden helfen, mit wenig Zeit und Geld selbst zu kochen?», «Wie könnten wir Studierenden helfen, ihre bewährten Rezepte schnell wiederzufinden?»
-- **Wesentliche Erkenntnisse:** ✏️ TODO Ivi: _[Stichpunkte aus eigener Recherche]_
+- **Wesentliche Erkenntnisse:** ✏️ TODO Martin: _[Stichpunkte aus eigener Recherche]_
 
 ### 3.2 Sketch
-- **Variantenüberblick:** ✏️ TODO Ivi: _[kurz]_
-- **Skizzen:** ✏️ TODO Ivi: _[Eigene Skizzen mehrerer Varianten (z. B. Kartenübersicht vs. Liste, Formular auf einer Seite vs. Schritt-für-Schritt-Assistent); Unterschiede kurz dokumentieren.]_
+- **Variantenüberblick:** ✏️ TODO Martin: _[kurz]_
+- **Skizzen:** ✏️ TODO Martin: _[Eigene Skizzen mehrerer Varianten (z. B. Kartenübersicht vs. Liste, Formular auf einer Seite vs. Schritt-für-Schritt-Assistent); Unterschiede kurz dokumentieren.]_
 
 ### 3.3 Decide
-- **Gewählte Variante & Begründung:** ✏️ TODO Ivi: _[Entscheidkriterien nennen]_
-- **End-to-End-Ablauf:** ✏️ TODO Ivi: _[Beschreibung inkl. User Journey Map]_
-- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). ✏️ TODO Ivi: _[Screenshots mit kurzen Beschreibungen]_
+- **Gewählte Variante & Begründung:** ✏️ TODO Martin: _[Entscheidkriterien nennen]_
+- **End-to-End-Ablauf:** ✏️ TODO Martin: _[Beschreibung inkl. User Journey Map]_
+- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). ✏️ TODO Martin: _[Screenshots mit kurzen Beschreibungen]_
 
 ### 3.4 Prototype
 
@@ -90,7 +90,7 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
   - Hauptnavigation (oben, immer sichtbar): «Rezepte» (Übersicht), «Favoriten» (gefilterte Übersicht), «+ Neues Rezept» (primäre Aktion, farbig hervorgehoben).
   - Übersicht → Detail → Bearbeiten; von jeder Unterseite führt ein «Zurück»-Link eine Ebene nach oben.
   - Seiten: Übersicht `/`, Detail `/rezepte/[id]`, Erfassen `/rezepte/neu`, Bearbeiten `/rezepte/[id]/bearbeiten`.
-- **User Interface Design:** ✏️ TODO Ivi: _[Screenshots der wichtigsten Screens mit kurzen Erläuterungen einfügen, z. B. in `docs/screenshots/`]_
+- **User Interface Design:** ✏️ TODO Martin: _[Screenshots der wichtigsten Screens mit kurzen Erläuterungen einfügen, z. B. in `docs/screenshots/`]_
 - **Designentscheidungen:**
   - **Mobile first:** Gekocht wird mit dem Handy in der Hand. Grosse Touch-Ziele (mind. 44 px), einspaltiges Layout auf kleinen Bildschirmen, kompakte Navigation.
   - **Kosten pro Portion statt Gesamtkosten** auf den Karten, weil Rezepte mit unterschiedlicher Portionenzahl sonst nicht vergleichbar sind.
@@ -103,7 +103,7 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
 #### 3.4.2. Umsetzung (Technik)
 - **Technologie-Stack:** SvelteKit 3 (verbindliche Vorgabe) mit Svelte 5 (Runes) und TypeScript. Bibliotheken: [`postgres`](https://github.com/porsager/postgres) (Datenbanktreiber), [`@netlify/database`](https://www.npmjs.com/package/@netlify/database) (stellt die Netlify-Datenbank bereit), [`@sveltejs/adapter-netlify`](https://svelte.dev/docs/kit/adapter-netlify); für Entwicklung und Tests [`@electric-sql/pglite`](https://pglite.dev/) (eingebettetes Postgres) und Vitest.
 - **Tooling:** Visual Studio Code, Git/GitHub, Netlify. Den Einsatz von KI beschreibt Kapitel [6](#6-ki-deklaration).
-- **Vorgehen bei der Implementierung:** Die erste lauffähige Version (Mindestumfang: CRUD für Rezepte mit Datenbank) wurde mit dem KI-Agenten Claude Code erstellt, auf Basis der Kursunterlagen und der Anforderungen. Reihenfolge: Projekt-Setup → Datenmodell und Datenzugriff mit automatisierten Tests → Seiten und Formulare → Prüfung im Browser (Desktop und Handy-Ansicht) → Deployment. Jeder funktionierende Schritt wurde committet. Details zum Zusammenspiel siehe [Kap. 6](#6-ki-deklaration). ✏️ TODO Ivi: _[eigene Überarbeitungen nach der Evaluation ergänzen]_
+- **Vorgehen bei der Implementierung:** Die erste lauffähige Version (Mindestumfang: CRUD für Rezepte mit Datenbank) wurde mit dem KI-Agenten Claude Code erstellt, auf Basis der Kursunterlagen und der Anforderungen. Reihenfolge: Projekt-Setup → Datenmodell und Datenzugriff mit automatisierten Tests → Seiten und Formulare → Prüfung im Browser (Desktop und Handy-Ansicht) → Deployment. Jeder funktionierende Schritt wurde committet. Details zum Zusammenspiel siehe [Kap. 6](#6-ki-deklaration). ✏️ TODO Martin: _[eigene Überarbeitungen nach der Evaluation ergänzen]_
 - **Struktur & Komponenten:**
   - `src/routes/+page.svelte` / `+page.server.ts` – Übersicht mit Suche, Filter, Sortierung (GET-Parameter, damit Links teilbar sind und der Zurück-Button funktioniert)
   - `src/routes/rezepte/[id]/` – Detailseite mit Portionenrechner; Form Actions `favorite` und `delete`
@@ -132,8 +132,8 @@ Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse
   - Finden Testpersonen ohne Hilfe ein passendes Rezept (Suche, Filter)?
   - Sind Portionenrechner, Erfassen, Bearbeiten, Favoriten und Löschen verständlich?
   - Was fehlt der Zielgruppe noch (Input für Erweiterungen)?
-- **Vorgehen:** Moderierter Test mit der deployten Version; die Testpersonen lösten 6 Aufgaben, danach wurde mündlich Feedback nach dem Feedback Grid (gut / gestört / unklar / Ideen) eingeholt und vom Testleiter notiert. ✏️ TODO Ivi: _[on-site oder remote, Gerät (Handy/Laptop), Thinking Aloud ja/nein ergänzen]_
-- **Stichprobe:** 2 Testpersonen (TP1, TP2), Durchführung am 16.12.2026. ✏️ TODO Ivi: _[Profil ergänzen, z. B. Studierende, Alter, Kochgewohnheiten]_
+- **Vorgehen:** Moderierter Test mit der deployten Version; die Testpersonen lösten 6 Aufgaben, danach wurde mündlich Feedback nach dem Feedback Grid (gut / gestört / unklar / Ideen) eingeholt und vom Testleiter notiert. ✏️ TODO Martin: _[on-site oder remote, Gerät (Handy/Laptop), Thinking Aloud ja/nein ergänzen]_
+- **Stichprobe:** 2 Testpersonen (TP1, TP2), Durchführung am 16.12.2026. ✏️ TODO Martin: _[Profil ergänzen, z. B. Studierende, Alter, Kochgewohnheiten]_
 - **Aufgaben/Szenarien:** Ausgangslage: «Sie sind Student:in mit wenig Zeit und Budget und wollen Ihre Rezepte an einem Ort sammeln.»
   1. Sie haben noch Eier im Kühlschrank. Finden Sie ein Rezept, in dem Eier vorkommen.
   2. Heute Abend kommen 6 Freunde zum Essen. Finden Sie heraus, wie viel von jeder Zutat Sie dafür brauchen.
@@ -173,21 +173,21 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Beschreibung & Nutzen:** Auf der Detailseite lässt sich die Portionenzahl mit +/− anpassen. Alle Zutatenmengen und die geschätzten Kosten werden live umgerechnet und als gut lesbare Brüche (½, ¼, ⅓) angezeigt. Nutzen: Meal Prep und Kochen für die WG ohne Kopfrechnen.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt Anzeigen, Erfassen und Bearbeiten von Daten; die Umrechnung ist eine zusätzliche Funktion.
 - **Umsetzung:** Reine Funktionen `scaleAmount` und `formatAmount` in [`src/lib/recipes.ts`](src/lib/recipes.ts), UI in [`src/routes/rezepte/[id]/+page.svelte`](src/routes/rezepte/%5Bid%5D/+page.svelte) (`servings` als `$derived`-Wert, der überschrieben werden kann). Tests in [`src/lib/recipes.test.ts`](src/lib/recipes.test.ts).
-- **Nachweise:** ✏️ TODO Ivi: _[Screenshot Detailseite mit umgerechneten Mengen]_
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot Detailseite mit umgerechneten Mengen]_
 - **Bezug zur Evaluation:** Nein
 
 #### 4.1.2 Suche, Filter und Sortierung
 - **Beschreibung & Nutzen:** Volltextsuche über Titel, Beschreibung **und Zutaten**, Filter nach Kategorie und Favoriten, Sortierung nach neueste/schnellste/günstigste (pro Portion)/Name. Nutzen: Rezepte für vorhandene Zutaten und nach den Hauptkriterien der Zielgruppe (Zeit, Preis) finden.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt das Laden und Anzeigen; Suche, Filter und Sortierung gehen darüber hinaus.
 - **Umsetzung:** `listRecipes` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts) (parametrisierte SQL-Abfrage), Filterformular per GET in [`src/routes/+page.svelte`](src/routes/+page.svelte). Tests in [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts).
-- **Nachweise:** ✏️ TODO Ivi: _[Screenshot Übersicht mit Suchbegriff]_
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot Übersicht mit Suchbegriff]_
 - **Bezug zur Evaluation:** Nein
 
 #### 4.1.3 Favoriten
 - **Beschreibung & Nutzen:** Rezepte können mit einem Stern als Favorit markiert und über die Navigation «Favoriten» gesammelt angezeigt werden.
 - **Abgrenzung zum Mindestumfang:** Zusätzliche Funktion über Erfassen/Bearbeiten hinaus.
 - **Umsetzung:** Form Action `favorite` in [`src/routes/rezepte/[id]/+page.server.ts`](src/routes/rezepte/%5Bid%5D/+page.server.ts), `setFavorite` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts).
-- **Nachweise:** ✏️ TODO Ivi: _[Screenshot]_
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot]_
 - **Bezug zur Evaluation:** Nein
 
 <!-- Weitere geplante Erweiterungen (nach der Evaluation): Einkaufsliste aus mehreren Rezepten, Wochenplaner, Kochmodus mit Timer, Bild-Upload. -->
@@ -198,19 +198,19 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Beschreibung & Nutzen:** Unit- und Datenbanktests (Vitest mit In-Memory-Postgres) für Validierung, Umrechnung und alle Datenbankoperationen; `AGENTS.md` mit Projektkontext und Arbeitsregeln für KI-Agenten. Nutzen: Änderungen (auch durch KI) werden automatisch geprüft, Agenten arbeiten nach festen Konventionen.
 - **Abgrenzung zum Mindestumfang:** Tests und Agenten-Konfiguration sind nicht verlangt.
 - **Umsetzung:** [`src/lib/recipes.test.ts`](src/lib/recipes.test.ts), [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts), [`AGENTS.md`](AGENTS.md). Ausführen mit `npm run test`.
-- **Nachweise:** ✏️ TODO Ivi: _[Screenshot der Testausgabe «15 passed»]_
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Testausgabe «15 passed»]_
 - **Bezug zur Evaluation:** Nein
 
 ## 5. Projektorganisation [Optional]
 
 - **Repository & Struktur:** Repository-Link siehe [Projektübersicht](#projektübersicht--zugänge). Code in `src/`, Agenten-Kontext in `AGENTS.md`, Dokumentation in dieser README.
-- **Issue-Management:** ✏️ TODO Ivi: _[z. B. GitHub Issues mit User Story und Akzeptanzkriterien pro Funktion/Verbesserung]_
+- **Issue-Management:** ✏️ TODO Martin: _[z. B. GitHub Issues mit User Story und Akzeptanzkriterien pro Funktion/Verbesserung]_
 - **Commit-Praxis:** Sprechende Commits nach Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`), ein Commit pro funktionierendem Schritt.
 
 ## 6. KI-Deklaration
 Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im Projekt.
 
-<!-- ✏️ TODO Ivi: Diesen Entwurf prüfen und an die tatsächliche Arbeitsweise anpassen und ergänzen (z. B. eigener KI-Einsatz bei Recherche oder Texten). -->
+<!-- ✏️ TODO Martin: Diesen Entwurf prüfen und an die tatsächliche Arbeitsweise anpassen und ergänzen (z. B. eigener KI-Einsatz bei Recherche oder Texten). -->
 
 ### 6.1 KI-Tools
 - **Eingesetzte Tools**: Claude (Anthropic), Modell Claude Opus 5.5, als Agent in Claude Code (Cloud-Umgebung über claude.ai).
@@ -218,17 +218,17 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Implementierung der ersten lauffähigen Version (alle Dateien in `src/`, Konfiguration, Tests) durch den Agenten.
   - Beispielrezepte (Texte) in `src/lib/server/schema.ts` von der KI verfasst.
   - Entwurf dieser Dokumentation (Gliederung gemäss Vorlage, technische Kapitel 3.4.2, 4, 5, Entwürfe für Ziele und Testaufgaben in 3.5).
-  - Nicht mit KI: ✏️ TODO Ivi _[z. B. Skizzen, Figma-Mockup (Vorgabe: ohne KI-Funktionen), Durchführung und Auswertung der Usability-Tests, …]_
-- **Eigene Leistung (Abgrenzung):** ✏️ TODO Ivi: _[Themenwahl, Zielgruppe, Anforderungen, Recherche, Skizzen, Mockup, Evaluation, Review und Überarbeitung des Codes, …]_
+  - Nicht mit KI: ✏️ TODO Martin _[z. B. Skizzen, Figma-Mockup (Vorgabe: ohne KI-Funktionen), Durchführung und Auswertung der Usability-Tests, …]_
+- **Eigene Leistung (Abgrenzung):** ✏️ TODO Martin: _[Themenwahl, Zielgruppe, Anforderungen, Recherche, Skizzen, Mockup, Evaluation, Review und Überarbeitung des Codes, …]_
 
 ### 6.2 Vorgehen mit KI
-- **Arbeitsablauf & Aufgabenverteilung:** Der Agent erhielt das Ziel (Rezeptbuch-App für Studierende), die Kursunterlagen (Aufgabenstellung, Folien, README-Vorlage) und die Vorgaben (SvelteKit, Datenbank, Netlify). Er arbeitete selbständig in der Schleife Planen → Umsetzen → Prüfen (Typprüfung, Tests, Build, Screenshots) und committete jeden funktionierenden Schritt. Konten (GitHub, Netlify) und Deployment-Freigaben blieben beim Studierenden. ✏️ TODO Ivi: _[wann und wie hast du eingegriffen?]_
+- **Arbeitsablauf & Aufgabenverteilung:** Der Agent erhielt das Ziel (Rezeptbuch-App für Studierende), die Kursunterlagen (Aufgabenstellung, Folien, README-Vorlage) und die Vorgaben (SvelteKit, Datenbank, Netlify). Er arbeitete selbständig in der Schleife Planen → Umsetzen → Prüfen (Typprüfung, Tests, Build, Screenshots) und committete jeden funktionierenden Schritt. Konten (GitHub, Netlify) und Deployment-Freigaben blieben beim Studierenden. ✏️ TODO Martin: _[wann und wie hast du eingegriffen?]_
 - **Prompt-Vorgehen & Kontext:** Auftrag in natürlicher Sprache auf Deutsch, ergänzt mit den Kursunterlagen als Kontext. Rückfragen des Agenten (z. B. zu Hosting und Konten) wurden im Chat beantwortet.
 - **Konfiguration & Werkzeuge:** [`AGENTS.md`](AGENTS.md) mit Projektbeschreibung, Befehlen, Struktur, Konventionen und Arbeitsregeln.
-- **Prüfung & Überarbeitung:** Automatisierte Tests (15 Tests), Typprüfung (`npm run check`), manuelle Prüfung im Browser durch den Agenten (Screenshots Desktop/Handy; dabei wurde z. B. ein Fehler gefunden, bei dem der Portionenrechner beim ersten Laden «0 Portionen» zeigte). Verwendete Bibliotheken sind etablierte Open-Source-Pakete (Lizenzen siehe Anhang). ✏️ TODO Ivi: _[eigenes Review und eigene Tests beschreiben]_
+- **Prüfung & Überarbeitung:** Automatisierte Tests (15 Tests), Typprüfung (`npm run check`), manuelle Prüfung im Browser durch den Agenten (Screenshots Desktop/Handy; dabei wurde z. B. ein Fehler gefunden, bei dem der Portionenrechner beim ersten Laden «0 Portionen» zeigte). Verwendete Bibliotheken sind etablierte Open-Source-Pakete (Lizenzen siehe Anhang). ✏️ TODO Martin: _[eigenes Review und eigene Tests beschreiben]_
 
 ### 6.3 Reflexion
-✏️ TODO Ivi: _[Nutzen, Grenzen, Risiken/Qualitätssicherung, …]_
+✏️ TODO Martin: _[Nutzen, Grenzen, Risiken/Qualitätssicherung, …]_
 
 ## 7. Anhang [Optional]
 
