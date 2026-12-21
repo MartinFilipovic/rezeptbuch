@@ -25,7 +25,7 @@
 
 | Kategorie | TP1 | TP2 |
 |---|---|---|
-| Gut | Die Favoritenfunktion fand TP1 «top». Positiv fiel auf, dass sich die Mengen an die Anzahl Portionen anpassen lassen und dass beim Rezept nicht nur die Zutaten, sondern auch die Zubereitung steht. Auch die Filter nach Kategorie (z. B. Frühstück) wurden gelobt. | TP2 fand die Webseite insgesamt gut: benutzerfreundlich und einfach zu bedienen. |
+| Gut | Die Favoritenfunktion fand TP1 «top». Positiv fiel auf, dass sich die Mengen an die Anzahl Portionen anpassen lassen und dass beim Rezept nicht nur die Zutaten, sondern auch die Zubereitung steht. Auch die Filter nach Kategorie (z. B. Frühstück) wurden gelobt. | TP2 fand die Webseite benutzerfreundlich und einfach zu bedienen. |
 | Gestört / gefehlt | Es fehlen Bilder der Gerichte. | Ebenfalls fehlende Bilder; ausserdem sind ihm zu wenige Rezepte vorhanden. |
 | Unklar | – | Beim Klick auf «Bearbeiten» war unklar, ob die Änderung nur für ihn selbst oder für alle Nutzenden gilt. |
 | Ideen | Nährwerte pro Gericht anzeigen, z. B. Kalorien. | Eine Suche bzw. Empfehlung nach Nährwertziel, z. B. wenn man sich vornimmt, «heute 80 g Protein» zu essen. |
