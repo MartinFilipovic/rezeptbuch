@@ -20,6 +20,6 @@ export const actions: Actions = {
 	delete: async ({ params }) => {
 		const title = await deleteRecipe(await getDb(), parseId(params.id));
 		if (title === null) error(404, 'Rezept nicht gefunden');
-		redirect(303, `/?geloescht=${encodeURIComponent(title)}`);
+		redirect(303, `/?geloescht=${encodeURIComponent(title)}&rezept=${parseId(params.id)}`);
 	}
 };

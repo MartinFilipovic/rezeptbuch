@@ -26,6 +26,17 @@ CREATE TABLE IF NOT EXISTS ingredients (
 	unit TEXT NOT NULL DEFAULT ''
 );
 CREATE INDEX IF NOT EXISTS ingredients_recipe_idx ON ingredients(recipe_id);
+ALTER TABLE recipes ADD COLUMN IF NOT EXISTS deleted_at TIMESTAMPTZ;
+CREATE TABLE IF NOT EXISTS images (
+	id SERIAL PRIMARY KEY,
+	content_type TEXT NOT NULL,
+	data_base64 TEXT NOT NULL,
+	created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+CREATE TABLE IF NOT EXISTS app_meta (
+	key TEXT PRIMARY KEY,
+	value TEXT NOT NULL
+);
 `;
 
 /** Example recipes (written for this prototype) so the app is not empty on first start. */
@@ -173,14 +184,263 @@ export const SEED_RECIPES: RecipeInput[] = [
 			{ amount: 60, unit: 'g', name: 'Mehl' },
 			{ amount: null, unit: '', name: 'Butter oder Öl zum Braten' }
 		]
+	},
+	// Added after the usability test (TP2: «wenig Rezepte»), so search and filters find more.
+	{
+		title: 'Tomatenrisotto',
+		description: 'Cremig, ohne Rahm und mit Zutaten aus dem Vorratsschrank.',
+		category: 'Hauptgericht',
+		prepMinutes: 35,
+		servings: 2,
+		costChf: 4.5,
+		imageUrl: null,
+		steps: 'Zwiebel fein hacken und in Olivenöl glasig dünsten.\nRisottoreis dazugeben und 2 Minuten mitrösten.\nMit Gemüsebouillon und gehackten Tomaten nach und nach ablöschen.\nUnter Rühren etwa 18 Minuten köcheln, bis der Reis cremig ist.\nParmesan unterrühren und mit Salz und Pfeffer abschmecken.',
+		ingredients: [
+			{ amount: 160, unit: 'g', name: 'Risottoreis' },
+			{ amount: 400, unit: 'g', name: 'gehackte Tomaten (Dose)' },
+			{ amount: 500, unit: 'ml', name: 'Gemüsebouillon' },
+			{ amount: 1, unit: '', name: 'Zwiebel' },
+			{ amount: 30, unit: 'g', name: 'Parmesan' },
+			{ amount: 2, unit: 'EL', name: 'Olivenöl' }
+		]
+	},
+	{
+		title: 'Ofengemüse mit Feta',
+		description: 'Alles aufs Blech, der Ofen macht den Rest.',
+		category: 'Hauptgericht',
+		prepMinutes: 40,
+		servings: 2,
+		costChf: 7,
+		imageUrl: null,
+		steps: 'Ofen auf 200 °C vorheizen.\nKartoffeln, Peperoni, Zucchetti und Zwiebel in Stücke schneiden.\nGemüse mit Öl, Salz und Paprikapulver mischen und auf einem Blech verteilen.\nFeta zerbröckeln und darüberstreuen.\nIm Ofen 30 Minuten backen, bis das Gemüse leicht gebräunt ist.',
+		ingredients: [
+			{ amount: 400, unit: 'g', name: 'Kartoffeln' },
+			{ amount: 1, unit: '', name: 'Peperoni' },
+			{ amount: 1, unit: '', name: 'Zucchetti' },
+			{ amount: 1, unit: '', name: 'rote Zwiebel' },
+			{ amount: 150, unit: 'g', name: 'Feta' },
+			{ amount: 3, unit: 'EL', name: 'Olivenöl' },
+			{ amount: 1, unit: 'TL', name: 'Paprikapulver' }
+		]
+	},
+	{
+		title: 'Chili sin Carne',
+		description: 'Grosse Portion zum Vorkochen, schmeckt am zweiten Tag noch besser.',
+		category: 'Hauptgericht',
+		prepMinutes: 40,
+		servings: 4,
+		costChf: 8,
+		imageUrl: null,
+		steps: 'Zwiebel und Knoblauch hacken und in Öl andünsten.\nPeperoni würfeln und kurz mitbraten.\nKreuzkümmel, Paprika und Chili dazugeben.\nTomaten, Kidneybohnen und Mais (abgespült) dazugeben.\nZugedeckt 25 Minuten köcheln lassen und abschmecken.\nMit Reis oder Brot servieren.',
+		ingredients: [
+			{ amount: 2, unit: '', name: 'Dosen Kidneybohnen' },
+			{ amount: 1, unit: '', name: 'Dose Mais' },
+			{ amount: 800, unit: 'g', name: 'gehackte Tomaten (Dose)' },
+			{ amount: 1, unit: '', name: 'Peperoni' },
+			{ amount: 1, unit: '', name: 'Zwiebel' },
+			{ amount: 2, unit: '', name: 'Knoblauchzehen' },
+			{ amount: 2, unit: 'TL', name: 'Kreuzkümmel' },
+			{ amount: 1, unit: 'TL', name: 'Chilipulver' }
+		]
+	},
+	{
+		title: 'Pasta mit Thon-Tomatensauce',
+		description: 'Schnell, günstig und mit viel Protein.',
+		category: 'Hauptgericht',
+		prepMinutes: 20,
+		servings: 2,
+		costChf: 4,
+		imageUrl: null,
+		steps: 'Pasta nach Packungsangabe in Salzwasser kochen.\nZwiebel hacken und in Öl andünsten.\nTomaten dazugeben und 10 Minuten köcheln.\nThon abtropfen, zerzupfen und in der Sauce erwärmen.\nMit Oregano, Salz und Pfeffer würzen und mit der Pasta mischen.',
+		ingredients: [
+			{ amount: 200, unit: 'g', name: 'Penne' },
+			{ amount: 1, unit: '', name: 'Dose Thon' },
+			{ amount: 400, unit: 'g', name: 'gehackte Tomaten (Dose)' },
+			{ amount: 1, unit: '', name: 'Zwiebel' },
+			{ amount: 1, unit: 'TL', name: 'Oregano' }
+		]
+	},
+	{
+		title: 'Griechischer Salat',
+		description: 'Frisch, ohne Kochen und in 10 Minuten bereit.',
+		category: 'Salat',
+		prepMinutes: 10,
+		servings: 2,
+		costChf: 6,
+		imageUrl: null,
+		steps: 'Tomaten, Gurke und Peperoni in Stücke schneiden.\nZwiebel in feine Ringe schneiden.\nAlles mit Oliven mischen.\nFeta darauflegen, mit Olivenöl, Oregano, Salz und Pfeffer würzen.',
+		ingredients: [
+			{ amount: 3, unit: '', name: 'Tomaten' },
+			{ amount: 0.5, unit: '', name: 'Gurke' },
+			{ amount: 1, unit: '', name: 'grüne Peperoni' },
+			{ amount: 0.5, unit: '', name: 'rote Zwiebel' },
+			{ amount: 100, unit: 'g', name: 'Feta' },
+			{ amount: 50, unit: 'g', name: 'schwarze Oliven' },
+			{ amount: 2, unit: 'EL', name: 'Olivenöl' }
+		]
+	},
+	{
+		title: 'Couscous-Salat',
+		description: 'Ideal als Lunch zum Mitnehmen in die Uni.',
+		category: 'Salat',
+		prepMinutes: 15,
+		servings: 2,
+		costChf: 4,
+		imageUrl: null,
+		steps: 'Couscous mit der gleichen Menge heisser Bouillon übergiessen und 5 Minuten quellen lassen.\nGurke, Tomaten und Peterli klein schneiden.\nCouscous mit einer Gabel auflockern.\nGemüse untermischen und mit Zitronensaft, Öl, Salz und Pfeffer abschmecken.',
+		ingredients: [
+			{ amount: 150, unit: 'g', name: 'Couscous' },
+			{ amount: 150, unit: 'ml', name: 'Gemüsebouillon' },
+			{ amount: 0.5, unit: '', name: 'Gurke' },
+			{ amount: 2, unit: '', name: 'Tomaten' },
+			{ amount: 1, unit: 'Bund', name: 'Peterli' },
+			{ amount: 1, unit: '', name: 'Zitrone' },
+			{ amount: 2, unit: 'EL', name: 'Olivenöl' }
+		]
+	},
+	{
+		title: 'Kartoffelsalat',
+		description: 'Mit Essig-Öl-Sauce statt Mayonnaise, passt zu allem.',
+		category: 'Salat',
+		prepMinutes: 35,
+		servings: 4,
+		costChf: 4.5,
+		imageUrl: null,
+		steps: 'Kartoffeln mit Schale in Salzwasser 20 Minuten kochen.\nKartoffeln schälen, etwas abkühlen lassen und in Scheiben schneiden.\nZwiebel fein hacken und mit Bouillon, Essig, Senf und Öl verrühren.\nSauce über die warmen Kartoffeln giessen, mischen und 10 Minuten ziehen lassen.\nMit Schnittlauch bestreuen.',
+		ingredients: [
+			{ amount: 800, unit: 'g', name: 'festkochende Kartoffeln' },
+			{ amount: 1, unit: '', name: 'Zwiebel' },
+			{ amount: 150, unit: 'ml', name: 'Gemüsebouillon' },
+			{ amount: 3, unit: 'EL', name: 'Essig' },
+			{ amount: 1, unit: 'TL', name: 'Senf' },
+			{ amount: 3, unit: 'EL', name: 'Öl' },
+			{ amount: null, unit: '', name: 'Schnittlauch' }
+		]
+	},
+	{
+		title: 'Rührei-Wrap',
+		description: 'Sättigendes Frühstück, auch für unterwegs.',
+		category: 'Frühstück',
+		prepMinutes: 10,
+		servings: 1,
+		costChf: 2.5,
+		imageUrl: null,
+		steps: 'Eier mit Salz und Pfeffer verquirlen.\nIn einer Pfanne mit etwas Butter bei mittlerer Hitze 3 Minuten stocken lassen.\nTortilla kurz in der Pfanne erwärmen.\nRührei, Käse und Tomate auf die Tortilla geben und einrollen.',
+		ingredients: [
+			{ amount: 2, unit: '', name: 'Eier' },
+			{ amount: 1, unit: '', name: 'Tortilla' },
+			{ amount: 30, unit: 'g', name: 'Reibkäse' },
+			{ amount: 1, unit: '', name: 'Tomate' },
+			{ amount: null, unit: '', name: 'Butter, Salz, Pfeffer' }
+		]
+	},
+	{
+		title: 'Birchermüesli',
+		description: 'Der Schweizer Klassiker, am Vorabend vorbereitet.',
+		category: 'Frühstück',
+		prepMinutes: 10,
+		servings: 2,
+		costChf: 3,
+		imageUrl: null,
+		steps: 'Haferflocken mit Milch und Joghurt mischen.\nApfel mit Schale an der Röstiraffel dazureiben.\nMit Zitronensaft und Honig abschmecken.\nÜber Nacht oder mindestens 30 Minuten im Kühlschrank ziehen lassen.\nMit Beeren oder Nüssen servieren.',
+		ingredients: [
+			{ amount: 80, unit: 'g', name: 'Haferflocken' },
+			{ amount: 150, unit: 'ml', name: 'Milch' },
+			{ amount: 180, unit: 'g', name: 'Naturjoghurt' },
+			{ amount: 1, unit: '', name: 'Apfel' },
+			{ amount: 1, unit: 'EL', name: 'Honig' },
+			{ amount: 0.5, unit: '', name: 'Zitrone' },
+			{ amount: null, unit: '', name: 'Beeren oder Nüsse' }
+		]
+	},
+	{
+		title: 'Hummus mit Gemüsesticks',
+		description: 'Selbst gemacht für einen Bruchteil vom Ladenpreis.',
+		category: 'Snack',
+		prepMinutes: 10,
+		servings: 4,
+		costChf: 4,
+		imageUrl: null,
+		steps: 'Kichererbsen abgiessen und etwas Flüssigkeit aufbewahren.\nMit Tahini, Zitronensaft, Knoblauch, Kreuzkümmel und Salz fein pürieren.\nSo viel Flüssigkeit dazugeben, bis der Hummus cremig ist.\nRüebli und Gurke in Stängel schneiden und dazu servieren.',
+		ingredients: [
+			{ amount: 1, unit: '', name: 'Dose Kichererbsen' },
+			{ amount: 2, unit: 'EL', name: 'Tahini' },
+			{ amount: 1, unit: '', name: 'Zitrone' },
+			{ amount: 1, unit: '', name: 'Knoblauchzehe' },
+			{ amount: 0.5, unit: 'TL', name: 'Kreuzkümmel' },
+			{ amount: 2, unit: '', name: 'Rüebli' },
+			{ amount: 0.5, unit: '', name: 'Gurke' }
+		]
+	},
+	{
+		title: 'Bohnen-Quesadillas',
+		description: 'Knusprig, käsig und in 15 Minuten fertig.',
+		category: 'Snack',
+		prepMinutes: 15,
+		servings: 2,
+		costChf: 5,
+		imageUrl: null,
+		steps: 'Bohnen abspülen und mit einer Gabel grob zerdrücken.\nMit Mais, Paprikapulver und Salz mischen.\nMasse auf die Hälfte jeder Tortilla streichen, Käse darüberstreuen und zuklappen.\nIn einer Pfanne ohne Öl pro Seite 3 Minuten goldbraun braten.\nIn Stücke schneiden und mit Salsa servieren.',
+		ingredients: [
+			{ amount: 4, unit: '', name: 'Tortillas' },
+			{ amount: 1, unit: '', name: 'Dose schwarze Bohnen' },
+			{ amount: 100, unit: 'g', name: 'Mais (Dose)' },
+			{ amount: 100, unit: 'g', name: 'Reibkäse' },
+			{ amount: 1, unit: 'TL', name: 'Paprikapulver' },
+			{ amount: null, unit: '', name: 'Salsa' }
+		]
+	},
+	{
+		title: 'Apfel-Crumble',
+		description: 'Warmes Dessert mit nur fünf Zutaten.',
+		category: 'Dessert',
+		prepMinutes: 40,
+		servings: 4,
+		costChf: 4,
+		imageUrl: null,
+		steps: 'Ofen auf 180 °C vorheizen.\nÄpfel schälen, in Würfel schneiden, mit Zimt mischen und in eine Gratinform geben.\nMehl, Zucker und kalte Butter mit den Fingern zu Streuseln verreiben.\nStreusel über die Äpfel verteilen.\nIm Ofen 25 Minuten backen, bis die Streusel goldbraun sind.',
+		ingredients: [
+			{ amount: 4, unit: '', name: 'Äpfel' },
+			{ amount: 100, unit: 'g', name: 'Mehl' },
+			{ amount: 70, unit: 'g', name: 'Zucker' },
+			{ amount: 70, unit: 'g', name: 'Butter' },
+			{ amount: 1, unit: 'TL', name: 'Zimt' }
+		]
 	}
 ];
 
 /** Inserts the example recipes once, when the recipes table is empty. */
+/** Number of example recipes in the first version of the app (before the usability test). */
+const FIRST_SEED_COUNT = 8;
+
+/**
+ * Inserts the example recipes into an empty database. A database that was seeded with the first
+ * 8 recipes receives the newer example recipes once (tracked in app_meta, so deleted examples
+ * do not come back).
+ */
 export async function seedDatabase(db: Db): Promise<void> {
-	const [{ count }] = await db.query<{ count: number }>('SELECT COUNT(*)::int AS count FROM recipes');
-	if (count > 0) return;
-	for (const recipe of SEED_RECIPES) {
+	const [meta] = await db.query<{ value: string }>(
+		"SELECT value FROM app_meta WHERE key = 'seed_count'"
+	);
+	let seeded = meta ? Number(meta.value) : null;
+	if (seeded === null) {
+		const [{ count }] = await db.query<{ count: number }>('SELECT COUNT(*)::int AS count FROM recipes');
+		seeded = count > 0 ? FIRST_SEED_COUNT : 0;
+	}
+	if (seeded >= SEED_RECIPES.length) return;
+	// Claim the seeding first, so two server instances starting at once do not both insert.
+	const target = String(SEED_RECIPES.length);
+	const claimed = meta
+		? await db.query(
+				"UPDATE app_meta SET value = $1 WHERE key = 'seed_count' AND value = $2 RETURNING key",
+				[target, meta.value]
+			)
+		: await db.query(
+				"INSERT INTO app_meta (key, value) VALUES ('seed_count', $1) ON CONFLICT (key) DO NOTHING RETURNING key",
+				[target]
+			);
+	if (claimed.length === 0) return;
+	for (const recipe of SEED_RECIPES.slice(seeded)) {
 		await createRecipe(db, recipe);
 	}
 }

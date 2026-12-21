@@ -7,10 +7,12 @@ import {
 	deleteRecipe,
 	getRecipe,
 	listRecipes,
+	restoreRecipe,
 	setFavorite,
 	updateRecipe
 } from './recipes.ts';
 import type { RecipeInput } from '#lib/recipes.ts';
+import { applyImageUpload, getImage } from './images.ts';
 
 let db: Db;
 
@@ -68,11 +70,30 @@ describe('recipe repository', () => {
 		expect(count).toBe(0);
 	});
 
-	it('deletes a recipe together with its ingredients', async () => {
+	it('deletes a recipe so it is hidden, and can restore it', async () => {
 		const id = await createRecipe(db, sample);
 		expect(await deleteRecipe(db, id)).toBe('Testrezept');
 		expect(await getRecipe(db, id)).toBeNull();
-		const [{ count }] = await db.query<{ count: number }>('SELECT COUNT(*)::int AS count FROM ingredients');
+		expect(await listRecipes(db)).toEqual([]);
+		expect(await setFavorite(db, id, true)).toBe(false);
+		expect(await updateRecipe(db, id, sample)).toBe(false);
+		expect(await deleteRecipe(db, id)).toBeNull();
+
+		expect(await restoreRecipe(db, id)).toBe(true);
+		expect((await getRecipe(db, id))?.ingredients).toEqual(sample.ingredients);
+		expect(await restoreRecipe(db, id)).toBe(false);
+	});
+
+	it('removes recipes deleted more than a day ago for good', async () => {
+		const old = await createRecipe(db, sample);
+		await deleteRecipe(db, old);
+		await db.query("UPDATE recipes SET deleted_at = NOW() - INTERVAL '25 hours' WHERE id = $1", [old]);
+		await deleteRecipe(db, await createRecipe(db, sample));
+		expect(await restoreRecipe(db, old)).toBe(false);
+		const [{ count }] = await db.query<{ count: number }>(
+			'SELECT COUNT(*)::int AS count FROM ingredients WHERE recipe_id = $1',
+			[old]
+		);
 		expect(count).toBe(0);
 	});
 
@@ -102,5 +123,46 @@ describe('recipe repository', () => {
 		await seedDatabase(db);
 		await seedDatabase(db);
 		expect((await listRecipes(db)).length).toBe(SEED_RECIPES.length);
+	});
+
+	it('filters by maximum price per serving and maximum time', async () => {
+		await seedDatabase(db);
+		const cheap = await listRecipes(db, { maxCostPerServing: 2 });
+		expect(cheap.length).toBeGreaterThan(0);
+		expect(cheap.every((r) => r.costChf !== null && r.costChf / r.servings <= 2)).toBe(true);
+		const quick = await listRecipes(db, { maxMinutes: 15 });
+		expect(quick.length).toBeGreaterThan(0);
+		expect(quick.every((r) => r.prepMinutes <= 15)).toBe(true);
+	});
+
+	it('adds the newer example recipes once to a database seeded with the first 8', async () => {
+		for (const recipe of SEED_RECIPES.slice(0, 8)) await createRecipe(db, recipe);
+		const [first] = await listRecipes(db, { q: 'Shakshuka' });
+		await deleteRecipe(db, first.id);
+		await seedDatabase(db);
+		expect((await listRecipes(db)).length).toBe(SEED_RECIPES.length - 1);
+		await seedDatabase(db);
+		expect((await listRecipes(db)).length).toBe(SEED_RECIPES.length - 1);
+	});
+
+	it('stores uploaded images and applies them to the recipe', async () => {
+		const form = new FormData();
+		form.set('imageFile', new File([new Uint8Array([255, 216, 255, 1, 2, 3])], 'foto.jpg', { type: 'image/jpeg' }));
+		const data = { ...sample };
+		expect(await applyImageUpload(db, form, data)).toBeNull();
+		expect(data.imageUrl).toMatch(/^\/bilder\/\d+$/);
+		const image = await getImage(db, Number(data.imageUrl!.split('/').pop()));
+		expect(image?.contentType).toBe('image/jpeg');
+		expect([...image!.bytes]).toEqual([255, 216, 255, 1, 2, 3]);
+
+		const wrong = new FormData();
+		wrong.set('imageFile', new File(['hallo'], 'text.txt', { type: 'text/plain' }));
+		expect(await applyImageUpload(db, wrong, { ...sample })).toMatch(/JPG, PNG oder WebP/);
+
+		const remove = new FormData();
+		remove.set('removeImage', '1');
+		const withImage = { ...sample, imageUrl: '/bilder/1' };
+		await applyImageUpload(db, remove, withImage);
+		expect(withImage.imageUrl).toBeNull();
 	});
 });
