@@ -107,6 +107,8 @@ flowchart TD
     E -->|Speichern| D
     E -->|Abbrechen| D
     D -->|"Löschen → Bestätigen"| U
+    U -->|"↶ Rückgängig (24 h)"| D
+    D -->|"Schritte abhaken, ⏱ Timer"| D
     D -->|"Löschen → Abbrechen"| D
 ```
 - **User Interface Design:** ✏️ TODO Martin: _[Screenshots der wichtigsten Screens mit kurzen Erläuterungen einfügen, z. B. in `docs/screenshots/`]_
@@ -114,7 +116,10 @@ flowchart TD
   - **Mobile first:** Gekocht wird mit dem Handy in der Hand. Grosse Touch-Ziele (mind. 44 px), einspaltiges Layout auf kleinen Bildschirmen, kompakte Navigation.
   - **Kosten pro Portion statt Gesamtkosten** auf den Karten, weil Rezepte mit unterschiedlicher Portionenzahl sonst nicht vergleichbar sind.
   - **Portionenrechner direkt bei den Zutaten** (+/−), mit Brüchen (½, ¼) statt Dezimalzahlen, weil Mengen so in der Küche lesbar sind.
-  - **Löschen mit Bestätigung im Seitenfluss** statt Browser-Dialog: Die Folge («kann nicht rückgängig gemacht werden») ist direkt sichtbar.
+  - **Löschen mit Bestätigung im Seitenfluss** statt Browser-Dialog. Nach der Evaluation (F6): Die Bestätigung sagt, dass das Rezept für alle gelöscht wird, und nach dem Löschen gibt es «↶ Rückgängig».
+  - **Hinweis «Rezepte sind für alle sichtbar»** oben im Formular (nach der Evaluation, F1), weil die App ein gemeinsames Kochbuch ohne Benutzerkonten ist.
+  - **Kochmodus auf der Detailseite:** Schritte abhaken und Timer direkt beim Schritt, weil man beim Kochen mit dem Handy schnell den Überblick verliert.
+  - **Foto-Upload statt Bild-Adresse** (nach der Evaluation, F2): Fotos werden im Browser verkleinert, damit der Upload auch mit dem Handy schnell geht.
   - **Rückmeldungen:** Erfolgsmeldung nach Speichern/Löschen, Fehlermeldungen direkt beim betroffenen Feld plus Zusammenfassung oben im Formular; Eingaben bleiben bei Fehlern erhalten.
   - **Zutaten als Zeilen (Menge, Einheit, Name)** statt Freitext, damit der Portionenrechner Mengen umrechnen kann. Komma und Brüche («1,5», «1/2») werden akzeptiert.
   - Warme, ruhige Farbgebung (Orange als Akzentfarbe für primäre Aktionen), Emoji je Kategorie als Platzhalter, wenn kein Bild vorhanden ist.
@@ -127,20 +132,24 @@ flowchart TD
   - `src/routes/+page.svelte` / `+page.server.ts` – Übersicht mit Suche, Filter, Sortierung (GET-Parameter, damit Links teilbar sind und der Zurück-Button funktioniert)
   - `src/routes/rezepte/[id]/` – Detailseite mit Portionenrechner; Form Actions `favorite` und `delete`
   - `src/routes/rezepte/neu/` und `src/routes/rezepte/[id]/bearbeiten/` – Erfassen und Bearbeiten (Form Actions)
-  - `src/lib/components/RecipeForm.svelte` – gemeinsames Formular (dynamische Zutatenzeilen, Fehleranzeige)
-  - `src/lib/recipes.ts` – Typen und reine Funktionen: Validierung (`parseRecipeForm`), Umrechnung (`scaleAmount`), Formatierung (`formatAmount`, `formatChf`)
-  - `src/lib/server/` – Datenbankzugriff (`db.ts`, `schema.ts`, `recipes.ts`)
+  - `src/lib/components/RecipeForm.svelte` – gemeinsames Formular (dynamische Zutatenzeilen, Fehleranzeige, Foto-Upload mit Verkleinerung im Browser)
+  - `src/lib/components/StepTimer.svelte` – Timer für einen Zubereitungsschritt (Start, Pause, Signalton)
+  - `src/lib/list-state.svelte.ts` – merkt sich die letzte Übersicht mit Filtern für «Zurück zur Übersicht»
+  - `src/routes/bilder/[id]/+server.ts` – liefert hochgeladene Fotos aus
+  - `src/lib/recipes.ts` – Typen und reine Funktionen: Validierung (`parseRecipeForm`), Umrechnung (`scaleAmount`), Formatierung (`formatAmount`, `formatChf`), Zeit im Schritt erkennen (`findStepMinutes`)
+  - `src/lib/server/` – Datenbankzugriff (`db.ts`, `schema.ts`, `recipes.ts`, `images.ts`)
   - Kein globaler Store nötig: Daten kommen über `load`-Funktionen; lokaler UI-State (z. B. Portionen, Lösch-Bestätigung) mit `$state`/`$derived`.
 - **Daten & Schnittstellen:**
-  - Postgres-Datenbank (Netlify Database). Tabellen `recipes` (Titel, Beschreibung, Kategorie, Zeit, Portionen, Kosten, Bild-Adresse, Schritte, Favorit, Zeitstempel) und `ingredients` (Rezept-ID, Position, Name, Menge, Einheit; `ON DELETE CASCADE`).
-  - Tabellen und Beispielrezepte werden beim ersten Zugriff automatisch angelegt (`src/lib/server/schema.ts`).
+  - Postgres-Datenbank (Netlify Database). Tabellen `recipes` (Titel, Beschreibung, Kategorie, Zeit, Portionen, Kosten, Bild-Adresse, Schritte, Favorit, Zeitstempel) und `ingredients` (Rezept-ID, Position, Name, Menge, Einheit; `ON DELETE CASCADE`). Nach der Evaluation dazugekommen: Spalte `deleted_at` (gelöschte Rezepte bleiben 24 Stunden wiederherstellbar), Tabelle `images` (hochgeladene Fotos) und `app_meta` (merkt sich, welche Beispielrezepte schon eingefügt wurden).
+  - Tabellen und die 20 Beispielrezepte werden beim ersten Zugriff automatisch angelegt (`src/lib/server/schema.ts`). Eine bestehende Datenbank mit den ersten 8 Rezepten erhält die neuen Beispielrezepte einmalig.
   - Lesen über `load`-Funktionen, Schreiben über SvelteKit Form Actions (funktionieren auch ohne JavaScript, mit `use:enhance` ohne Neuladen). Validierung auf dem Server.
   - Rezept und Zutaten werden in einer einzigen SQL-Anweisung gespeichert (atomar). Alle Abfragen sind parametrisiert (Schutz vor SQL-Injection).
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut bei jedem Push auf `main` automatisch neu.
 - **Besondere Entscheidungen:**
   - Keine Anmeldung: vereinfacht den Test, dafür sehen alle dieselben Rezepte.
   - Lokal läuft ohne Einrichtung eine eingebettete Datenbank (PGlite), in Produktion Postgres. Dieselben SQL-Anweisungen für beide.
-  - Bilder nur per Adresse (URL) statt Upload, um den Mindestumfang nicht zu gefährden.
+  - Fotos werden in der Datenbank gespeichert (Base64) statt in einem separaten Dateispeicher. Für einen Prototyp mit kleinen, im Browser verkleinerten Fotos ist das einfacher und funktioniert lokal und online gleich.
+  - Löschen als «Soft Delete» (`deleted_at`), damit «Rückgängig» möglich ist; nach 24 Stunden wird endgültig gelöscht.
 
 ### 3.5 Validate
 
@@ -181,6 +190,7 @@ flowchart TD
   4. **Rückmeldung nach «Favorit» mit Link zur Favoriten-Liste** (F5, Schweregrad 1, [#4](https://github.com/MartinFilipovic/rezeptbuch/issues/4)).
   5. **Löschen rückgängig machen** (F6, Schweregrad 1, [#5](https://github.com/MartinFilipovic/rezeptbuch/issues/5)).
   6. **Mehr Beispielrezepte** (F3, Schweregrad 1, [#6](https://github.com/MartinFilipovic/rezeptbuch/issues/6)).
+- **Umsetzung nach dem Test (21.12.2026):** Umgesetzt sind 1 (Hinweis), 2 (Foto-Upload), 4 (Favorit-Rückmeldung), 5 (Rückgängig) und 6 (20 statt 8 Beispielrezepte). Nährwerte (3) sind bewusst zurückgestellt. Zusätzlich behoben wurden zwei Fehler, die bei der Überprüfung nach dem Test auffielen: «Zurück zur Übersicht» verlor Suche und Filter, und die Portionenzahl oben auf der Detailseite passte sich beim Umrechnen nicht an. Details in Kapitel 4.
 
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
@@ -197,20 +207,41 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Bezug zur Evaluation:** Nein
 
 #### 4.1.2 Suche, Filter und Sortierung
-- **Beschreibung & Nutzen:** Volltextsuche über Titel, Beschreibung **und Zutaten**, Filter nach Kategorie und Favoriten, Sortierung nach neueste/schnellste/günstigste (pro Portion)/Name. Nutzen: Rezepte für vorhandene Zutaten und nach den Hauptkriterien der Zielgruppe (Zeit, Preis) finden.
+- **Beschreibung & Nutzen:** Volltextsuche über Titel, Beschreibung **und Zutaten**, Filter nach Kategorie, Favoriten, **maximalem Preis pro Portion** (bis 2/3/5 CHF) und **maximaler Zeit** (bis 15/30/45 Min.), Sortierung nach neueste/schnellste/günstigste (pro Portion)/Name. «Zurück zur Übersicht» behält Suche und Filter. Nutzen: Rezepte für vorhandene Zutaten und nach den Hauptkriterien der Zielgruppe (Zeit, Preis) finden.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt das Laden und Anzeigen; Suche, Filter und Sortierung gehen darüber hinaus.
-- **Umsetzung:** `listRecipes` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts) (parametrisierte SQL-Abfrage), Filterformular per GET in [`src/routes/+page.svelte`](src/routes/+page.svelte). Tests in [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts).
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot Übersicht mit Suchbegriff]_
-- **Bezug zur Evaluation:** Nein
+- **Umsetzung:** `listRecipes` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts) (parametrisierte SQL-Abfrage), Filterformular per GET in [`src/routes/+page.svelte`](src/routes/+page.svelte), letzte Übersicht in [`src/lib/list-state.svelte.ts`](src/lib/list-state.svelte.ts). Tests in [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts).
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot Übersicht mit Suchbegriff und Preisfilter]_
+- **Bezug zur Evaluation:** Teilweise. Suche und Kategorie-Filter wurden im Test gelobt. Preis- und Zeitfilter kamen danach dazu, weil «günstig und schnell» die Hauptkriterien der Zielgruppe sind; mit 20 statt 8 Beispielrezepten (F3) liefern die Filter auch mehr Treffer.
 
 #### 4.1.3 Favoriten
 - **Beschreibung & Nutzen:** Rezepte können mit einem Stern als Favorit markiert und über die Navigation «Favoriten» gesammelt angezeigt werden.
 - **Abgrenzung zum Mindestumfang:** Zusätzliche Funktion über Erfassen/Bearbeiten hinaus.
-- **Umsetzung:** Form Action `favorite` in [`src/routes/rezepte/[id]/+page.server.ts`](src/routes/rezepte/%5Bid%5D/+page.server.ts), `setFavorite` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts).
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot]_
-- **Bezug zur Evaluation:** Nein
+- **Umsetzung:** Form Action `favorite` in [`src/routes/rezepte/[id]/+page.server.ts`](src/routes/rezepte/%5Bid%5D/+page.server.ts), `setFavorite` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts). Nach dem Test: Bestätigung «Zu deinen Favoriten hinzugefügt» mit Link «Favoriten ansehen».
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot mit Bestätigung]_
+- **Bezug zur Evaluation:** Ja. Die Favoriten wurden gelobt, TP2 fand die Favoriten-Liste aber erst nach einem Moment (F5, [#4](https://github.com/MartinFilipovic/rezeptbuch/issues/4)). Die Bestätigung mit Link löst das.
 
-<!-- Weitere geplante Erweiterungen (nach der Evaluation): Einkaufsliste aus mehreren Rezepten, Wochenplaner, Kochmodus mit Timer, Bild-Upload. -->
+#### 4.1.4 Kochmodus: Schritte abhaken und Timer
+- **Beschreibung & Nutzen:** Beim Kochen lassen sich die Zubereitungsschritte abhaken (durchgestrichen, Anzeige «2 von 5 erledigt»). Enthält ein Schritt eine Zeitangabe («10 Minuten köcheln», «5–7 Minuten»), erscheint ein Timer-Knopf; der Timer zählt herunter und meldet sich am Ende mit Signalton und Vibration. Nutzen: Man verliert am Herd nicht den Überblick und braucht keine separate Timer-App.
+- **Abgrenzung zum Mindestumfang:** Reine Zusatzfunktion für die Nutzung beim Kochen.
+- **Umsetzung:** `findStepMinutes` und `formatCountdown` in [`src/lib/recipes.ts`](src/lib/recipes.ts) (mit Tests), Komponente [`src/lib/components/StepTimer.svelte`](src/lib/components/StepTimer.svelte), Abhaken in [`src/routes/rezepte/[id]/+page.svelte`](src/routes/rezepte/%5Bid%5D/+page.svelte).
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot Detailseite mit abgehakten Schritten und laufendem Timer]_
+- **Bezug zur Evaluation:** Nein. Eigene Idee des Studierenden nach dem Test.
+
+#### 4.1.5 Foto-Upload
+- **Beschreibung & Nutzen:** Statt einer Bild-Adresse kann direkt ein Foto vom Handy oder Computer hochgeladen werden, mit Vorschau. Grosse Fotos werden im Browser auf höchstens 1200 px verkleinert. Beim Bearbeiten kann das Bild ersetzt oder entfernt werden.
+- **Abgrenzung zum Mindestumfang:** Datei-Upload und Bildspeicherung gehen über das Erfassen von Textdaten hinaus.
+- **Umsetzung:** Upload und Verkleinerung in [`src/lib/components/RecipeForm.svelte`](src/lib/components/RecipeForm.svelte), Prüfung und Speicherung in [`src/lib/server/images.ts`](src/lib/server/images.ts) (nur JPG/PNG/WebP, max. 3 MB), Auslieferung über [`src/routes/bilder/[id]/+server.ts`](src/routes/bilder/%5Bid%5D/+server.ts). Test in [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts).
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot Formular mit Fotovorschau und Rezeptkarte mit Foto]_
+- **Bezug zur Evaluation:** Ja. Beide Testpersonen vermissten Bilder (F2, [#2](https://github.com/MartinFilipovic/rezeptbuch/issues/2)).
+
+#### 4.1.6 Löschen rückgängig machen
+- **Beschreibung & Nutzen:** Nach dem Löschen erscheint «↶ Rückgängig». Gelöschte Rezepte lassen sich 24 Stunden lang wiederherstellen, danach werden sie endgültig entfernt. Die Bestätigung weist darauf hin, dass das Rezept für alle gelöscht wird.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt kein Löschen und keine Wiederherstellung.
+- **Umsetzung:** Soft Delete mit Spalte `deleted_at`, Funktionen `deleteRecipe` und `restoreRecipe` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts), Form Action `restore` in [`src/routes/+page.server.ts`](src/routes/+page.server.ts). Tests in [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts).
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot Meldung «wurde gelöscht» mit Rückgängig]_
+- **Bezug zur Evaluation:** Ja. TP2 hatte «bisschen» Angst, aus Versehen zu löschen (F6, [#5](https://github.com/MartinFilipovic/rezeptbuch/issues/5)).
+
+<!-- Weitere mögliche Erweiterungen: Nährwerte (#3), Einkaufsliste aus mehreren Rezepten, Wochenplaner, Benutzerkonten mit eigener Sammlung. -->
 
 ### 4.2 Weitere Erweiterungen
 
@@ -218,7 +249,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Beschreibung & Nutzen:** Unit- und Datenbanktests (Vitest mit In-Memory-Postgres) für Validierung, Umrechnung und alle Datenbankoperationen; `AGENTS.md` mit Projektkontext und Arbeitsregeln für KI-Agenten. Nutzen: Änderungen (auch durch KI) werden automatisch geprüft, Agenten arbeiten nach festen Konventionen.
 - **Abgrenzung zum Mindestumfang:** Tests und Agenten-Konfiguration sind nicht verlangt.
 - **Umsetzung:** [`src/lib/recipes.test.ts`](src/lib/recipes.test.ts), [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts), [`AGENTS.md`](AGENTS.md). Ausführen mit `npm run test`.
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Testausgabe «15 passed»]_
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Testausgabe «21 passed»]_
 - **Bezug zur Evaluation:** Nein
 
 ## 5. Projektorganisation [Optional]
@@ -242,10 +273,10 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 - **Eigene Leistung (Abgrenzung):** ✏️ TODO Martin: _[Themenwahl, Zielgruppe, Anforderungen, Recherche, Skizzen, Mockup, Evaluation, Review und Überarbeitung des Codes, …]_
 
 ### 6.2 Vorgehen mit KI
-- **Arbeitsablauf & Aufgabenverteilung:** Der Agent erhielt das Ziel (Rezeptbuch-App für Studierende), die Kursunterlagen (Aufgabenstellung, Folien, README-Vorlage) und die Vorgaben (SvelteKit, Datenbank, Netlify). Er arbeitete selbständig in der Schleife Planen → Umsetzen → Prüfen (Typprüfung, Tests, Build, Screenshots) und committete jeden funktionierenden Schritt. Konten (GitHub, Netlify) und Deployment-Freigaben blieben beim Studierenden. ✏️ TODO Martin: _[wann und wie hast du eingegriffen?]_
+- **Arbeitsablauf & Aufgabenverteilung:** Der Agent erhielt das Ziel (Rezeptbuch-App für Studierende), die Kursunterlagen (Aufgabenstellung, Folien, README-Vorlage) und die Vorgaben (SvelteKit, Datenbank, Netlify). Er arbeitete selbständig in der Schleife Planen → Umsetzen → Prüfen (Typprüfung, Tests, Build, Screenshots) und committete jeden funktionierenden Schritt. Konten (GitHub, Netlify) und Deployment-Freigaben blieben beim Studierenden. Nach dem Usability-Test entschied der Studierende, welche Verbesserungen umgesetzt werden (inkl. eigener Idee «Kochmodus mit Timer»); der Agent setzte sie um und dokumentierte sie in Kapitel 3.4 und 4. ✏️ TODO Martin: _[wann und wie hast du eingegriffen?]_
 - **Prompt-Vorgehen & Kontext:** Auftrag in natürlicher Sprache auf Deutsch, ergänzt mit den Kursunterlagen als Kontext. Rückfragen des Agenten (z. B. zu Hosting und Konten) wurden im Chat beantwortet.
 - **Konfiguration & Werkzeuge:** [`AGENTS.md`](AGENTS.md) mit Projektbeschreibung, Befehlen, Struktur, Konventionen und Arbeitsregeln.
-- **Prüfung & Überarbeitung:** Automatisierte Tests (15 Tests), Typprüfung (`npm run check`), manuelle Prüfung im Browser durch den Agenten (Screenshots Desktop/Handy; dabei wurde z. B. ein Fehler gefunden, bei dem der Portionenrechner beim ersten Laden «0 Portionen» zeigte). Verwendete Bibliotheken sind etablierte Open-Source-Pakete (Lizenzen siehe Anhang). ✏️ TODO Martin: _[eigenes Review und eigene Tests beschreiben]_
+- **Prüfung & Überarbeitung:** Automatisierte Tests (21 Tests), Typprüfung (`npm run check`), manuelle Prüfung im Browser durch den Agenten (Screenshots Desktop/Handy; dabei wurde z. B. ein Fehler gefunden, bei dem der Portionenrechner beim ersten Laden «0 Portionen» zeigte). Verwendete Bibliotheken sind etablierte Open-Source-Pakete (Lizenzen siehe Anhang). ✏️ TODO Martin: _[eigenes Review und eigene Tests beschreiben]_
 
 ### 6.3 Reflexion
 ✏️ TODO Martin: _[Nutzen, Grenzen, Risiken/Qualitätssicherung, …]_
