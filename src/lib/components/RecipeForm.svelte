@@ -34,10 +34,41 @@
 	}
 
 	const errorCount = $derived(Object.keys(errors).length);
+
+	let removeImage = $state(false);
+	let previewUrl = $state<string | null>(null);
+
+	/** Shrinks a selected photo in the browser (max. 1200 px, JPEG), so uploads stay small and fast. */
+	async function onPhotoSelected(event: Event) {
+		const input = event.currentTarget as HTMLInputElement;
+		const file = input.files?.[0];
+		if (previewUrl) URL.revokeObjectURL(previewUrl);
+		previewUrl = null;
+		if (!file || !file.type.startsWith('image/')) return;
+		try {
+			const bitmap = await createImageBitmap(file);
+			const scale = Math.min(1, 1200 / Math.max(bitmap.width, bitmap.height));
+			const canvas = document.createElement('canvas');
+			canvas.width = Math.round(bitmap.width * scale);
+			canvas.height = Math.round(bitmap.height * scale);
+			canvas.getContext('2d')!.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+			const blob = await new Promise<Blob | null>((r) => canvas.toBlob(r, 'image/jpeg', 0.82));
+			if (blob) {
+				const small = new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' });
+				const transfer = new DataTransfer();
+				transfer.items.add(small);
+				input.files = transfer.files;
+			}
+		} catch {
+			// Browser cannot read the image: send the original file, the server checks it.
+		}
+		previewUrl = URL.createObjectURL(input.files?.[0] ?? file);
+	}
 </script>
 
 <form
 	method="POST"
+	enctype="multipart/form-data"
 	class="recipe-form"
 	novalidate
 	use:enhance={() => {
@@ -48,6 +79,10 @@
 		};
 	}}
 >
+	<p class="notice notice-info">
+		ℹ️ Rezepte sind für alle sichtbar: Was du hier speicherst, sehen und nutzen alle in diesem Kochbuch.
+	</p>
+
 	{#if errorCount > 0}
 		<div class="notice notice-error" role="alert">
 			Bitte korrigiere {errorCount === 1 ? 'das markierte Feld' : `die ${errorCount} markierten Felder`}.
@@ -131,15 +166,29 @@
 				{#if errors.costChf}<p class="error">{errors.costChf}</p>{/if}
 			</div>
 			<div class="field">
-				<label for="imageUrl">Bild-Adresse (optional)</label>
-				<input
-					id="imageUrl"
-					name="imageUrl"
-					type="url"
-					value={values.imageUrl}
-					placeholder="https://…"
-					aria-invalid={errors.imageUrl ? 'true' : undefined}
-				/>
+				<label for="imageFile">Foto (optional)</label>
+				<input type="hidden" name="imageUrl" value={removeImage ? '' : values.imageUrl} />
+				<div class="photo">
+					{#if previewUrl || (values.imageUrl && !removeImage)}
+						<img class="preview" src={previewUrl ?? values.imageUrl} alt="Vorschau des Fotos" />
+					{/if}
+					<div>
+						<input
+							id="imageFile"
+							name="imageFile"
+							type="file"
+							accept="image/jpeg,image/png,image/webp"
+							onchange={onPhotoSelected}
+							aria-invalid={errors.imageUrl ? 'true' : undefined}
+						/>
+						<p class="hint">Direkt vom Handy oder Computer, JPG/PNG. Grosse Fotos werden automatisch verkleinert.</p>
+						{#if values.imageUrl && !previewUrl}
+							<label class="check">
+								<input type="checkbox" name="removeImage" value="1" bind:checked={removeImage} /> Bild entfernen
+							</label>
+						{/if}
+					</div>
+				</div>
 				{#if errors.imageUrl}<p class="error">{errors.imageUrl}</p>{/if}
 			</div>
 		</div>
@@ -258,6 +307,32 @@
 		color: var(--muted);
 		font-weight: 600;
 		margin: 0.5rem 0 0.25rem;
+	}
+
+	.photo {
+		display: flex;
+		gap: 0.75rem;
+		align-items: flex-start;
+	}
+
+	.preview {
+		width: 96px;
+		height: 72px;
+		object-fit: cover;
+		border-radius: 8px;
+		border: 1px solid var(--border);
+	}
+
+	.check {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-weight: normal;
+		margin: 0.25rem 0 0;
+	}
+
+	.check input {
+		width: auto;
 	}
 
 	.remove {
