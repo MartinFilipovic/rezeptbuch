@@ -66,12 +66,12 @@ Die Rückmeldungen der beiden Testpersonen lassen sich den Usability-Heuristiken
 
 | # | Beobachtung | Betroffene Heuristik | Deutung |
 |---|---|---|---|
-| F1 | Unklar, ob Bearbeiten für alle gilt | Übereinstimmung mit der realen Welt | Ein «Kochbuch» wird als persönlich verstanden. Dass alle dieselbe Sammlung teilen, ist nirgends sichtbar. Die längere Zeit bei Aufgabe 4 passt dazu. |
+| F1 | Unklar, ob Bearbeiten für alle gilt | Übereinstimmung mit der realen Welt | Bei einem Kochbuch denkt man an das eigene, persönliche Buch. In der App teilen aber alle Nutzenden dieselben Rezepte, und das steht nirgends. Darum war unklar, ob eine Änderung auch bei anderen ankommt. Aufgabe 4 (Bearbeiten) dauerte mit ca. 3 Min. auch am längsten, was zu dieser Unsicherheit passt. |
 | F2 | Bilder fehlen | Ästhetisches und minimalistisches Design | Rezepte werden visuell ausgewählt. Ohne Bilder unterscheiden sich die Karten nur durch Text und Emoji. |
 | F3 | Wenig Rezepte | – (Inhalt) | Mit 8 Beispielrezepten liefern Suche und Filter wenige Treffer; die App wirkt dadurch leerer, als sie ist. |
 | F4 | Nährwerte gewünscht | – (neue Anforderung) | Zeigt, dass die Zielgruppe neben Preis und Zeit auch auf Ernährung achtet. |
 | F5 | Favoriten-Liste erst nach einem Moment gefunden | Sichtbarkeit des Systemstatus | Nach dem Klick auf «Favorit» fehlt ein Hinweis, wo das Rezept nun zu finden ist. |
-| F6 | «Bisschen» Angst vor versehentlichem Löschen | Benutzerkontrolle und Freiheit | Es gibt zwar eine Bestätigung, aber kein Rückgängig. |
+| F6 | «Bisschen» Angst vor versehentlichem Löschen | Benutzerkontrolle und Freiheit | Vor dem Löschen fragt die App zwar nach, ob man das Rezept wirklich löschen will. Ist das Rezept aber einmal gelöscht, lässt es sich nicht wiederherstellen. Wer sich vertut, hat keinen Ausweg, daher die Unsicherheit. |
 
 **Was sich bewährt hat:** Die Kernfunktionen für die Zielgruppe (Kategorie-Filter, Portionenrechner, Favoriten) wurden von beiden Testpersonen ohne Hilfe genutzt und ausdrücklich gelobt. Diese Funktionen bleiben unverändert.
 
