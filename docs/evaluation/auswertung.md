@@ -32,17 +32,17 @@
 
 ## Issue Map
 
-Feedback pro Arbeitsschritt (= Testaufgabe). ➕ positiv, ⚠️ Usability-Problem (Fx), 💡 Idee/Anforderung.
+Feedback pro Arbeitsschritt (= Testaufgabe). ➕ positiv, ⚠️ Usability-Problem (Fx), 💡 Idee/Anforderung. *(Nachfrage)* = Antwort auf eine Rückfrage des Testleiters nach dem Test.
 
 | Arbeitsschritt | TP1 | TP2 |
 |---|---|---|
 | 1 Rezept finden (Suche/Filter) | ➕ Filter nach Kategorie | ⚠️ F3 wenig Rezepte zur Auswahl |
-| 2 Portionen anpassen | ➕ Portionen anpassbar | – |
-| 3 Rezept erfassen | ⚠️ F2 Bilder fehlen | ⚠️ F2 Bilder fehlen |
-| 4 Rezept bearbeiten | – («Rezept anklicken, danach ändern») | ⚠️ F1 unklar, ob Änderung für alle gilt |
-| 5 Favorit setzen | ➕ Favoritenfunktion | ⚠️ F5 Favoriten-Liste erst nach einem Moment gefunden |
-| 6 Rezept löschen | ➕ «sehr benutzerfreundlich», «einfach zu bedienen» | ⚠️ F6 «bisschen» Angst, aus Versehen zu löschen |
-| Gesamt | ➕ Zubereitung sichtbar · 💡 F4 Nährwerte (Kalorien) | ➕ benutzerfreundlich, einfache Bedienung · 💡 F4 Empfehlung nach Nährwertziel |
+| 2 Portionen anpassen | ➕ Portionen anpassbar | ohne Probleme gelöst |
+| 3 Rezept erfassen | ohne Probleme gelöst | ohne Probleme gelöst |
+| 4 Rezept bearbeiten | gelöst *(Nachfrage: «Rezept anklicken, danach ändern»)* | ⚠️ F1 unklar, ob Änderung für alle gilt |
+| 5 Favorit setzen | ➕ Favoritenfunktion | ⚠️ F5 Favoriten-Liste erst nach einem Moment gefunden *(Nachfrage)* |
+| 6 Rezept löschen | ➕ «sehr benutzerfreundlich», «einfach zu bedienen» | ⚠️ F6 «bisschen» Angst, aus Versehen zu löschen *(Nachfrage)* |
+| Gesamt | ➕ Zubereitung sichtbar · ⚠️ F2 Bilder fehlen · 💡 F4 Nährwerte (Kalorien) | ➕ benutzerfreundlich, einfache Bedienung · ⚠️ F2 Bilder fehlen · 💡 F4 Empfehlung nach Nährwertziel |
 
 ## Bewertung der Issues
 
