@@ -10,7 +10,7 @@
 | Verfasser/in | ✏️ TODO Martin: _[Name, Klasse]_ |
 | GitHub-Repository | https://github.com/MartinFilipovic/rezeptbuch |
 | Aktuelle App | https://rezeptbuch-martin.netlify.app |
-| Getestete Version | https://rezeptbuch-martin.netlify.app – Commit [`7ca42b2`](https://github.com/MartinFilipovic/rezeptbuch/commit/7ca42b23326f4b37b5d1bc8460b9c3007274b7d0) (Usability-Test 16.12.2026). ✏️ TODO Martin: auf GitHub Tag `v0.1-usability-test` für diesen Commit anlegen und den Netlify-Permalink dieses Deploys eintragen (Deploys → Deploy auswählen → Permalink) |
+| Getestete Version | https://rezeptbuch-martin.netlify.app (Stand 16.12.2026) – Tag [`v0.1-usability-test`](https://github.com/MartinFilipovic/rezeptbuch/releases/tag/v0.1-usability-test). Der App-Code entspricht dem getesteten Commit [`7ca42b2`](https://github.com/MartinFilipovic/rezeptbuch/commit/7ca42b23326f4b37b5d1bc8460b9c3007274b7d0); danach wurde bis zum Tag nur die Dokumentation ergänzt. |
 | Testzugänge | Nicht erforderlich (keine Anmeldung) |
 | Figma / Referenz-Mockup | ✏️ TODO Martin: _[Direkter Link zum eigenen Figma-Mockup]_ |
 | Weitere Artefakte [Optional] | _[Links, z. B. User Journey Map oder Projektboard]_ |
