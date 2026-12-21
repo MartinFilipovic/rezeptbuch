@@ -89,6 +89,13 @@ Für eine zweite Testrunde nach den Verbesserungen sind darum vorgesehen: gestop
 - **F1:** Beim Erfassen und Bearbeiten einen gut sichtbaren Hinweis anzeigen, dass Rezepte für alle sichtbar sind. Langfristig: persönliche Sammlungen mit Benutzerkonto.
 - **F2:** Bild-Upload beim Erfassen/Bearbeiten; Bild auf Karte und Detailseite anzeigen.
 
+## Was wir aus dem Test gelernt haben
+
+- **Die App ist ein gemeinsames Kochbuch, wirkt aber wie ein persönliches.** Es gibt keine Benutzerkonten: Alle sehen dieselben Rezepte, und wer etwas bearbeitet oder löscht, ändert es für alle. Gelöschte Rezepte sind für alle weg. Das war vorher nicht als Problem erkannt worden und zeigte sich erst im Test (F1, F6).
+- **Kurzfristige Lösung für den Prototyp:** Ein Hinweis «Rezepte sind für alle sichtbar» beim Erfassen und Bearbeiten (#1) und eine Möglichkeit, das Löschen rückgängig zu machen (#5).
+- **Langfristige Lösung (Ausblick):** Benutzerkonten, damit jede Person ihre eigene Sammlung hat und fremde Rezepte nicht ändern oder löschen kann. Für diesen Prototyp ist das zu aufwendig und wird bewusst nicht umgesetzt.
+- **Die Kernfunktionen stimmen:** Filter, Portionenrechner und Favoriten wurden ohne Hilfe genutzt und gelobt. Das Konzept muss nicht grundsätzlich geändert werden.
+
 ## Fazit zum Konzept
 
 Alle durchgeführten Aufgaben wurden gelöst, die zentralen Workflows (finden, anpassen, erfassen, bearbeiten, favorisieren, löschen) funktionieren. Das Konzept muss nicht grundsätzlich angepasst werden; die Issues betreffen Rückmeldungen und fehlende Zusatzinhalte (Bilder, Nährwerte).
