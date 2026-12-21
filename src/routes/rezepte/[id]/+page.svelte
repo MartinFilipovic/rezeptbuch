@@ -6,11 +6,14 @@
 		formatAmount,
 		formatChf,
 		scaleAmount,
+		findStepMinutes,
 		splitSteps
 	} from '#lib/recipes.ts';
+	import { listState } from '#lib/list-state.svelte.ts';
+	import StepTimer from '#lib/components/StepTimer.svelte';
 	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let { data, form }: PageProps = $props();
 	const recipe = $derived(data.recipe);
 
 	// Portion calculator: starts at the recipe's servings, resets when another recipe is shown.
@@ -21,15 +24,26 @@
 
 	let confirmDelete = $state(false);
 	let showSaved = $state(true);
+
+	// Cooking mode: ticked-off steps, keyed by recipe and step (kept while the page is open).
+	let checked = $state<Record<string, boolean>>({});
+	const done = $derived(steps.map((_, i) => checked[`${recipe.id}-${i}`] ?? false));
+	const doneCount = $derived(done.filter(Boolean).length);
 </script>
 
 <svelte:head><title>{recipe.title} · Kochbuch für Studis</title></svelte:head>
 
-<a class="back" href="/">← Zurück zur Übersicht</a>
+<a class="back" href={listState.url}>← Zurück zur Übersicht</a>
 
 {#if data.saved && showSaved}
 	<div class="notice notice-success" role="status">
-		<span>{data.saved === 'neu' ? 'Rezept wurde erstellt.' : 'Änderungen wurden gespeichert.'}</span>
+		<span>
+			{data.saved === 'neu'
+				? 'Rezept wurde erstellt.'
+				: data.saved === 'wiederhergestellt'
+					? 'Rezept wurde wiederhergestellt.'
+					: 'Änderungen wurden gespeichert.'}
+		</span>
 		<button class="btn btn-ghost" onclick={() => (showSaved = false)} aria-label="Meldung schliessen">✕</button>
 	</div>
 {/if}
@@ -49,7 +63,7 @@
 			{#if recipe.description}<p>{recipe.description}</p>{/if}
 			<ul class="facts">
 				<li><strong>{recipe.prepMinutes} Min.</strong><span>Zeit</span></li>
-				<li><strong>{recipe.servings}</strong><span>Portionen</span></li>
+				<li><strong>{servings}</strong><span>Portionen</span></li>
 				<li><strong>{formatChf(perServing)}</strong><span>pro Portion</span></li>
 			</ul>
 			<div class="toolbar">
@@ -64,9 +78,19 @@
 					<button class="btn" onclick={() => (confirmDelete = true)}>🗑 Löschen</button>
 				{/if}
 			</div>
+			{#if form?.favoriteUpdated}
+				<p class="notice notice-success fav-notice" role="status">
+					{#if recipe.isFavorite}
+						<span>★ Zu deinen Favoriten hinzugefügt.</span>
+						<a href="/?favoriten=1">Favoriten ansehen →</a>
+					{:else}
+						<span>Aus den Favoriten entfernt.</span>
+					{/if}
+				</p>
+			{/if}
 			{#if confirmDelete}
 				<form method="POST" action="?/delete" class="confirm" use:enhance>
-					<p>Rezept «{recipe.title}» wirklich löschen? Das kann nicht rückgängig gemacht werden.</p>
+					<p>Rezept «{recipe.title}» löschen? Es wird für alle gelöscht. Du kannst es danach noch 24 Stunden lang wiederherstellen.</p>
 					<button type="button" class="btn" onclick={() => (confirmDelete = false)}>Abbrechen</button>
 					<button class="btn btn-danger">Ja, löschen</button>
 				</form>
@@ -111,9 +135,28 @@
 		</section>
 
 		<section class="card section">
-			<h2>Zubereitung</h2>
+			<div class="steps-head">
+				<h2>Zubereitung</h2>
+				{#if doneCount > 0}
+					<span class="progress">{doneCount} von {steps.length} erledigt</span>
+				{/if}
+			</div>
+			<p class="hint">Hake erledigte Schritte beim Kochen ab. Bei Zeitangaben kannst du einen Timer starten.</p>
 			<ol class="steps">
-				{#each steps as step, i (i)}<li>{step}</li>{/each}
+				{#each steps as step, i (i)}
+					{@const minutes = findStepMinutes(step)}
+					<li class:is-done={done[i]}>
+						<label>
+							<input
+								type="checkbox"
+								checked={done[i]}
+								onchange={(e) => (checked[`${recipe.id}-${i}`] = e.currentTarget.checked)}
+							/>
+							<span><span class="step-no">{i + 1}.</span> {step}</span>
+						</label>
+						{#if minutes !== null}<StepTimer {minutes} />{/if}
+					</li>
+				{/each}
 			</ol>
 		</section>
 	</div>
@@ -266,13 +309,62 @@
 		text-align: right;
 	}
 
+	.steps-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.5rem;
+	}
+
+	.progress {
+		color: var(--success);
+		font-weight: 600;
+		font-size: 0.9rem;
+	}
+
 	.steps {
-		padding-left: 1.25rem;
+		list-style: none;
+		padding: 0;
 		margin: 0;
 	}
 
 	.steps li {
-		padding: 0.4rem 0;
+		padding: 0.5rem 0;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.steps label {
+		display: flex;
+		gap: 0.6rem;
+		align-items: flex-start;
+		font-weight: normal;
+		margin: 0;
+		cursor: pointer;
+	}
+
+	.steps input {
+		width: 1.25rem;
+		height: 1.25rem;
+		margin-top: 0.15rem;
+		flex-shrink: 0;
+		accent-color: var(--success);
+	}
+
+	.step-no {
+		font-weight: 600;
+	}
+
+	.is-done label > span {
+		text-decoration: line-through;
+		color: var(--muted);
+	}
+
+	.steps :global(.timer) {
+		margin-left: 1.85rem;
+	}
+
+	.fav-notice {
+		margin: 1rem 0 0;
 	}
 
 	@media (max-width: 720px) {

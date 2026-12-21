@@ -117,8 +117,9 @@ export function parseRecipeForm(form: FormData): ParseResult {
 	if (costChf !== null && (Number.isNaN(costChf) || costChf > 1000))
 		errors.costChf = 'Bitte gib die Kosten als Zahl an, z. B. 4.50.';
 
-	if (values.imageUrl && !/^https?:\/\/\S+$/i.test(values.imageUrl))
-		errors.imageUrl = 'Die Bild-Adresse muss mit http:// oder https:// beginnen.';
+	// imageUrl is either a web address or an image of the app itself (uploaded photo, example image)
+	if (values.imageUrl && !/^(https?:\/\/\S+|\/[\w\-./]+)$/i.test(values.imageUrl))
+		errors.imageUrl = 'Die Bild-Adresse ist ungültig.';
 
 	const ingredients: Ingredient[] = [];
 	for (const row of values.ingredients) {
@@ -238,3 +239,25 @@ export const CATEGORY_EMOJI: Record<Category, string> = {
 	Snack: '🥪',
 	Dessert: '🥞'
 };
+
+/**
+ * Finds a cooking time in a preparation step, e.g. «10 Minuten köcheln» → 10 or
+ * «5–7 Min. stocken lassen» → 7 (the longer time of a range). Used for the step timer.
+ */
+export function findStepMinutes(step: string): number | null {
+	const match = /(\d+)(?:\s*[–-]\s*(\d+))?\s*(Minuten|Minute|Min\.?|Stunden|Stunde|Std\.?)(?![a-zäöü])/i.exec(step);
+	if (!match) return null;
+	const value = Number(match[2] ?? match[1]);
+	const minutes = /^(Stunde|Std)/i.test(match[3]) ? value * 60 : value;
+	return minutes > 0 && minutes <= 600 ? minutes : null;
+}
+
+/** Formats seconds as a countdown, e.g. 605 → «10:05». */
+export function formatCountdown(seconds: number): string {
+	const s = Math.max(0, Math.ceil(seconds));
+	return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+/** Filter options for the overview: maximum cost per serving (CHF) and maximum time (minutes). */
+export const MAX_COST_OPTIONS = [2, 3, 5] as const;
+export const MAX_MINUTES_OPTIONS = [15, 30, 45] as const;

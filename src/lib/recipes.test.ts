@@ -1,5 +1,9 @@
 import { describe, it, expect } from 'vitest';
-import { formatAmount, parseNumber, parseRecipeForm, scaleAmount, splitSteps, toFormValues } from './recipes.ts';
+import {
+	findStepMinutes,
+	formatAmount,
+	formatCountdown,
+	parseNumber, parseRecipeForm, scaleAmount, splitSteps, toFormValues } from './recipes.ts';
 
 function form(entries: [string, string][]): FormData {
 	const f = new FormData();
@@ -116,5 +120,22 @@ describe('scaling and formatting', () => {
 		});
 		expect(values.costChf).toBe('2.00');
 		expect(values.ingredients[0].amount).toBe('0.5');
+	});
+});
+
+describe('step timer helpers', () => {
+	it('finds the cooking time in a step', () => {
+		expect(findStepMinutes('Pasta 10 Minuten kochen.')).toBe(10);
+		expect(findStepMinutes('Zugedeckt 5–7 Minuten stocken lassen.')).toBe(7);
+		expect(findStepMinutes('Im Ofen 25 Min. backen')).toBe(25);
+		expect(findStepMinutes('1 Stunde ziehen lassen')).toBe(60);
+		expect(findStepMinutes('Ofen auf 200 °C vorheizen.')).toBeNull();
+		expect(findStepMinutes('2 Minutenreis')).toBeNull();
+	});
+
+	it('formats a countdown', () => {
+		expect(formatCountdown(605)).toBe('10:05');
+		expect(formatCountdown(59.2)).toBe('1:00');
+		expect(formatCountdown(-3)).toBe('0:00');
 	});
 });

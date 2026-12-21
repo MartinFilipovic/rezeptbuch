@@ -1,10 +1,31 @@
 <script lang="ts">
-	import { CATEGORIES, SORT_OPTIONS, CATEGORY_EMOJI, costPerServing, formatChf } from '#lib/recipes.ts';
+	import {
+		CATEGORIES,
+		SORT_OPTIONS,
+		CATEGORY_EMOJI,
+		MAX_COST_OPTIONS,
+		MAX_MINUTES_OPTIONS,
+		costPerServing,
+		formatChf
+	} from '#lib/recipes.ts';
+	import { page } from '$app/state';
+	import { listState } from '#lib/list-state.svelte.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 
-	const hasFilter = $derived(Boolean(data.filter.q || data.filter.category));
+	const hasFilter = $derived(
+		Boolean(data.filter.q || data.filter.category || data.filter.maxCost || data.filter.maxMinutes)
+	);
+
+	// Remember this overview (with search and filters) for «Zurück zur Übersicht».
+	$effect(() => {
+		const params = new URLSearchParams(page.url.search);
+		params.delete('geloescht');
+		params.delete('rezept');
+		const query = params.toString();
+		listState.url = query ? `/?${query}` : '/';
+	});
 </script>
 
 <svelte:head>
@@ -14,7 +35,15 @@
 {#if data.deleted}
 	<div class="notice notice-success" role="status">
 		<span>«{data.deleted}» wurde gelöscht.</span>
-		<a href={data.filter.favorites ? '/?favoriten=1' : '/'}>Schliessen</a>
+		<span class="notice-actions">
+			{#if data.deletedId}
+				<form method="POST" action="?/restore">
+					<input type="hidden" name="id" value={data.deletedId} />
+					<button class="btn">↶ Rückgängig</button>
+				</form>
+			{/if}
+			<a href={data.filter.favorites ? '/?favoriten=1' : '/'}>Schliessen</a>
+		</span>
 	</div>
 {/if}
 
@@ -44,6 +73,20 @@
 		<select id="kategorie" name="kategorie" value={data.filter.category}>
 			<option value="">Alle Kategorien</option>
 			{#each CATEGORIES as c (c)}<option value={c}>{c}</option>{/each}
+		</select>
+	</div>
+	<div>
+		<label for="maxpreis" class="visually-hidden">Preis pro Portion</label>
+		<select id="maxpreis" name="maxpreis" value={data.filter.maxCost ?? ''}>
+			<option value="">Jeder Preis</option>
+			{#each MAX_COST_OPTIONS as chf (chf)}<option value={chf}>bis {chf} CHF / Portion</option>{/each}
+		</select>
+	</div>
+	<div>
+		<label for="maxzeit" class="visually-hidden">Zeit</label>
+		<select id="maxzeit" name="maxzeit" value={data.filter.maxMinutes ?? ''}>
+			<option value="">Jede Zeit</option>
+			{#each MAX_MINUTES_OPTIONS as min (min)}<option value={min}>bis {min} Min.</option>{/each}
 		</select>
 	</div>
 	<div>
@@ -111,9 +154,23 @@
 
 	.filters {
 		display: grid;
-		grid-template-columns: 1fr auto auto auto;
+		grid-template-columns: repeat(4, 1fr) auto;
 		gap: 0.5rem;
 		padding: 0.75rem;
+	}
+
+	.notice-actions {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+
+	.notice-actions form {
+		margin: 0;
+	}
+
+	.search {
+		grid-column: 1 / -1;
 	}
 
 	.count {
