@@ -89,7 +89,12 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
     - Sie kochen oft dieselben Gerichte und haben keine Ideen für neue.
     - Für die Zubereitung schlagen sie im Internet oder auf YouTube nach und verlieren dabei ca. 30 Minuten.
     - Sie können schlecht einschätzen, wie viel sie pro Person brauchen.
-  - ✏️ TODO: _[Persona]_
+  - **Proto-Personas** (auf Basis meiner eigenen Erfahrung und der Kurzbefragung):
+    - **Persona 1: Luca Meier**
+      - Steckbrief: 25 Jahre, studiert Betriebsökonomie an der ZHAW, eigene Wohnung.
+      - Ziele und Herausforderungen: Möchte mit wenig Zeitaufwand selbst kochen. Arbeitet neben dem Studium und hat einen unregelmässigen Tagesablauf. Kocht häufig dieselben Gerichte, weil ihm neue Ideen fehlen.
+      - Typischer Satz: «Ich habe keine Lust, nach einem langen Tag noch eine halbe Stunde nach einem Rezept zu suchen.»
+    - ✏️ TODO Martin: _[Persona 2]_
   - **How-Might-We-Fragen:**
     1. Wie könnten wir Studierenden helfen, ohne grossen Suchaufwand passende und abwechslungsreiche Gerichte zu finden?
     2. Wie könnten wir Studierenden helfen, trotz eines begrenzten Budgets gut und abwechslungsreich zu kochen?
