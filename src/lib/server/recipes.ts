@@ -112,7 +112,7 @@ export async function getRecipe(db: Db, id: number): Promise<Recipe | null> {
 const INSERT_INGREDIENTS = `
 	INSERT INTO ingredients (recipe_id, position, name, amount, unit)
 	SELECT r.id, t.ord, t.x->>'name', (t.x->>'amount')::double precision, COALESCE(t.x->>'unit', '')
-	FROM r, jsonb_array_elements($9::jsonb) WITH ORDINALITY AS t(x, ord)`;
+	FROM r, jsonb_array_elements(($9::text)::jsonb) WITH ORDINALITY AS t(x, ord)`;
 
 function recipeParams(input: RecipeInput): unknown[] {
 	return [

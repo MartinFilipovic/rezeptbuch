@@ -25,7 +25,7 @@ async function connect(): Promise<Db> {
 		// Any Postgres (e.g. Neon, Supabase) via connection string
 		const { default: postgres } = await import('postgres');
 		// prepare: false keeps it compatible with connection poolers
-		const sql = postgres(connectionString, { max: 1, prepare: false, idle_timeout: 20 });
+		const sql = postgres(connectionString, { max: 1, prepare: false, idle_timeout: 20, onnotice: () => {} });
 		return {
 			query: async (text, params = []) =>
 				(await sql.unsafe(text, params as never[])) as unknown as never[],

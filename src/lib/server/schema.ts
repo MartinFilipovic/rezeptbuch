@@ -419,9 +419,17 @@ const FIRST_SEED_COUNT = 8;
  * do not come back).
  */
 export async function seedDatabase(db: Db): Promise<void> {
-	const [meta] = await db.query<{ value: string }>(
+	let [meta] = await db.query<{ value: string }>(
 		"SELECT value FROM app_meta WHERE key = 'seed_count'"
 	);
+	if (meta) {
+		// Repair: an earlier version could mark the examples as inserted although inserting failed.
+		const [{ count }] = await db.query<{ count: number }>('SELECT COUNT(*)::int AS count FROM recipes');
+		if (count === 0) {
+			await db.query("DELETE FROM app_meta WHERE key = 'seed_count'");
+			meta = undefined;
+		}
+	}
 	let seeded = meta ? Number(meta.value) : null;
 	if (seeded === null) {
 		const [{ count }] = await db.query<{ count: number }>('SELECT COUNT(*)::int AS count FROM recipes');
@@ -440,7 +448,17 @@ export async function seedDatabase(db: Db): Promise<void> {
 				[target]
 			);
 	if (claimed.length === 0) return;
-	for (const recipe of SEED_RECIPES.slice(seeded)) {
-		await createRecipe(db, recipe);
+	try {
+		for (const recipe of SEED_RECIPES.slice(seeded)) {
+			await createRecipe(db, recipe);
+		}
+	} catch (err) {
+		// Give the claim back, so the next start tries again instead of skipping the examples.
+		if (meta) {
+			await db.query("UPDATE app_meta SET value = $1 WHERE key = 'seed_count'", [meta.value]);
+		} else {
+			await db.query("DELETE FROM app_meta WHERE key = 'seed_count'");
+		}
+		throw err;
 	}
 }
