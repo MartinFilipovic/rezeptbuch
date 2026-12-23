@@ -76,6 +76,7 @@
 					{#if stats.cheapest !== null}<li>ab <strong>{formatChf(stats.cheapest)}</strong> / Portion</li>{/if}
 					{#if stats.fastest !== null}<li>ab <strong>{stats.fastest} Min.</strong></li>{/if}
 				</ul>
+				<p class="price-note">Preise: benötigter Anteil der Zutaten, günstige Migros-Produkte (Stand Dezember 2026).</p>
 			{/if}
 		</div>
 		<div class="hero-art" aria-hidden="true">
@@ -230,6 +231,12 @@
 		font-size: 0.9rem;
 		color: #5b4a3f;
 		box-shadow: 0 1px 3px #0000000f;
+	}
+
+	.hero .price-note {
+		margin-top: 0.6rem;
+		font-size: 0.8rem;
+		color: #7a685c;
 	}
 
 	.stats strong {
