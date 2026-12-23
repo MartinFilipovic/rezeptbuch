@@ -308,6 +308,9 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Implementierung der ersten lauffähigen Version (alle Dateien in `src/`, Konfiguration, Tests) durch den Agenten.
   - Beispielrezepte (Texte) in `src/lib/server/schema.ts` von der KI verfasst.
   - Entwurf dieser Dokumentation (Gliederung gemäss Vorlage, technische Kapitel 3.4.2, 4, 5, Entwürfe für Ziele und Testaufgaben in 3.5).
+  - Usability-Test: Testmaterial als Entwurf; Auswertung, Issue Map und Interpretation (`docs/evaluation/auswertung.md`) aus meinen Protokollen ausformuliert, ohne Inhalte hinzuzufügen.
+  - Verbesserungen nach dem Test (Kapitel 4.1.2–4.1.6) und Wechsel auf Vercel/Neon inkl. Fehlerbehebung programmiert (siehe «Probleme und Lösungen» in 3.4.2).
+  - Kapitel 3.1: Recherche mit Quellen (UZH/BFS, BLV) gesucht; meine Stichworte und die Kurzbefragung ins README übertragen und daraus die Erkenntnisse formuliert; Feedback zu meinen HMW-Fragen (die endgültige Formulierung habe ich gewählt).
   - Nicht mit KI: ✏️ TODO Martin _[z. B. Skizzen, Figma-Mockup (Vorgabe: ohne KI-Funktionen), Durchführung und Auswertung der Usability-Tests, …]_
 - **Eigene Leistung (Abgrenzung):** ✏️ TODO Martin: _[Themenwahl, Zielgruppe, Anforderungen, Recherche, Skizzen, Mockup, Evaluation, Review und Überarbeitung des Codes, …]_
 
