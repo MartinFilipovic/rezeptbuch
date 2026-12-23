@@ -419,9 +419,9 @@ const FIRST_SEED_COUNT = 8;
  * do not come back).
  */
 export async function seedDatabase(db: Db): Promise<void> {
-	let [meta] = await db.query<{ value: string }>(
-		"SELECT value FROM app_meta WHERE key = 'seed_count'"
-	);
+	let meta: { value: string } | undefined = (
+		await db.query<{ value: string }>("SELECT value FROM app_meta WHERE key = 'seed_count'")
+	)[0];
 	if (meta) {
 		// Repair: an earlier version could mark the examples as inserted although inserting failed.
 		const [{ count }] = await db.query<{ count: number }>('SELECT COUNT(*)::int AS count FROM recipes');
