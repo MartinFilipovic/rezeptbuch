@@ -85,7 +85,7 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
     - Für Verpflegung rechnet die Universität Zürich in ihrem Budget für Studierende mit ca. CHF 450 pro Monat (CHF 250 zuhause, CHF 200 auswärts), auf Basis der BFS-Erhebung 2020 ([UZH-Budgetvorlage](https://www.studienfinanzierung.uzh.ch/dam/jcr:dd3e9d27-09d0-4b35-acf4-e9c9447b4de9/Budgetvorlage_UZH.pdf)).
     - Rund drei Viertel der Studierenden arbeiten neben dem Studium, im Schnitt 9,7 Stunden pro Semesterwoche ([BFS, Studien- und Lebensbedingungen 2020](https://statistik.admin.ch/en/news/2020-0438)).
     - In der Schweiz werden zu wenig Gemüse, Früchte und Hülsenfrüchte gegessen ([BLV, menuCH](https://www.blv.admin.ch/de/menuch-ergebnisse)).
-  - **Kurzbefragung von Mitstudierenden** (23.12.2026, mündlich, ✏️ TODO Martin: _[Anzahl Personen]_): Sie sehen es fast gleich wie ich.
+  - **Kurzbefragung von Mitstudierenden** (23.12.2026, mündlich, 2 Personen): Sie sehen es fast gleich wie ich.
     - Sie kochen oft dieselben Gerichte und haben keine Ideen für neue.
     - Für die Zubereitung schlagen sie im Internet oder auf YouTube nach und verlieren dabei ca. 30 Minuten.
     - Sie können schlecht einschätzen, wie viel sie pro Person brauchen.
