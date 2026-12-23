@@ -310,7 +310,19 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Nachweise:** ✏️ TODO Martin: _[Screenshot der Übersicht mit Begrüssungsbereich]_
 - **Bezug zur Evaluation:** Teilweise. Die Favoritenfunktion gefiel TP1 sehr (F5), der Stern macht sie schneller erreichbar. Der Rest ist ein eigener Wunsch nach dem Test (23.12.2026), weil die Seite «mager» wirkte.
 
-<!-- Weitere mögliche Erweiterungen: Nährwerte (Protein, kcal) pro Portion als Richtwerte (#3), «Was habe ich zuhause?» mit mehreren Zutaten, Einkaufsliste aus mehreren Rezepten, Wochenplaner, Benutzerkonten mit eigener Sammlung. -->
+#### 4.1.9 Einkaufsliste
+- **Beschreibung & Nutzen:** Auf der Rezeptseite legt «🛒 Auf die Einkaufsliste» alle Zutaten in der gewählten Anzahl Portionen auf eine Einkaufsliste. Gleiche Zutaten aus mehreren Rezepten werden zusammengezählt (z. B. Knoblauch aus zwei Rezepten). Im Laden hakt man ab, was im Korb ist; «Erledigte entfernen» und «Liste leeren» räumen auf. In der Navigation zeigt eine Zahl, wie viele Artikel noch offen sind.
+- **Abgrenzung zum Mindestumfang:** Nicht verlangt.
+- **Umsetzung:**
+  - Reine Logik (umrechnen, zusammenzählen, gespeicherte Daten prüfen) in [`src/lib/shopping.ts`](src/lib/shopping.ts) mit Tests in [`src/lib/shopping.test.ts`](src/lib/shopping.test.ts).
+  - Zustand mit Svelte-Runes in [`src/lib/shopping.svelte.ts`](src/lib/shopping.svelte.ts), gespeichert im Browser (`localStorage`).
+  - Seite [`src/routes/einkaufsliste/+page.svelte`](src/routes/einkaufsliste/+page.svelte), Button auf der Rezeptseite, Link mit Zähler im Layout.
+  - **Entscheid:** Die Einkaufsliste liegt bewusst nicht in der gemeinsamen Datenbank, sondern nur im eigenen Browser. Sonst würden alle (wie bei den Rezepten, siehe F1 in der Evaluation) dieselbe Liste sehen und sich gegenseitig Artikel abhaken. Ohne Benutzerkonten ist eine persönliche Liste nur so möglich.
+  - Bekannte Grenze: Einzahl und Mehrzahl werden nicht zusammengezählt («Knoblauchzehe» und «Knoblauchzehen» erscheinen getrennt).
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot Einkaufsliste mit abgehakten Artikeln]_
+- **Bezug zur Evaluation:** Nein, aber zur eigenen Recherche (3.1): Persona Jonas kocht für die WG und hat ein knappes Budget; mit der Liste kauft er genau die Mengen ein, die er für die gewählte Anzahl Personen braucht (HMW-Frage 3). Eigener Wunsch des Studierenden (23.12.2026).
+
+<!-- Weitere mögliche Erweiterungen: Nährwerte (Protein, kcal) pro Portion als Richtwerte (#3), «Was habe ich zuhause?» mit mehreren Zutaten, Wochenplaner, Benutzerkonten mit eigener Sammlung. -->
 
 ### 4.2 Weitere Erweiterungen
 
@@ -318,7 +330,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Beschreibung & Nutzen:** Unit- und Datenbanktests (Vitest mit In-Memory-Postgres) für Validierung, Umrechnung und alle Datenbankoperationen; `AGENTS.md` mit Projektkontext und Arbeitsregeln für KI-Agenten. Nutzen: Änderungen (auch durch KI) werden automatisch geprüft, Agenten arbeiten nach festen Konventionen.
 - **Abgrenzung zum Mindestumfang:** Tests und Agenten-Konfiguration sind nicht verlangt.
 - **Umsetzung:** [`src/lib/recipes.test.ts`](src/lib/recipes.test.ts), [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts), [`AGENTS.md`](AGENTS.md). Ausführen mit `npm run test`.
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Testausgabe «22 passed»]_
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Testausgabe «26 passed»]_
 - **Bezug zur Evaluation:** Nein
 
 ## 5. Projektorganisation [Optional]
@@ -340,7 +352,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Entwurf dieser Dokumentation (Gliederung gemäss Vorlage, technische Kapitel 3.4.2, 4, 5, Entwürfe für Ziele und Testaufgaben in 3.5).
   - Usability-Test: Testmaterial als Entwurf; Auswertung, Issue Map und Interpretation (`docs/evaluation/auswertung.md`) aus meinen Protokollen ausformuliert, ohne Inhalte hinzuzufügen.
   - Verbesserungen nach dem Test (Kapitel 4.1.2–4.1.6) und Wechsel auf Vercel/Neon inkl. Fehlerbehebung programmiert (siehe «Probleme und Lösungen» in 3.4.2).
-  - Design-Feinschliff der Übersicht (Kapitel 4.1.8) nach meinem Wunsch umgesetzt.
+  - Design-Feinschliff der Übersicht (Kapitel 4.1.8) und Einkaufsliste (Kapitel 4.1.9) nach meinem Wunsch umgesetzt.
   - Illustrationen der 20 Beispielrezepte als SVG gezeichnet und eingebaut (Kapitel 4.1.7); den Stil habe ich anhand von 3 Beispielen ausgewählt.
   - Kapitel 3.1: Recherche mit Quellen (UZH/BFS, BLV) gesucht; meine Stichworte und die Kurzbefragung ins README übertragen und daraus die Erkenntnisse formuliert; Feedback zu meinen HMW-Fragen (die endgültige Formulierung habe ich gewählt).
   - Nicht mit KI: ✏️ TODO Martin _[z. B. Skizzen, Figma-Mockup (Vorgabe: ohne KI-Funktionen), Durchführung und Auswertung der Usability-Tests, …]_
@@ -350,7 +362,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 - **Arbeitsablauf & Aufgabenverteilung:** Der Agent erhielt das Ziel (Rezeptbuch-App für Studierende), die Kursunterlagen (Aufgabenstellung, Folien, README-Vorlage) und die Vorgaben (SvelteKit, Datenbank, Netlify). Er arbeitete selbständig in der Schleife Planen → Umsetzen → Prüfen (Typprüfung, Tests, Build, Screenshots) und committete jeden funktionierenden Schritt. Konten (GitHub, Netlify) und Deployment-Freigaben blieben beim Studierenden. Nach dem Usability-Test entschied der Studierende, welche Verbesserungen umgesetzt werden (inkl. eigener Idee «Kochmodus mit Timer»); der Agent setzte sie um und dokumentierte sie in Kapitel 3.4 und 4. ✏️ TODO Martin: _[wann und wie hast du eingegriffen?]_
 - **Prompt-Vorgehen & Kontext:** Auftrag in natürlicher Sprache auf Deutsch, ergänzt mit den Kursunterlagen als Kontext. Rückfragen des Agenten (z. B. zu Hosting und Konten) wurden im Chat beantwortet.
 - **Konfiguration & Werkzeuge:** [`AGENTS.md`](AGENTS.md) mit Projektbeschreibung, Befehlen, Struktur, Konventionen und Arbeitsregeln.
-- **Prüfung & Überarbeitung:** Automatisierte Tests (22 Tests), Typprüfung (`npm run check`), manuelle Prüfung im Browser durch den Agenten (Screenshots Desktop/Handy; dabei wurde z. B. ein Fehler gefunden, bei dem der Portionenrechner beim ersten Laden «0 Portionen» zeigte). Verwendete Bibliotheken sind etablierte Open-Source-Pakete (Lizenzen siehe Anhang). ✏️ TODO Martin: _[eigenes Review und eigene Tests beschreiben]_
+- **Prüfung & Überarbeitung:** Automatisierte Tests (26 Tests), Typprüfung (`npm run check`), manuelle Prüfung im Browser durch den Agenten (Screenshots Desktop/Handy; dabei wurde z. B. ein Fehler gefunden, bei dem der Portionenrechner beim ersten Laden «0 Portionen» zeigte). Verwendete Bibliotheken sind etablierte Open-Source-Pakete (Lizenzen siehe Anhang). ✏️ TODO Martin: _[eigenes Review und eigene Tests beschreiben]_
 
 ### 6.3 Reflexion
 ✏️ TODO Martin: _[Nutzen, Grenzen, Risiken/Qualitätssicherung, …]_

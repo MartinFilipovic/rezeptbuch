@@ -11,6 +11,7 @@
 	} from '#lib/recipes.ts';
 	import { listState } from '#lib/list-state.svelte.ts';
 	import StepTimer from '#lib/components/StepTimer.svelte';
+	import { addRecipeToShopping } from '#lib/shopping.svelte.ts';
 	import type { PageProps } from './$types';
 
 	let { data, form }: PageProps = $props();
@@ -23,6 +24,14 @@
 	const perServing = $derived(costPerServing(recipe.costChf, recipe.servings));
 
 	let confirmDelete = $state(false);
+	// Shows «Auf der Einkaufsliste» after adding, until the recipe or the servings change.
+	let addedFor = $state<string | null>(null);
+	const addedNow = $derived(addedFor === `${recipe.id}-${servings}`);
+
+	function addToShopping() {
+		addRecipeToShopping(recipe, servings);
+		addedFor = `${recipe.id}-${servings}`;
+	}
 	let showSaved = $state(true);
 
 	// Cooking mode: ticked-off steps, keyed by recipe and step (kept while the page is open).
@@ -132,6 +141,14 @@
 					</li>
 				{/each}
 			</ul>
+			{#if recipe.ingredients.length > 0}
+				<div class="shopping">
+					<button class="btn" onclick={addToShopping} disabled={addedNow}>
+						🛒 {addedNow ? 'Auf der Einkaufsliste' : `Auf die Einkaufsliste (${servings} ${servings === 1 ? 'Portion' : 'Portionen'})`}
+					</button>
+					{#if addedNow}<a href="/einkaufsliste">Zur Einkaufsliste →</a>{/if}
+				</div>
+			{/if}
 		</section>
 
 		<section class="card section">
@@ -163,6 +180,14 @@
 </article>
 
 <style>
+	.shopping {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1rem;
+		align-items: center;
+		margin-top: 1rem;
+	}
+
 	.back {
 		display: inline-block;
 		margin: 0.5rem 0 1rem;

@@ -2,6 +2,8 @@
 	import '../app.css';
 	import favicon from '#lib/assets/favicon.svg';
 	import { page } from '$app/state';
+	import { onMount } from 'svelte';
+	import { shopping, loadShopping } from '#lib/shopping.svelte.ts';
 	import type { LayoutProps } from './$types';
 
 	let { children }: LayoutProps = $props();
@@ -9,6 +11,10 @@
 	const onFavorites = $derived(page.url.pathname === '/' && page.url.searchParams.has('favoriten'));
 	const onList = $derived(page.url.pathname === '/' && !onFavorites);
 	const onNew = $derived(page.url.pathname === '/rezepte/neu');
+	const onShopping = $derived(page.url.pathname === '/einkaufsliste');
+	const openItems = $derived(shopping.items.filter((item) => !item.checked).length);
+
+	onMount(loadShopping);
 </script>
 
 <svelte:head>
@@ -22,6 +28,9 @@
 		<nav aria-label="Hauptnavigation">
 			<a href="/" aria-current={onList ? 'page' : undefined}>Rezepte</a>
 			<a href="/?favoriten=1" aria-current={onFavorites ? 'page' : undefined}>Favoriten</a>
+			<a href="/einkaufsliste" aria-current={onShopping ? 'page' : undefined} aria-label="Einkaufsliste{openItems ? `, ${openItems} offen` : ''}"
+				>🛒<span class="long"> Einkaufsliste</span>{#if openItems}<span class="count">{openItems}</span>{/if}</a
+			>
 			<a href="/rezepte/neu" class="nav-new" aria-current={onNew ? 'page' : undefined}>+ Neu<span class="long">es Rezept</span></a>
 		</nav>
 	</div>
@@ -79,6 +88,18 @@
 	nav a[aria-current='page'] {
 		background: var(--primary-soft);
 		color: var(--primary-dark);
+	}
+
+	.count {
+		display: inline-block;
+		min-width: 1.3rem;
+		margin-left: 0.3rem;
+		padding: 0 0.35rem;
+		border-radius: 999px;
+		background: var(--primary);
+		color: #fff;
+		font-size: 0.75rem;
+		text-align: center;
 	}
 
 	nav a.nav-new {
