@@ -144,12 +144,22 @@ flowchart TD
   - Tabellen und die 20 Beispielrezepte werden beim ersten Zugriff automatisch angelegt (`src/lib/server/schema.ts`). Eine bestehende Datenbank mit den ersten 8 Rezepten erhält die neuen Beispielrezepte einmalig.
   - Lesen über `load`-Funktionen, Schreiben über SvelteKit Form Actions (funktionieren auch ohne JavaScript, mit `use:enhance` ohne Neuladen). Validierung auf dem Server.
   - Rezept und Zutaten werden in einer einzigen SQL-Anweisung gespeichert (atomar). Alle Abfragen sind parametrisiert (Schutz vor SQL-Injection).
-- **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Netlify baut bei jedem Push auf `main` automatisch neu.
+- **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Bis zum Usability-Test lief die App auf Netlify, seit dem 23.12.2026 auf Vercel mit einer Neon-Postgres-Datenbank (Wechsel mit Einverständnis des Dozenten, siehe «Probleme und Lösungen»). Beide bauen bei jedem Push auf `main` automatisch neu; welcher Adapter verwendet wird, entscheidet `vite.config.ts` anhand der Umgebungsvariable `VERCEL`.
 - **Besondere Entscheidungen:**
   - Keine Anmeldung: vereinfacht den Test, dafür sehen alle dieselben Rezepte.
   - Lokal läuft ohne Einrichtung eine eingebettete Datenbank (PGlite), in Produktion Postgres. Dieselben SQL-Anweisungen für beide.
   - Fotos werden in der Datenbank gespeichert (Base64) statt in einem separaten Dateispeicher. Für einen Prototyp mit kleinen, im Browser verkleinerten Fotos ist das einfacher und funktioniert lokal und online gleich.
   - Löschen als «Soft Delete» (`deleted_at`), damit «Rückgängig» möglich ist; nach 24 Stunden wird endgültig gelöscht.
+
+- **Probleme und Lösungen:**
+
+  | Datum | Problem | Ursache | Lösung |
+  |---|---|---|---|
+  | 21.12.2026 | Neue Version wurde auf Netlify nicht mehr veröffentlicht. | Die Gratis-Credits von Netlify waren aufgebraucht (jeder Produktions-Deploy kostet 15 von 300 Credits pro Monat). Viele Deploys entstanden durch reine Doku-Änderungen. | Netlify baut nur noch, wenn sich Code ändert (`ignore`-Regel in `netlify.toml`). Wechsel auf Vercel, nach Rückfrage beim Dozenten (22.12.2026). |
+  | 23.12.2026 | Erste Version auf Vercel zeigte «Internal Error». | Auf Vercel war noch keine Datenbank verbunden. | Neon-Postgres über Vercel → Storage verbunden; Vercel setzt `DATABASE_URL` automatisch. Die App liest zusätzlich `POSTGRES_URL` und `STORAGE_DATABASE_URL` (`src/env.ts`). |
+  | 23.12.2026 | App lief, zeigte aber «0 Rezepte». | Auf Vercel spricht die App die Datenbank direkt über `postgres.js` an, auf Netlify über `@netlify/database`. `postgres.js` gab die Zutatenliste so weiter, dass Postgres sie nicht als Liste erkannte («cannot extract elements from a scalar»). Ausserdem merkte sich die App die Beispielrezepte als «eingefügt», bevor das Einfügen geklappt hatte. | Zutatenliste wird als Text übergeben und in der Abfrage umgewandelt. Schlägt das Einfügen fehl, wird die Markierung zurückgesetzt; eine leere Datenbank mit Markierung wird repariert. Geprüft mit einem lokalen Postgres 16 und `postgres.js`. |
+
+  Gelernt: Lokal und in den Tests lief die App mit PGlite, online mit einem anderen Treiber. Fehler, die nur mit einem Treiber auftreten, zeigen sich erst nach dem Deployment. Darum wurde dieser Weg zusätzlich lokal mit echtem Postgres getestet.
 
 ### 3.5 Validate
 
