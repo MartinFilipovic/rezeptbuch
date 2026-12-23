@@ -64,15 +64,36 @@ Eine mobile-taugliche Web-App, in der Studierende ihre Rezepte sammeln. Jedes Re
   - Kosten pro Portion und Zubereitungszeit sind für die Zielgruppe die wichtigsten Auswahlkriterien.
   - Die Suche nach Zutaten hilft, vorhandene Lebensmittel zu verwerten.
   - Ein Formular mit separaten Feldern für Menge, Einheit und Zutat ist schnell genug ausfüllbar.
-- **Abgrenzung [Optional]:** Keine Benutzerkonten/Anmeldung (alle Testpersonen teilen sich eine Rezeptsammlung), kein Bild-Upload (nur Bild-Adresse), keine Nährwerte, keine automatische Preisermittlung (Kosten werden geschätzt eingegeben).
+- **Abgrenzung [Optional]:** Keine Benutzerkonten/Anmeldung (alle Testpersonen teilen sich eine Rezeptsammlung), keine Nährwerte, keine automatische Preisermittlung (Kosten werden geschätzt eingegeben).
 
 ## 3. Vorgehen & Artefakte
 Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse je Phase.
 
 ### 3.1 Understand & Define
-- **Zielgruppenverständnis:** ✏️ TODO Martin: _[Problemraumanalyse aus Übung 1–3 (Nutzer:innen / Bedürfnisse / Kontext / HMW), Recherche bestehender Lösungen (z. B. Rezept-Apps, Social Media), (Proto-)Persona]_
+Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt, auf Basis des Prototyps und der Testergebnisse.
+
+- **Zielgruppenverständnis:**
+  - **Eigene Sicht als Studierender** (Stand 23.12.2026):
+    - Ich weiss oft nicht, was ich kochen soll.
+    - Viele Rezepte brauchen zu viele oder zu teure Zutaten.
+    - Übrig gebliebene Lebensmittel werden häufig nicht verwertet.
+    - Ich koche meistens abends nach der Uni zu Hause, mit ca. 20–30 Minuten pro Mahlzeit und etwa CHF 5–8 pro Portion.
+  - **Bestehende Lösungen** (so suche ich heute Rezepte): Google, Instagram und YouTube.
+    - Gut: grosse Auswahl und viele neue Ideen.
+    - Schlecht: Preisangaben fehlen oft, Zutatenmengen muss man selbst umrechnen, und gespeicherte Rezepte findet man später teilweise nicht mehr.
+  - **Recherche:**
+    - Für Verpflegung rechnet die Universität Zürich in ihrem Budget für Studierende mit ca. CHF 450 pro Monat (CHF 250 zuhause, CHF 200 auswärts), auf Basis der BFS-Erhebung 2020 ([UZH-Budgetvorlage](https://www.studienfinanzierung.uzh.ch/dam/jcr:dd3e9d27-09d0-4b35-acf4-e9c9447b4de9/Budgetvorlage_UZH.pdf)).
+    - Rund drei Viertel der Studierenden arbeiten neben dem Studium, im Schnitt 9,7 Stunden pro Semesterwoche ([BFS, Studien- und Lebensbedingungen 2020](https://statistik.admin.ch/en/news/2020-0438)).
+    - In der Schweiz werden zu wenig Gemüse, Früchte und Hülsenfrüchte gegessen ([BLV, menuCH](https://www.blv.admin.ch/de/menuch-ergebnisse)).
+  - ✏️ TODO Martin: _[Kurzbefragung von 1–2 Mitstudierenden ergänzen]_
+  - ✏️ TODO: _[Persona]_
   - Entwurf HMW-Fragen: «Wie könnten wir Studierenden helfen, mit wenig Zeit und Geld selbst zu kochen?», «Wie könnten wir Studierenden helfen, ihre bewährten Rezepte schnell wiederzufinden?»
-- **Wesentliche Erkenntnisse:** ✏️ TODO Martin: _[Stichpunkte aus eigener Recherche]_
+- **Wesentliche Erkenntnisse:**
+  - Zeit und Geld sind knapp: Ein Rezept muss auf einen Blick zeigen, wie lange es dauert und was eine Portion kostet. Bestehende Quellen zeigen den Preis meistens nicht.
+  - Das Problem ist oft nicht das Kochen, sondern die Frage «Was koche ich heute?». Eine durchsuchbare und filterbare Sammlung hilft dabei.
+  - Mengen umrechnen ist mühsam, deshalb rechnet die App die Mengen automatisch um.
+  - Rezepte aus Social Media gehen verloren. Eine eigene Sammlung mit Favoriten löst das.
+  - Resten verwerten bleibt ein Bedürfnis. Die Suche nach Zutaten hilft teilweise, eine eigene Funktion «Was habe ich zuhause?» wäre eine mögliche Erweiterung.
 
 ### 3.2 Sketch
 - **Variantenüberblick:** ✏️ TODO Martin: _[kurz]_
