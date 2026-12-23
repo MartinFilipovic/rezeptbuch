@@ -91,8 +91,8 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
     - Sie können schlecht einschätzen, wie viel sie pro Person brauchen.
   - ✏️ TODO: _[Persona]_
   - **How-Might-We-Fragen:**
-    1. Wie könnten wir Studierenden helfen, mit möglichst wenig Suchaufwand passende und abwechslungsreiche Gerichte zu finden?
-    2. Wie könnten wir Studierenden helfen, ihre Mahlzeiten kostengünstig zu gestalten und vorhandene Lebensmittel besser zu verwerten?
+    1. Wie könnten wir Studierenden helfen, ohne grossen Suchaufwand passende und abwechslungsreiche Gerichte zu finden?
+    2. Wie könnten wir Studierenden helfen, trotz eines begrenzten Budgets gut und abwechslungsreich zu kochen?
     3. Wie könnten wir Studierenden helfen, die benötigten Zutatenmengen für unterschiedliche Personenzahlen einfach und zuverlässig zu bestimmen?
 - **Wesentliche Erkenntnisse:**
   - Zeit und Geld sind knapp: Ein Rezept muss auf einen Blick zeigen, wie lange es dauert und was eine Portion kostet. Bestehende Quellen zeigen den Preis meistens nicht.
