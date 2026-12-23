@@ -90,7 +90,10 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
     - Für die Zubereitung schlagen sie im Internet oder auf YouTube nach und verlieren dabei ca. 30 Minuten.
     - Sie können schlecht einschätzen, wie viel sie pro Person brauchen.
   - ✏️ TODO: _[Persona]_
-  - Entwurf HMW-Fragen: «Wie könnten wir Studierenden helfen, mit wenig Zeit und Geld selbst zu kochen?», «Wie könnten wir Studierenden helfen, ihre bewährten Rezepte schnell wiederzufinden?»
+  - **How-Might-We-Fragen:**
+    1. Wie könnten wir Studierenden helfen, mit möglichst wenig Suchaufwand passende und abwechslungsreiche Gerichte zu finden?
+    2. Wie könnten wir Studierenden helfen, ihre Mahlzeiten kostengünstig zu gestalten und vorhandene Lebensmittel besser zu verwerten?
+    3. Wie könnten wir Studierenden helfen, die benötigten Zutatenmengen für unterschiedliche Personenzahlen einfach und zuverlässig zu bestimmen?
 - **Wesentliche Erkenntnisse:**
   - Zeit und Geld sind knapp: Ein Rezept muss auf einen Blick zeigen, wie lange es dauert und was eine Portion kostet. Bestehende Quellen zeigen den Preis meistens nicht.
   - Das Problem ist oft nicht das Kochen, sondern die Frage «Was koche ich heute?». Eine durchsuchbare und filterbare Sammlung hilft dabei.
