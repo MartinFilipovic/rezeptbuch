@@ -1,4 +1,4 @@
-import { DATABASE_URL } from '$app/env/private';
+import { DATABASE_URL, POSTGRES_URL, STORAGE_DATABASE_URL } from '$app/env/private';
 import { dev } from '$app/env';
 import { SCHEMA_SQL, seedDatabase } from './schema.ts';
 
@@ -20,11 +20,12 @@ export function getDb(): Promise<Db> {
 }
 
 async function connect(): Promise<Db> {
-	if (DATABASE_URL) {
+	const connectionString = DATABASE_URL ?? STORAGE_DATABASE_URL ?? POSTGRES_URL;
+	if (connectionString) {
 		// Any Postgres (e.g. Neon, Supabase) via connection string
 		const { default: postgres } = await import('postgres');
 		// prepare: false keeps it compatible with connection poolers
-		const sql = postgres(DATABASE_URL, { max: 1, prepare: false, idle_timeout: 20 });
+		const sql = postgres(connectionString, { max: 1, prepare: false, idle_timeout: 20 });
 		return {
 			query: async (text, params = []) =>
 				(await sql.unsafe(text, params as never[])) as unknown as never[],
