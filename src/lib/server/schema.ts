@@ -419,17 +419,10 @@ const FIRST_SEED_COUNT = 8;
  * do not come back).
  */
 export async function seedDatabase(db: Db): Promise<void> {
-	let meta: { value: string } | undefined = (
+	await removeDuplicateSeeds(db);
+	const meta: { value: string } | undefined = (
 		await db.query<{ value: string }>("SELECT value FROM app_meta WHERE key = 'seed_count'")
 	)[0];
-	if (meta) {
-		// Repair: an earlier version could mark the examples as inserted although inserting failed.
-		const [{ count }] = await db.query<{ count: number }>('SELECT COUNT(*)::int AS count FROM recipes');
-		if (count === 0) {
-			await db.query("DELETE FROM app_meta WHERE key = 'seed_count'");
-			meta = undefined;
-		}
-	}
 	let seeded = meta ? Number(meta.value) : null;
 	if (seeded === null) {
 		const [{ count }] = await db.query<{ count: number }>('SELECT COUNT(*)::int AS count FROM recipes');
@@ -461,4 +454,21 @@ export async function seedDatabase(db: Db): Promise<void> {
 		}
 		throw err;
 	}
+}
+
+/**
+ * One-time cleanup: an earlier version could insert some example recipes twice
+ * when two server instances started at the same time. Keeps the oldest copy.
+ */
+async function removeDuplicateSeeds(db: Db): Promise<void> {
+	const claimed = await db.query(
+		"INSERT INTO app_meta (key, value) VALUES ('dedupe_seeds_v1', 'done') ON CONFLICT (key) DO NOTHING RETURNING key"
+	);
+	if (claimed.length === 0) return;
+	await db.query(
+		`DELETE FROM recipes r USING recipes older
+		 WHERE r.title = older.title AND r.description = older.description AND r.id > older.id
+		   AND r.title IN (SELECT jsonb_array_elements_text(($1::text)::jsonb))`,
+		[JSON.stringify(SEED_RECIPES.map((recipe) => recipe.title))]
+	);
 }
