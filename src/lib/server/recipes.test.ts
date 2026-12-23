@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import type { Db } from './db.ts';
-import { SCHEMA_SQL, seedDatabase, SEED_RECIPES } from './schema.ts';
+import { ESTIMATED_SEED_COSTS, SCHEMA_SQL, seedDatabase, SEED_RECIPES } from './schema.ts';
 import {
 	createRecipe,
 	deleteRecipe,
@@ -157,6 +157,21 @@ describe('recipe repository', () => {
 		expect(all.find((r) => r.title === 'Pasta Aglio e Olio')?.imageUrl).toBe('/bilder/7');
 		expect(all.find((r) => r.title === 'Shakshuka')?.imageUrl).toBe('/illustrationen/shakshuka.svg');
 		expect(all.every((r) => r.imageUrl)).toBe(true);
+	});
+
+	it('updates estimated example prices once but keeps prices someone changed', async () => {
+		for (const recipe of SEED_RECIPES) {
+			await createRecipe(db, { ...recipe, costChf: ESTIMATED_SEED_COSTS[recipe.title] });
+		}
+		const [chili] = await listRecipes(db, { q: 'Chili sin Carne' });
+		const chiliRecipe = SEED_RECIPES.find((r) => r.title === 'Chili sin Carne')!;
+		await updateRecipe(db, chili.id, { ...chiliRecipe, costChf: 9.9 });
+		await db.query("INSERT INTO app_meta (key, value) VALUES ('seed_count', '20')");
+		await seedDatabase(db);
+		const all = await listRecipes(db);
+		const shakshuka = SEED_RECIPES.find((r) => r.title === 'Shakshuka')!;
+		expect(all.find((r) => r.title === 'Shakshuka')?.costChf).toBe(shakshuka.costChf);
+		expect(all.find((r) => r.title === 'Chili sin Carne')?.costChf).toBe(9.9);
 	});
 
 	it('stores uploaded images and applies them to the recipe', async () => {

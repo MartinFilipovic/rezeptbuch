@@ -64,7 +64,7 @@ Eine mobile-taugliche Web-App, in der Studierende ihre Rezepte sammeln. Jedes Re
   - Kosten pro Portion und Zubereitungszeit sind für die Zielgruppe die wichtigsten Auswahlkriterien.
   - Die Suche nach Zutaten hilft, vorhandene Lebensmittel zu verwerten.
   - Ein Formular mit separaten Feldern für Menge, Einheit und Zutat ist schnell genug ausfüllbar.
-- **Abgrenzung [Optional]:** Keine Benutzerkonten/Anmeldung (alle Testpersonen teilen sich eine Rezeptsammlung), keine Nährwerte, keine automatische Preisermittlung (Kosten werden geschätzt eingegeben).
+- **Abgrenzung [Optional]:** Keine Benutzerkonten/Anmeldung (alle Testpersonen teilen sich eine Rezeptsammlung), keine Nährwerte, keine automatische Preisermittlung: Die Kosten der 20 Beispielrezepte wurden aus Migros-Preisen vom 23.12.2026 berechnet ([Preiserhebung](docs/preise/migros-preise-2026-12-23.md)), bei eigenen Rezepten gibt man die Kosten selbst ein.
 
 ## 3. Vorgehen & Artefakte
 Die Durchführung erfolgt phasenbasiert; dokumentiert die wichtigsten Ergebnisse je Phase.
@@ -179,6 +179,7 @@ flowchart TD
 - **Daten & Schnittstellen:**
   - Postgres-Datenbank (Netlify Database). Tabellen `recipes` (Titel, Beschreibung, Kategorie, Zeit, Portionen, Kosten, Bild-Adresse, Schritte, Favorit, Zeitstempel) und `ingredients` (Rezept-ID, Position, Name, Menge, Einheit; `ON DELETE CASCADE`). Nach der Evaluation dazugekommen: Spalte `deleted_at` (gelöschte Rezepte bleiben 24 Stunden wiederherstellbar), Tabelle `images` (hochgeladene Fotos) und `app_meta` (merkt sich, welche Beispielrezepte schon eingefügt wurden).
   - Tabellen und die 20 Beispielrezepte werden beim ersten Zugriff automatisch angelegt (`src/lib/server/schema.ts`). Eine bestehende Datenbank mit den ersten 8 Rezepten erhält die neuen Beispielrezepte einmalig.
+  - **Kosten der Beispielrezepte:** am 23.12.2026 aus Preisen des Migros-Online-Shops berechnet (nur der benötigte Anteil der Packung, Annahmen offen dokumentiert in [`docs/preise/migros-preise-2026-12-23.md`](docs/preise/migros-preise-2026-12-23.md)). Vorher waren die Kosten geschätzt. Bestehende Datenbanken erhalten die neuen Kosten einmalig (`updateSeedPrices`), aber nur, wo niemand die Kosten geändert hat.
   - Lesen über `load`-Funktionen, Schreiben über SvelteKit Form Actions (funktionieren auch ohne JavaScript, mit `use:enhance` ohne Neuladen). Validierung auf dem Server.
   - Rezept und Zutaten werden in einer einzigen SQL-Anweisung gespeichert (atomar). Alle Abfragen sind parametrisiert (Schutz vor SQL-Injection).
 - **Deployment:** Link siehe «Aktuelle App» in der [Projektübersicht](#projektübersicht--zugänge). Bis zum Usability-Test lief die App auf Netlify, seit dem 23.12.2026 auf Vercel mit einer Neon-Postgres-Datenbank (Wechsel mit Einverständnis des Dozenten, siehe «Probleme und Lösungen»). Beide bauen bei jedem Push auf `main` automatisch neu; welcher Adapter verwendet wird, entscheidet `vite.config.ts` anhand der Umgebungsvariable `VERCEL`.
@@ -248,7 +249,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 ### 4.1 Software-Erweiterungen
 
 #### 4.1.1 Portionenrechner
-- **Beschreibung & Nutzen:** Auf der Detailseite lässt sich die Portionenzahl mit +/− anpassen. Alle Zutatenmengen und die geschätzten Kosten werden live umgerechnet und als gut lesbare Brüche (½, ¼, ⅓) angezeigt. Nutzen: Meal Prep und Kochen für die WG ohne Kopfrechnen.
+- **Beschreibung & Nutzen:** Auf der Detailseite lässt sich die Portionenzahl mit +/− anpassen. Alle Zutatenmengen und die Kosten werden live umgerechnet und als gut lesbare Brüche (½, ¼, ⅓) angezeigt. Nutzen: Meal Prep und Kochen für die WG ohne Kopfrechnen.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt Anzeigen, Erfassen und Bearbeiten von Daten; die Umrechnung ist eine zusätzliche Funktion.
 - **Umsetzung:** Reine Funktionen `scaleAmount` und `formatAmount` in [`src/lib/recipes.ts`](src/lib/recipes.ts), UI in [`src/routes/rezepte/[id]/+page.svelte`](src/routes/rezepte/%5Bid%5D/+page.svelte) (`servings` als `$derived`-Wert, der überschrieben werden kann). Tests in [`src/lib/recipes.test.ts`](src/lib/recipes.test.ts).
 - **Nachweise:** ✏️ TODO Martin: _[Screenshot Detailseite mit umgerechneten Mengen]_
@@ -330,7 +331,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Beschreibung & Nutzen:** Unit- und Datenbanktests (Vitest mit In-Memory-Postgres) für Validierung, Umrechnung und alle Datenbankoperationen; `AGENTS.md` mit Projektkontext und Arbeitsregeln für KI-Agenten. Nutzen: Änderungen (auch durch KI) werden automatisch geprüft, Agenten arbeiten nach festen Konventionen.
 - **Abgrenzung zum Mindestumfang:** Tests und Agenten-Konfiguration sind nicht verlangt.
 - **Umsetzung:** [`src/lib/recipes.test.ts`](src/lib/recipes.test.ts), [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts), [`AGENTS.md`](AGENTS.md). Ausführen mit `npm run test`.
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Testausgabe «26 passed»]_
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Testausgabe «27 passed»]_
 - **Bezug zur Evaluation:** Nein
 
 ## 5. Projektorganisation [Optional]
@@ -352,6 +353,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Entwurf dieser Dokumentation (Gliederung gemäss Vorlage, technische Kapitel 3.4.2, 4, 5, Entwürfe für Ziele und Testaufgaben in 3.5).
   - Usability-Test: Testmaterial als Entwurf; Auswertung, Issue Map und Interpretation (`docs/evaluation/auswertung.md`) aus meinen Protokollen ausformuliert, ohne Inhalte hinzuzufügen.
   - Verbesserungen nach dem Test (Kapitel 4.1.2–4.1.6) und Wechsel auf Vercel/Neon inkl. Fehlerbehebung programmiert (siehe «Probleme und Lösungen» in 3.4.2).
+  - Kosten der Beispielrezepte: Preise im Migros-Online-Shop über die Browser-Erweiterung «Claude in Chrome» in meinem Browser abgelesen (nur lesen) und daraus die Kosten pro Rezept berechnet; die Annahmen stehen in der Preisliste. Die Idee, echte Preise zu verwenden, kam von mir.
   - Design-Feinschliff der Übersicht (Kapitel 4.1.8) und Einkaufsliste (Kapitel 4.1.9) nach meinem Wunsch umgesetzt.
   - Illustrationen der 20 Beispielrezepte als SVG gezeichnet und eingebaut (Kapitel 4.1.7); den Stil habe ich anhand von 3 Beispielen ausgewählt.
   - Kapitel 3.1: Recherche mit Quellen (UZH/BFS, BLV) gesucht; meine Stichworte und die Kurzbefragung ins README übertragen und daraus die Erkenntnisse formuliert; Feedback zu meinen HMW-Fragen (die endgültige Formulierung habe ich gewählt).
@@ -362,7 +364,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 - **Arbeitsablauf & Aufgabenverteilung:** Der Agent erhielt das Ziel (Rezeptbuch-App für Studierende), die Kursunterlagen (Aufgabenstellung, Folien, README-Vorlage) und die Vorgaben (SvelteKit, Datenbank, Netlify). Er arbeitete selbständig in der Schleife Planen → Umsetzen → Prüfen (Typprüfung, Tests, Build, Screenshots) und committete jeden funktionierenden Schritt. Konten (GitHub, Netlify) und Deployment-Freigaben blieben beim Studierenden. Nach dem Usability-Test entschied der Studierende, welche Verbesserungen umgesetzt werden (inkl. eigener Idee «Kochmodus mit Timer»); der Agent setzte sie um und dokumentierte sie in Kapitel 3.4 und 4. ✏️ TODO Martin: _[wann und wie hast du eingegriffen?]_
 - **Prompt-Vorgehen & Kontext:** Auftrag in natürlicher Sprache auf Deutsch, ergänzt mit den Kursunterlagen als Kontext. Rückfragen des Agenten (z. B. zu Hosting und Konten) wurden im Chat beantwortet.
 - **Konfiguration & Werkzeuge:** [`AGENTS.md`](AGENTS.md) mit Projektbeschreibung, Befehlen, Struktur, Konventionen und Arbeitsregeln.
-- **Prüfung & Überarbeitung:** Automatisierte Tests (26 Tests), Typprüfung (`npm run check`), manuelle Prüfung im Browser durch den Agenten (Screenshots Desktop/Handy; dabei wurde z. B. ein Fehler gefunden, bei dem der Portionenrechner beim ersten Laden «0 Portionen» zeigte). Verwendete Bibliotheken sind etablierte Open-Source-Pakete (Lizenzen siehe Anhang). ✏️ TODO Martin: _[eigenes Review und eigene Tests beschreiben]_
+- **Prüfung & Überarbeitung:** Automatisierte Tests (27 Tests), Typprüfung (`npm run check`), manuelle Prüfung im Browser durch den Agenten (Screenshots Desktop/Handy; dabei wurde z. B. ein Fehler gefunden, bei dem der Portionenrechner beim ersten Laden «0 Portionen» zeigte). Verwendete Bibliotheken sind etablierte Open-Source-Pakete (Lizenzen siehe Anhang). ✏️ TODO Martin: _[eigenes Review und eigene Tests beschreiben]_
 
 ### 6.3 Reflexion
 ✏️ TODO Martin: _[Nutzen, Grenzen, Risiken/Qualitätssicherung, …]_
@@ -380,6 +382,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Icons: System-Emojis des Betriebssystems.
   - Illustrationen der Beispielrezepte (`static/illustrationen/`): eigens für dieses Projekt mit KI als SVG gezeichnet, keine fremden Vorlagen.
   - Beispielrezepte: Texte mit KI erstellt (siehe Kap. 6), allgemein bekannte Grundrezepte.
+  - Preise für die Kostenberechnung: Migros-Online-Shop, https://www.migros.ch, abgerufen am 23.12.2026 ([Preisliste](docs/preise/migros-preise-2026-12-23.md)).
 - **Testskript & Materialien:** [docs/evaluation/Usability-Test_Rezeptbuch_Vorlage.pdf](docs/evaluation/Usability-Test_Rezeptbuch_Vorlage.pdf)
 - **Rohdaten/Auswertung:** [Protokolle](docs/evaluation/Usability-Test_Rezeptbuch_ausgefuellt.pdf), [Auswertung](docs/evaluation/auswertung.md)
 
