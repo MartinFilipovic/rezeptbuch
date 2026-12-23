@@ -9,8 +9,8 @@
 | Projekttitel | Kochbuch für Studis – Rezeptbuch-App für günstiges und schnelles Kochen |
 | Verfasser/in | ✏️ TODO Martin: _[Name, Klasse]_ |
 | GitHub-Repository | https://github.com/MartinFilipovic/rezeptbuch |
-| Aktuelle App | https://rezeptbuch-martin.netlify.app |
-| Getestete Version | https://rezeptbuch-martin.netlify.app (Stand 16.12.2026) – Tag [`v0.1-usability-test`](https://github.com/MartinFilipovic/rezeptbuch/releases/tag/v0.1-usability-test). Der App-Code entspricht dem getesteten Commit [`7ca42b2`](https://github.com/MartinFilipovic/rezeptbuch/commit/7ca42b23326f4b37b5d1bc8460b9c3007274b7d0); danach wurde bis zum Tag nur die Dokumentation ergänzt. |
+| Aktuelle App | https://rezeptbuch-nu.vercel.app (seit 23.12.2026 auf Vercel, siehe «Probleme und Lösungen» in [3.4.2](#342-umsetzung-technik)) |
+| Getestete Version | https://rezeptbuch-martin.netlify.app (Stand 16.12.2026, bleibt online, solange das Netlify-Kontingent reicht) – Tag [`v0.1-usability-test`](https://github.com/MartinFilipovic/rezeptbuch/releases/tag/v0.1-usability-test). Der App-Code entspricht dem getesteten Commit [`7ca42b2`](https://github.com/MartinFilipovic/rezeptbuch/commit/7ca42b23326f4b37b5d1bc8460b9c3007274b7d0); danach wurde bis zum Tag nur die Dokumentation ergänzt. |
 | Testzugänge | Nicht erforderlich (keine Anmeldung) |
 | Figma / Referenz-Mockup | ✏️ TODO Martin: _[Direkter Link zum eigenen Figma-Mockup]_ |
 | Weitere Artefakte [Optional] | _[Links, z. B. User Journey Map oder Projektboard]_ |
