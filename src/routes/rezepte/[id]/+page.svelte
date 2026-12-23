@@ -58,7 +58,7 @@
 			{/if}
 		</div>
 		<div class="hero-body">
-			<span class="badge">{recipe.category}</span>
+			<span class="badge" data-category={recipe.category}>{recipe.category}</span>
 			<h1>{recipe.title}</h1>
 			{#if recipe.description}<p>{recipe.description}</p>{/if}
 			<ul class="facts">

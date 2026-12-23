@@ -150,6 +150,31 @@ textarea {
 	font-weight: 600;
 }
 
+.badge[data-category='Frühstück'] {
+	background: #fdf0c4;
+	color: #7a5300;
+}
+
+.badge[data-category='Hauptgericht'] {
+	background: #fbe2d3;
+	color: #9e3a10;
+}
+
+.badge[data-category='Salat'] {
+	background: #dff0d2;
+	color: #2f6b1f;
+}
+
+.badge[data-category='Snack'] {
+	background: #dceaf6;
+	color: #1f4f7a;
+}
+
+.badge[data-category='Dessert'] {
+	background: #f8dde6;
+	color: #8a2450;
+}
+
 .notice {
 	padding: 0.75rem 1rem;
 	border-radius: 8px;

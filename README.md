@@ -300,7 +300,17 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Nachweise:** Alle 20 Illustrationen: [`docs/screenshots/illustrationen-uebersicht.png`](docs/screenshots/illustrationen-uebersicht.png). ✏️ TODO Martin: _[Screenshot der Übersicht]_
 - **Bezug zur Evaluation:** Nein. Eigener Wunsch des Studierenden nach dem Wechsel auf Vercel (23.12.2026): Das Design wirkte ohne Bilder «mager».
 
-<!-- Weitere mögliche Erweiterungen: Nährwerte (#3), Einkaufsliste aus mehreren Rezepten, Wochenplaner, Benutzerkonten mit eigener Sammlung. -->
+#### 4.1.8 Design-Feinschliff der Übersicht
+- **Beschreibung & Nutzen:**
+  - **Begrüssungsbereich** oben auf der Übersicht: sagt in einem Satz, worum es geht, und zeigt Kennzahlen aus der Datenbank (Anzahl Rezepte, günstigste Portion, kürzeste Zeit). So sieht man sofort den Nutzen «günstig und schnell».
+  - **Farbe pro Kategorie** bei den Etiketten (Frühstück gelb, Hauptgericht orange, Salat grün, Snack blau, Dessert rosa), damit man die Übersicht schneller überfliegen kann.
+  - **Stern auf jeder Karte:** Favoriten direkt in der Übersicht markieren oder entfernen, ohne das Rezept zu öffnen.
+- **Abgrenzung zum Mindestumfang:** Nicht verlangt.
+- **Umsetzung:** [`src/routes/+page.svelte`](src/routes/+page.svelte) (Begrüssungsbereich, Kennzahlen mit `$derived.by`, Stern als eigenes Formular neben dem Link, mit `use:enhance`, funktioniert auch ohne JavaScript), Action `favorite` in [`src/routes/+page.server.ts`](src/routes/+page.server.ts), Kategorie-Farben in [`src/app.css`](src/app.css) (Textkontrast geprüft, dunkle Schrift auf hellem Grund). Lokal geprüft auf Desktop und Handy, mit und ohne JavaScript.
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Übersicht mit Begrüssungsbereich]_
+- **Bezug zur Evaluation:** Teilweise. Die Favoritenfunktion gefiel TP1 sehr (F5), der Stern macht sie schneller erreichbar. Der Rest ist ein eigener Wunsch nach dem Test (23.12.2026), weil die Seite «mager» wirkte.
+
+<!-- Weitere mögliche Erweiterungen: Nährwerte (Protein, kcal) pro Portion als Richtwerte (#3), «Was habe ich zuhause?» mit mehreren Zutaten, Einkaufsliste aus mehreren Rezepten, Wochenplaner, Benutzerkonten mit eigener Sammlung. -->
 
 ### 4.2 Weitere Erweiterungen
 
@@ -330,6 +340,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Entwurf dieser Dokumentation (Gliederung gemäss Vorlage, technische Kapitel 3.4.2, 4, 5, Entwürfe für Ziele und Testaufgaben in 3.5).
   - Usability-Test: Testmaterial als Entwurf; Auswertung, Issue Map und Interpretation (`docs/evaluation/auswertung.md`) aus meinen Protokollen ausformuliert, ohne Inhalte hinzuzufügen.
   - Verbesserungen nach dem Test (Kapitel 4.1.2–4.1.6) und Wechsel auf Vercel/Neon inkl. Fehlerbehebung programmiert (siehe «Probleme und Lösungen» in 3.4.2).
+  - Design-Feinschliff der Übersicht (Kapitel 4.1.8) nach meinem Wunsch umgesetzt.
   - Illustrationen der 20 Beispielrezepte als SVG gezeichnet und eingebaut (Kapitel 4.1.7); den Stil habe ich anhand von 3 Beispielen ausgewählt.
   - Kapitel 3.1: Recherche mit Quellen (UZH/BFS, BLV) gesucht; meine Stichworte und die Kurzbefragung ins README übertragen und daraus die Erkenntnisse formuliert; Feedback zu meinen HMW-Fragen (die endgültige Formulierung habe ich gewählt).
   - Nicht mit KI: ✏️ TODO Martin _[z. B. Skizzen, Figma-Mockup (Vorgabe: ohne KI-Funktionen), Durchführung und Auswertung der Usability-Tests, …]_

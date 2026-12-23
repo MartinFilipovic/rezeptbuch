@@ -1,6 +1,6 @@
 import { error, redirect } from '@sveltejs/kit';
 import { getDb } from '#lib/server/db.ts';
-import { listRecipes, restoreRecipe } from '#lib/server/recipes.ts';
+import { listRecipes, restoreRecipe, setFavorite } from '#lib/server/recipes.ts';
 import { parseId } from '#lib/server/params.ts';
 import {
 	CATEGORIES,
@@ -46,6 +46,14 @@ export const load: PageServerLoad = async ({ url }) => {
 };
 
 export const actions: Actions = {
+	/** Star on a recipe card: marks or unmarks a favorite without leaving the overview. */
+	favorite: async ({ request }) => {
+		const form = await request.formData();
+		const id = parseId(String(form.get('id') ?? ''));
+		const ok = await setFavorite(await getDb(), id, form.get('favorite') === '1');
+		if (!ok) error(404, 'Rezept nicht gefunden');
+		return { favoriteId: id };
+	},
 	/** «Rückgängig» after deleting: brings the recipe back. */
 	restore: async ({ request }) => {
 		const form = await request.formData();

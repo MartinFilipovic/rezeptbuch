@@ -9,6 +9,7 @@
 		formatChf
 	} from '#lib/recipes.ts';
 	import { page } from '$app/state';
+	import { enhance } from '$app/forms';
 	import { listState } from '#lib/list-state.svelte.ts';
 	import type { PageProps } from './$types';
 
@@ -17,6 +18,18 @@
 	const hasFilter = $derived(
 		Boolean(data.filter.q || data.filter.category || data.filter.maxCost || data.filter.maxMinutes)
 	);
+
+	const stats = $derived.by(() => {
+		const prices = data.recipes
+			.map((r) => costPerServing(r.costChf, r.servings))
+			.filter((p): p is number => p !== null);
+		const minutes = data.recipes.map((r) => r.prepMinutes);
+		return {
+			count: data.recipes.length,
+			cheapest: prices.length ? Math.min(...prices) : null,
+			fastest: minutes.length ? Math.min(...minutes) : null
+		};
+	});
 
 	// Remember this overview (with search and filters) for «Zurück zur Übersicht».
 	$effect(() => {
@@ -47,14 +60,31 @@
 	</div>
 {/if}
 
-<div class="intro">
-	<h1>{data.filter.favorites ? '★ Deine Favoriten' : 'Günstig & schnell kochen'}</h1>
-	<p class="hint">
-		{data.filter.favorites
-			? 'Rezepte, die du mit einem Stern markiert hast.'
-			: 'Finde ein Rezept nach Zutat, Kategorie, Zeit oder Preis.'}
-	</p>
-</div>
+{#if data.filter.favorites}
+	<div class="intro">
+		<h1>★ Deine Favoriten</h1>
+		<p class="hint">Rezepte, die du mit einem Stern markiert hast.</p>
+	</div>
+{:else}
+	<section class="hero">
+		<div class="hero-text">
+			<h1>Günstig &amp; schnell kochen</h1>
+			<p>Rezepte für den Studi-Alltag: Du siehst sofort, wie lange ein Gericht dauert und was eine Portion kostet.</p>
+			{#if !hasFilter && stats.count > 0}
+				<ul class="stats">
+					<li><strong>{stats.count}</strong> Rezepte</li>
+					{#if stats.cheapest !== null}<li>ab <strong>{formatChf(stats.cheapest)}</strong> / Portion</li>{/if}
+					{#if stats.fastest !== null}<li>ab <strong>{stats.fastest} Min.</strong></li>{/if}
+				</ul>
+			{/if}
+		</div>
+		<div class="hero-art" aria-hidden="true">
+			<img src="/illustrationen/shakshuka.svg" alt="" />
+			<img src="/illustrationen/griechischer-salat.svg" alt="" />
+			<img src="/illustrationen/bananen-pancakes.svg" alt="" />
+		</div>
+	</section>
+{/if}
 
 <form method="GET" class="filters card" data-sveltekit-keepfocus>
 	{#if data.filter.favorites}<input type="hidden" name="favoriten" value="1" />{/if}
@@ -131,10 +161,9 @@
 						{:else}
 							<span aria-hidden="true">{CATEGORY_EMOJI[recipe.category] ?? '🍽️'}</span>
 						{/if}
-						{#if recipe.isFavorite}<span class="fav" title="Favorit">★</span>{/if}
 					</div>
 					<div class="body">
-						<span class="badge">{recipe.category}</span>
+						<span class="badge" data-category={recipe.category}>{recipe.category}</span>
 						<h2>{recipe.title}</h2>
 						<p class="meta">
 							<span>⏱ {recipe.prepMinutes} Min.</span>
@@ -142,6 +171,17 @@
 						</p>
 					</div>
 				</a>
+				<form method="POST" action="?/favorite" class="fav-form" use:enhance>
+					<input type="hidden" name="id" value={recipe.id} />
+					<input type="hidden" name="favorite" value={recipe.isFavorite ? '0' : '1'} />
+					<button
+						class="fav"
+						class:active={recipe.isFavorite}
+						aria-pressed={recipe.isFavorite}
+						aria-label={recipe.isFavorite ? `«${recipe.title}» aus Favoriten entfernen` : `«${recipe.title}» als Favorit merken`}
+						title={recipe.isFavorite ? 'Aus Favoriten entfernen' : 'Als Favorit merken'}
+					>{recipe.isFavorite ? '★' : '☆'}</button>
+				</form>
 			</li>
 		{/each}
 	</ul>
@@ -150,6 +190,82 @@
 <style>
 	.intro {
 		margin: 1rem 0;
+	}
+
+	.hero {
+		display: grid;
+		grid-template-columns: 1fr auto;
+		align-items: center;
+		gap: 1.5rem;
+		margin: 1rem 0 1.25rem;
+		padding: 1.5rem 1.75rem;
+		border-radius: 16px;
+		background: linear-gradient(120deg, #fff3e6 0%, #fde3d0 60%, #f9d6c2 100%);
+	}
+
+	.hero h1 {
+		margin: 0 0 0.4rem;
+		font-size: 1.9rem;
+	}
+
+	.hero p {
+		margin: 0;
+		color: #5b4a3f;
+		max-width: 34rem;
+	}
+
+	.stats {
+		list-style: none;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		padding: 0;
+		margin: 1rem 0 0;
+	}
+
+	.stats li {
+		background: #fff;
+		border-radius: 999px;
+		padding: 0.3rem 0.8rem;
+		font-size: 0.9rem;
+		color: #5b4a3f;
+		box-shadow: 0 1px 3px #0000000f;
+	}
+
+	.stats strong {
+		color: var(--primary-dark);
+	}
+
+	.hero-art {
+		display: flex;
+	}
+
+	.hero-art img {
+		width: 120px;
+		height: 120px;
+		object-fit: cover;
+		border-radius: 50%;
+		border: 4px solid #fff;
+		box-shadow: 0 2px 8px #0000001a;
+	}
+
+	.hero-art img + img {
+		margin-left: -28px;
+	}
+
+	@media (max-width: 760px) {
+		.hero {
+			grid-template-columns: 1fr;
+			padding: 1.25rem;
+		}
+
+		.hero h1 {
+			font-size: 1.5rem;
+		}
+
+		.hero-art {
+			display: none;
+		}
 	}
 
 	.filters {
@@ -187,6 +303,10 @@
 		gap: 1rem;
 	}
 
+	.grid li {
+		position: relative;
+	}
+
 	.recipe {
 		display: block;
 		height: 100%;
@@ -219,18 +339,34 @@
 		object-fit: cover;
 	}
 
-	.fav {
+	.fav-form {
 		position: absolute;
-		top: 0.5rem;
-		right: 0.5rem;
-		font-size: 1.25rem;
-		color: #e5a000;
-		background: #fff;
+		top: 0.6rem;
+		right: 0.6rem;
+		margin: 0;
+	}
+
+	.fav {
+		font-size: 1.3rem;
+		line-height: 1;
+		color: #8a7a6e;
+		background: #ffffffe6;
+		border: none;
 		border-radius: 999px;
-		width: 2rem;
-		height: 2rem;
+		width: 2.5rem;
+		height: 2.5rem;
 		display: grid;
 		place-items: center;
+		cursor: pointer;
+		box-shadow: 0 1px 4px #0000001f;
+	}
+
+	.fav:hover {
+		color: #e5a000;
+	}
+
+	.fav.active {
+		color: #e5a000;
 	}
 
 	.body {
