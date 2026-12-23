@@ -94,7 +94,10 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
       - Steckbrief: 25 Jahre, studiert Betriebsökonomie an der ZHAW, eigene Wohnung.
       - Ziele und Herausforderungen: Möchte mit wenig Zeitaufwand selbst kochen. Arbeitet neben dem Studium und hat einen unregelmässigen Tagesablauf. Kocht häufig dieselben Gerichte, weil ihm neue Ideen fehlen.
       - Typischer Satz: «Ich habe keine Lust, nach einem langen Tag noch eine halbe Stunde nach einem Rezept zu suchen.»
-    - ✏️ TODO Martin: _[Persona 2]_
+    - **Persona 2: Jonas Keller**
+      - Steckbrief: 22 Jahre, studiert Wirtschaftsinformatik an der ZHAW, wohnt in einer Wohngemeinschaft mit Freunden.
+      - Ziele und Herausforderungen: Möchte günstig kochen und Lebensmittelverschwendung vermeiden. Hat ein begrenztes monatliches Budget. Hat Schwierigkeiten, die richtigen Zutatenmengen für mehrere Personen zu bestimmen.
+      - Typischer Satz: «Ich möchte mit den Zutaten, die ich bereits zu Hause habe, etwas Leckeres kochen, ohne unnötig Geld auszugeben.»
   - **How-Might-We-Fragen:**
     1. Wie könnten wir Studierenden helfen, ohne grossen Suchaufwand passende und abwechslungsreiche Gerichte zu finden?
     2. Wie könnten wir Studierenden helfen, trotz eines begrenzten Budgets gut und abwechslungsreich zu kochen?
