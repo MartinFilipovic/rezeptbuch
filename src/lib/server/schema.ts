@@ -48,7 +48,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 15,
 		servings: 2,
 		costChf: 2.5,
-		imageUrl: null,
+		imageUrl: '/illustrationen/pasta-aglio-olio.svg',
 		steps: 'Spaghetti in reichlich Salzwasser al dente kochen.\nKnoblauch in feine Scheiben schneiden.\nÖl in einer Pfanne erwärmen, Knoblauch und Chili darin goldgelb anbraten.\nPasta abgiessen (etwas Kochwasser aufbewahren) und in der Pfanne mit dem Öl mischen.\nMit Petersilie und Salz abschmecken.',
 		ingredients: [
 			{ amount: 200, unit: 'g', name: 'Spaghetti' },
@@ -65,7 +65,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 30,
 		servings: 4,
 		costChf: 6,
-		imageUrl: null,
+		imageUrl: '/illustrationen/linsen-dal.svg',
 		steps: 'Zwiebel und Knoblauch hacken und in Öl andünsten.\nCurrypulver und Kurkuma kurz mitrösten.\nRote Linsen, Kokosmilch und Wasser dazugeben, 15–20 Minuten köcheln.\nIn der Zwischenzeit den Reis kochen.\nDal mit Salz und Zitronensaft abschmecken und mit Reis servieren.',
 		ingredients: [
 			{ amount: 250, unit: 'g', name: 'rote Linsen' },
@@ -86,7 +86,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 25,
 		servings: 2,
 		costChf: 5.5,
-		imageUrl: null,
+		imageUrl: '/illustrationen/shakshuka.svg',
 		steps: 'Zwiebel und Peperoni in Streifen schneiden und in Öl anbraten.\nKnoblauch, Paprikapulver und Kreuzkümmel dazugeben.\nGehackte Tomaten einrühren und 10 Minuten einköcheln lassen.\nMulden formen, Eier hineinschlagen und zugedeckt 5–7 Minuten stocken lassen.\nMit Brot servieren.',
 		ingredients: [
 			{ amount: 4, unit: '', name: 'Eier' },
@@ -106,7 +106,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 5,
 		servings: 1,
 		costChf: 1.5,
-		imageUrl: null,
+		imageUrl: '/illustrationen/overnight-oats.svg',
 		steps: 'Haferflocken, Milch und Joghurt in einem Glas mischen.\nHonig und Zimt dazugeben und umrühren.\nÜber Nacht im Kühlschrank quellen lassen.\nAm Morgen mit Früchten toppen.',
 		ingredients: [
 			{ amount: 50, unit: 'g', name: 'Haferflocken' },
@@ -124,7 +124,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 30,
 		servings: 4,
 		costChf: 8,
-		imageUrl: null,
+		imageUrl: '/illustrationen/kichererbsen-curry.svg',
 		steps: 'Zwiebel hacken und in Öl andünsten.\nCurrypaste kurz mitbraten.\nGemüse klein schneiden und dazugeben.\nKokosmilch und Kichererbsen hinzufügen und 15 Minuten köcheln.\nMit Salz und Limette abschmecken, mit Reis servieren.',
 		ingredients: [
 			{ amount: 1, unit: 'Dose', name: 'Kichererbsen' },
@@ -142,7 +142,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 45,
 		servings: 2,
 		costChf: 4,
-		imageUrl: null,
+		imageUrl: '/illustrationen/ofenkartoffeln.svg',
 		steps: 'Ofen auf 200 °C vorheizen.\nKartoffeln waschen, halbieren und mit Öl und Salz mischen.\nAuf dem Blech ca. 35 Minuten backen.\nQuark mit Kräutern, Salz und Pfeffer verrühren.\nKartoffeln mit dem Quark servieren.',
 		ingredients: [
 			{ amount: 600, unit: 'g', name: 'Kartoffeln' },
@@ -159,7 +159,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 20,
 		servings: 2,
 		costChf: 4.5,
-		imageUrl: null,
+		imageUrl: '/illustrationen/gebratener-reis.svg',
 		steps: 'Gemüse klein schneiden.\nÖl in einer Pfanne stark erhitzen, Gemüse anbraten.\nReis dazugeben und unter Rühren knusprig braten.\nReis zur Seite schieben, Eier in die Pfanne geben und stocken lassen, dann untermischen.\nMit Sojasauce abschmecken.',
 		ingredients: [
 			{ amount: 300, unit: 'g', name: 'gekochter Reis (vom Vortag)' },
@@ -176,7 +176,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 15,
 		servings: 2,
 		costChf: 2.5,
-		imageUrl: null,
+		imageUrl: '/illustrationen/bananen-pancakes.svg',
 		steps: 'Bananen mit einer Gabel zerdrücken.\nEier und Mehl untermischen.\nKleine Pancakes in einer beschichteten Pfanne beidseitig goldbraun backen.\nMit Ahornsirup oder Früchten servieren.',
 		ingredients: [
 			{ amount: 2, unit: '', name: 'reife Bananen' },
@@ -193,7 +193,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 35,
 		servings: 2,
 		costChf: 4.5,
-		imageUrl: null,
+		imageUrl: '/illustrationen/tomatenrisotto.svg',
 		steps: 'Zwiebel fein hacken und in Olivenöl glasig dünsten.\nRisottoreis dazugeben und 2 Minuten mitrösten.\nMit Gemüsebouillon und gehackten Tomaten nach und nach ablöschen.\nUnter Rühren etwa 18 Minuten köcheln, bis der Reis cremig ist.\nParmesan unterrühren und mit Salz und Pfeffer abschmecken.',
 		ingredients: [
 			{ amount: 160, unit: 'g', name: 'Risottoreis' },
@@ -211,7 +211,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 40,
 		servings: 2,
 		costChf: 7,
-		imageUrl: null,
+		imageUrl: '/illustrationen/ofengemuese-feta.svg',
 		steps: 'Ofen auf 200 °C vorheizen.\nKartoffeln, Peperoni, Zucchetti und Zwiebel in Stücke schneiden.\nGemüse mit Öl, Salz und Paprikapulver mischen und auf einem Blech verteilen.\nFeta zerbröckeln und darüberstreuen.\nIm Ofen 30 Minuten backen, bis das Gemüse leicht gebräunt ist.',
 		ingredients: [
 			{ amount: 400, unit: 'g', name: 'Kartoffeln' },
@@ -230,7 +230,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 40,
 		servings: 4,
 		costChf: 8,
-		imageUrl: null,
+		imageUrl: '/illustrationen/chili-sin-carne.svg',
 		steps: 'Zwiebel und Knoblauch hacken und in Öl andünsten.\nPeperoni würfeln und kurz mitbraten.\nKreuzkümmel, Paprika und Chili dazugeben.\nTomaten, Kidneybohnen und Mais (abgespült) dazugeben.\nZugedeckt 25 Minuten köcheln lassen und abschmecken.\nMit Reis oder Brot servieren.',
 		ingredients: [
 			{ amount: 2, unit: '', name: 'Dosen Kidneybohnen' },
@@ -250,7 +250,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 20,
 		servings: 2,
 		costChf: 4,
-		imageUrl: null,
+		imageUrl: '/illustrationen/pasta-thon.svg',
 		steps: 'Pasta nach Packungsangabe in Salzwasser kochen.\nZwiebel hacken und in Öl andünsten.\nTomaten dazugeben und 10 Minuten köcheln.\nThon abtropfen, zerzupfen und in der Sauce erwärmen.\nMit Oregano, Salz und Pfeffer würzen und mit der Pasta mischen.',
 		ingredients: [
 			{ amount: 200, unit: 'g', name: 'Penne' },
@@ -267,7 +267,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 10,
 		servings: 2,
 		costChf: 6,
-		imageUrl: null,
+		imageUrl: '/illustrationen/griechischer-salat.svg',
 		steps: 'Tomaten, Gurke und Peperoni in Stücke schneiden.\nZwiebel in feine Ringe schneiden.\nAlles mit Oliven mischen.\nFeta darauflegen, mit Olivenöl, Oregano, Salz und Pfeffer würzen.',
 		ingredients: [
 			{ amount: 3, unit: '', name: 'Tomaten' },
@@ -286,7 +286,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 15,
 		servings: 2,
 		costChf: 4,
-		imageUrl: null,
+		imageUrl: '/illustrationen/couscous-salat.svg',
 		steps: 'Couscous mit der gleichen Menge heisser Bouillon übergiessen und 5 Minuten quellen lassen.\nGurke, Tomaten und Peterli klein schneiden.\nCouscous mit einer Gabel auflockern.\nGemüse untermischen und mit Zitronensaft, Öl, Salz und Pfeffer abschmecken.',
 		ingredients: [
 			{ amount: 150, unit: 'g', name: 'Couscous' },
@@ -305,7 +305,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 35,
 		servings: 4,
 		costChf: 4.5,
-		imageUrl: null,
+		imageUrl: '/illustrationen/kartoffelsalat.svg',
 		steps: 'Kartoffeln mit Schale in Salzwasser 20 Minuten kochen.\nKartoffeln schälen, etwas abkühlen lassen und in Scheiben schneiden.\nZwiebel fein hacken und mit Bouillon, Essig, Senf und Öl verrühren.\nSauce über die warmen Kartoffeln giessen, mischen und 10 Minuten ziehen lassen.\nMit Schnittlauch bestreuen.',
 		ingredients: [
 			{ amount: 800, unit: 'g', name: 'festkochende Kartoffeln' },
@@ -324,7 +324,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 10,
 		servings: 1,
 		costChf: 2.5,
-		imageUrl: null,
+		imageUrl: '/illustrationen/ruehrei-wrap.svg',
 		steps: 'Eier mit Salz und Pfeffer verquirlen.\nIn einer Pfanne mit etwas Butter bei mittlerer Hitze 3 Minuten stocken lassen.\nTortilla kurz in der Pfanne erwärmen.\nRührei, Käse und Tomate auf die Tortilla geben und einrollen.',
 		ingredients: [
 			{ amount: 2, unit: '', name: 'Eier' },
@@ -341,7 +341,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 10,
 		servings: 2,
 		costChf: 3,
-		imageUrl: null,
+		imageUrl: '/illustrationen/birchermueesli.svg',
 		steps: 'Haferflocken mit Milch und Joghurt mischen.\nApfel mit Schale an der Röstiraffel dazureiben.\nMit Zitronensaft und Honig abschmecken.\nÜber Nacht oder mindestens 30 Minuten im Kühlschrank ziehen lassen.\nMit Beeren oder Nüssen servieren.',
 		ingredients: [
 			{ amount: 80, unit: 'g', name: 'Haferflocken' },
@@ -360,7 +360,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 10,
 		servings: 4,
 		costChf: 4,
-		imageUrl: null,
+		imageUrl: '/illustrationen/hummus.svg',
 		steps: 'Kichererbsen abgiessen und etwas Flüssigkeit aufbewahren.\nMit Tahini, Zitronensaft, Knoblauch, Kreuzkümmel und Salz fein pürieren.\nSo viel Flüssigkeit dazugeben, bis der Hummus cremig ist.\nRüebli und Gurke in Stängel schneiden und dazu servieren.',
 		ingredients: [
 			{ amount: 1, unit: '', name: 'Dose Kichererbsen' },
@@ -379,7 +379,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 15,
 		servings: 2,
 		costChf: 5,
-		imageUrl: null,
+		imageUrl: '/illustrationen/quesadillas.svg',
 		steps: 'Bohnen abspülen und mit einer Gabel grob zerdrücken.\nMit Mais, Paprikapulver und Salz mischen.\nMasse auf die Hälfte jeder Tortilla streichen, Käse darüberstreuen und zuklappen.\nIn einer Pfanne ohne Öl pro Seite 3 Minuten goldbraun braten.\nIn Stücke schneiden und mit Salsa servieren.',
 		ingredients: [
 			{ amount: 4, unit: '', name: 'Tortillas' },
@@ -397,7 +397,7 @@ export const SEED_RECIPES: RecipeInput[] = [
 		prepMinutes: 40,
 		servings: 4,
 		costChf: 4,
-		imageUrl: null,
+		imageUrl: '/illustrationen/apfel-crumble.svg',
 		steps: 'Ofen auf 180 °C vorheizen.\nÄpfel schälen, in Würfel schneiden, mit Zimt mischen und in eine Gratinform geben.\nMehl, Zucker und kalte Butter mit den Fingern zu Streuseln verreiben.\nStreusel über die Äpfel verteilen.\nIm Ofen 25 Minuten backen, bis die Streusel goldbraun sind.',
 		ingredients: [
 			{ amount: 4, unit: '', name: 'Äpfel' },
@@ -420,6 +420,7 @@ const FIRST_SEED_COUNT = 8;
  */
 export async function seedDatabase(db: Db): Promise<void> {
 	await removeDuplicateSeeds(db);
+	await addSeedIllustrations(db);
 	const meta: { value: string } | undefined = (
 		await db.query<{ value: string }>("SELECT value FROM app_meta WHERE key = 'seed_count'")
 	)[0];
@@ -471,4 +472,21 @@ async function removeDuplicateSeeds(db: Db): Promise<void> {
 		   AND r.title IN (SELECT jsonb_array_elements_text(($1::text)::jsonb))`,
 		[JSON.stringify(SEED_RECIPES.map((recipe) => recipe.title))]
 	);
+}
+
+/**
+ * One-time update: example recipes inserted before the illustrations existed get
+ * their illustration, but only if nobody has set an own photo in the meantime.
+ */
+async function addSeedIllustrations(db: Db): Promise<void> {
+	const claimed = await db.query(
+		"INSERT INTO app_meta (key, value) VALUES ('seed_illustrations_v1', 'done') ON CONFLICT (key) DO NOTHING RETURNING key"
+	);
+	if (claimed.length === 0) return;
+	for (const recipe of SEED_RECIPES) {
+		await db.query(
+			"UPDATE recipes SET image_url = $1 WHERE title = $2 AND description = $3 AND (image_url IS NULL OR image_url = '')",
+			[recipe.imageUrl, recipe.title, recipe.description]
+		);
+	}
 }

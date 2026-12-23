@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#fff4e6"/><stop offset="1" stop-color="#f6d9bd"/></radialGradient>
+    <radialGradient id="plate" cx="45%" cy="40%" r="60%"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e4dd"/></radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <rect x="0" y="0" width="400" height="300" fill="#c2541c" opacity="0.04"/>
+  <!-- napkin & fork -->
+  <rect x="300" y="60" width="70" height="190" rx="8" fill="#e8f0e6" transform="rotate(8 335 155)"/>
+  <g transform="rotate(8 335 155)" fill="#b9bfc6"><rect x="331" y="110" width="7" height="125" rx="3"/><rect x="322" y="70" width="25" height="46" rx="6"/><rect x="324" y="62" width="4" height="20" rx="2"/><rect x="331" y="62" width="4" height="20" rx="2"/><rect x="338" y="62" width="4" height="20" rx="2"/></g>
+  <ellipse cx="180" cy="162" rx="132" ry="122" fill="#000" opacity="0.08"/>
+  <circle cx="175" cy="150" r="125" fill="url(#plate)"/>
+  <circle cx="175" cy="150" r="98" fill="#f7f3ee"/>
+  <!-- spaghetti nest -->
+  <ellipse cx="175" cy="152" rx="84" ry="76" fill="#e2a83e"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M138 140 L144 128 L158 125 L169 121 L182 112 L193 123 L202 131 L217 138 L212 153" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M111 159 L107 132 L120 105 L147 91 L176 84 L206 91 L225 113 L245 134 L244 162" stroke="#f2c260" stroke-width="6"/>
+    <path d="M215 157 L209 175 L192 189 L171 190 L149 185 L140 167 L130 150 L139 132 L149 115" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M231 186 L222 207 L199 211 L177 217 L156 211 L135 205 L120 190 L110 173 L103 154" stroke="#f2c260" stroke-width="6"/>
+    <path d="M225 118 L234 141 L234 166 L218 186 L195 194 L172 205 L146 200 L126 183 L119 159" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M190 207 L161 204 L137 190 L112 172 L107 143 L127 120 L144 96 L175 93 L202 102" stroke="#f2c260" stroke-width="6"/>
+    <path d="M179 118 L199 118 L206 135 L218 151 L208 168 L199 185 L178 193 L158 184 L138 176" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M207 165 L198 177 L184 186 L167 189 L154 178 L144 167 L129 155 L138 139 L140 121" stroke="#f2c260" stroke-width="6"/>
+    <path d="M123 197 L106 175 L101 149 L108 124 L123 102 L145 84 L175 83 L202 89 L228 101" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M163 183 L147 173 L144 156 L140 140 L149 124 L168 121 L186 116 L204 125 L206 143" stroke="#f2c260" stroke-width="6"/>
+    <path d="M120 161 L116 137 L127 115 L152 106 L175 101 L201 100 L224 113 L229 138 L232 161" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M152 195 L135 185 L122 171 L121 152 L123 134 L129 115 L150 109 L167 98 L188 97" stroke="#f2c260" stroke-width="6"/>
+    <path d="M182 185 L164 183 L146 177 L133 163 L139 145 L143 129 L158 117 L176 108 L194 117" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M210 208 L186 218 L160 213 L139 202 L122 186 L107 168 L109 145 L108 121 L123 101" stroke="#f2c260" stroke-width="6"/>
+    <path d="M169 183 L152 178 L145 163 L145 149 L147 135 L154 121 L172 121 L187 122 L200 130" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M139 171 L134 152 L127 129 L145 111 L169 102 L192 110 L216 120 L227 142 L217 163" stroke="#f2c260" stroke-width="6"/>
+    <path d="M208 99 L227 118 L237 142 L234 166 L219 187 L200 206 L172 207 L143 206 L128 183" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M148 83 L187 79 L220 96 L237 125 L250 157 L232 186 L206 208 L172 219 L137 207" stroke="#f2c260" stroke-width="6"/>
+    <path d="M217 134 L219 152 L221 171 L204 184 L187 195 L167 191 L150 183 L134 172 L125 155" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M185 116 L201 125 L202 142 L210 157 L204 173 L185 175 L170 179 L156 173 L143 163" stroke="#f2c260" stroke-width="6"/>
+    <path d="M134 157 L135 139 L144 123 L161 113 L181 111 L205 110 L220 127 L217 149 L218 169" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M158 187 L145 178 L139 166 L137 153 L137 140 L145 129 L152 117 L166 110 L182 113" stroke="#f2c260" stroke-width="6"/>
+    <path d="M188 175 L178 180 L167 175 L155 174 L149 165 L147 155 L148 145 L150 136 L156 127" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M160 112 L177 106 L196 108 L206 123 L218 135 L221 151 L222 169 L211 185 L192 189" stroke="#f2c260" stroke-width="6"/>
+    <path d="M193 86 L213 98 L236 108 L246 130 L252 153 L245 176 L231 196 L211 211 L187 217" stroke="#d99a2b" stroke-width="7"/>
+    <path d="M153 137 L152 127 L164 129 L170 127 L177 126 L187 120 L191 130 L195 136 L207 138" stroke="#f2c260" stroke-width="6"/>
+    <path d="M138 140 L144 128 L158 125 L169 121 L182 112 L193 123 L202 131 L217 138 L212 153" stroke="#fbe0a0" stroke-width="2.5" opacity="0.8"/>
+    <path d="M231 186 L222 207 L199 211 L177 217 L156 211 L135 205 L120 190 L110 173 L103 154" stroke="#fbe0a0" stroke-width="2.5" opacity="0.8"/>
+    <path d="M179 118 L199 118 L206 135 L218 151 L208 168 L199 185 L178 193 L158 184 L138 176" stroke="#fbe0a0" stroke-width="2.5" opacity="0.8"/>
+    <path d="M163 183 L147 173 L144 156 L140 140 L149 124 L168 121 L186 116 L204 125 L206 143" stroke="#fbe0a0" stroke-width="2.5" opacity="0.8"/>
+    <path d="M182 185 L164 183 L146 177 L133 163 L139 145 L143 129 L158 117 L176 108 L194 117" stroke="#fbe0a0" stroke-width="2.5" opacity="0.8"/>
+    <path d="M139 171 L134 152 L127 129 L145 111 L169 102 L192 110 L216 120 L227 142 L217 163" stroke="#fbe0a0" stroke-width="2.5" opacity="0.8"/>
+    <path d="M217 134 L219 152 L221 171 L204 184 L187 195 L167 191 L150 183 L134 172 L125 155" stroke="#fbe0a0" stroke-width="2.5" opacity="0.8"/>
+    <path d="M158 187 L145 178 L139 166 L137 153 L137 140 L145 129 L152 117 L166 110 L182 113" stroke="#fbe0a0" stroke-width="2.5" opacity="0.8"/>
+    <path d="M193 86 L213 98 L236 108 L246 130 L252 153 L245 176 L231 196 L211 211 L187 217" stroke="#fbe0a0" stroke-width="2.5" opacity="0.8"/>
+  </g>
+  <!-- garlic slices, chili, parsley -->
+  <g fill="#fbf1d9" stroke="#e6cf9e" stroke-width="1.5"><ellipse cx="150" cy="135" rx="9" ry="6"/><ellipse cx="200" cy="160" rx="8" ry="5.5"/><ellipse cx="172" cy="178" rx="8" ry="5"/><ellipse cx="190" cy="125" rx="7" ry="5"/></g>
+  <g fill="#d63a2a"><circle cx="165" cy="150" r="4"/><circle cx="210" cy="140" r="3.5"/><circle cx="140" cy="165" r="3.5"/><circle cx="185" cy="190" r="3"/><circle cx="215" cy="172" r="3"/></g>
+  <g fill="#4f9a3a"><path d="M175 140l6-6 4 7-6 5z"/><path d="M155 170l7-3 1 8-7 2z"/><path d="M200 182l6-5 3 7-6 3z"/><path d="M205 120l7-2 0 8-7 1z"/><path d="M135 140l6-5 3 7-6 3z"/></g>
+</svg>

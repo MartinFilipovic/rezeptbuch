@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#fff1e8"/><stop offset="1" stop-color="#f3d3c0"/></radialGradient>
+    <radialGradient id="sauce" cx="45%" cy="40%" r="65%"><stop offset="0" stop-color="#e8543a"/><stop offset="1" stop-color="#b8321f"/></radialGradient>
+    <radialGradient id="yolk" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#f0a91a"/></radialGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)"/>
+  <!-- bread -->
+  <g transform="rotate(-18 330 230)"><rect x="290" y="200" width="95" height="60" rx="24" fill="#d9a15f"/><rect x="296" y="206" width="83" height="48" rx="20" fill="#f2d3a2"/></g>
+  <!-- pan handle -->
+  <rect x="40" y="60" width="110" height="26" rx="13" fill="#3b3b3f" transform="rotate(35 95 73)"/>
+  <ellipse cx="205" cy="160" rx="128" ry="120" fill="#000" opacity="0.1"/>
+  <circle cx="200" cy="150" r="122" fill="#2f2f33"/>
+  <circle cx="200" cy="150" r="108" fill="#45454b"/>
+  <circle cx="200" cy="150" r="100" fill="url(#sauce)"/>
+  <!-- chunks -->
+  <g fill="#f07a4f" opacity="0.8"><circle cx="150" cy="120" r="7"/><circle cx="245" cy="110" r="6"/><circle cx="260" cy="185" r="7"/><circle cx="140" cy="190" r="6"/><circle cx="200" cy="215" r="6"/><circle cx="205" cy="90" r="5"/></g>
+  <g fill="#9c2a1a" opacity="0.6"><circle cx="175" cy="105" r="4"/><circle cx="230" cy="215" r="4"/><circle cx="120" cy="150" r="4"/><circle cx="280" cy="145" r="4"/></g>
+  <!-- eggs -->
+  <g>
+    <path d="M140 140c-8-24 18-40 40-30 24-6 38 20 26 38 4 22-30 34-48 22-20 2-30-14-18-30z" fill="#fffdf8"/>
+    <circle cx="165" cy="140" r="15" fill="url(#yolk)"/>
+    <path d="M215 175c-6-22 20-36 40-26 22-2 32 22 20 36 0 20-30 26-44 14-18-2-26-12-16-24z" fill="#fffdf8"/>
+    <circle cx="240" cy="172" r="14" fill="url(#yolk)"/>
+    <path d="M210 100c-2-16 16-26 30-18 16 0 24 16 14 28-2 14-24 18-34 8-12 0-16-10-10-18z" fill="#fffdf8"/>
+    <circle cx="230" cy="102" r="11" fill="url(#yolk)"/>
+  </g>
+  <g fill="#ffffff" opacity="0.7"><circle cx="160" cy="135" r="4"/><circle cx="235" cy="167" r="3.5"/><circle cx="226" cy="98" r="3"/></g>
+  <!-- herbs & feta -->
+  <g fill="#4f9a3a"><path d="M130 175l7-4 2 8-7 3z"/><path d="M190 190l7-5 3 7-7 3z"/><path d="M270 125l7-3 1 8-7 2z"/><path d="M180 85l6-5 3 7-6 3z"/><path d="M285 175l6-4 2 7-6 3z"/></g>
+  <g fill="#fbfaf3"><rect x="120" y="115" width="9" height="8" rx="2"/><rect x="195" y="200" width="9" height="8" rx="2"/><rect x="270" y="200" width="8" height="7" rx="2"/></g>
+</svg>

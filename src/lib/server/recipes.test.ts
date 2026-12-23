@@ -145,6 +145,20 @@ describe('recipe repository', () => {
 		expect((await listRecipes(db)).length).toBe(SEED_RECIPES.length - 1);
 	});
 
+	it('adds illustrations to older example recipes but keeps own photos and removes duplicates', async () => {
+		for (const recipe of SEED_RECIPES) await createRecipe(db, { ...recipe, imageUrl: null });
+		await createRecipe(db, { ...SEED_RECIPES[19], imageUrl: null });
+		const [pasta] = await listRecipes(db, { q: 'Aglio' });
+		await updateRecipe(db, pasta.id, { ...SEED_RECIPES[0], imageUrl: '/bilder/7' });
+		await db.query("INSERT INTO app_meta (key, value) VALUES ('seed_count', '20')");
+		await seedDatabase(db);
+		const all = await listRecipes(db);
+		expect(all.length).toBe(SEED_RECIPES.length);
+		expect(all.find((r) => r.title === 'Pasta Aglio e Olio')?.imageUrl).toBe('/bilder/7');
+		expect(all.find((r) => r.title === 'Shakshuka')?.imageUrl).toBe('/illustrationen/shakshuka.svg');
+		expect(all.every((r) => r.imageUrl)).toBe(true);
+	});
+
 	it('stores uploaded images and applies them to the recipe', async () => {
 		const form = new FormData();
 		form.set('imageFile', new File([new Uint8Array([255, 216, 255, 1, 2, 3])], 'foto.jpg', { type: 'image/jpeg' }));

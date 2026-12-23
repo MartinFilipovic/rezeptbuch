@@ -52,7 +52,7 @@
 	<header class="hero card">
 		<div class="thumb">
 			{#if recipe.imageUrl}
-				<img src={recipe.imageUrl} alt="Foto: {recipe.title}" />
+				<img src={recipe.imageUrl} alt="{recipe.imageUrl.startsWith('/illustrationen/') ? 'Illustration' : 'Foto'}: {recipe.title}" />
 			{:else}
 				<span aria-hidden="true">{CATEGORY_EMOJI[recipe.category] ?? '🍽️'}</span>
 			{/if}

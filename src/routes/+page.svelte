@@ -203,7 +203,8 @@
 
 	.thumb {
 		position: relative;
-		aspect-ratio: 16 / 9;
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
 		background: var(--primary-soft);
 		display: grid;
 		place-items: center;
@@ -211,6 +212,8 @@
 	}
 
 	.thumb img {
+		position: absolute;
+		inset: 0;
 		width: 100%;
 		height: 100%;
 		object-fit: cover;

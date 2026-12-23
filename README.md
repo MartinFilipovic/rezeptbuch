@@ -94,7 +94,7 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
       - Steckbrief: 25 Jahre, studiert Betriebsökonomie an der ZHAW, eigene Wohnung.
       - Ziele und Herausforderungen: Möchte mit wenig Zeitaufwand selbst kochen. Arbeitet neben dem Studium und hat einen unregelmässigen Tagesablauf. Kocht häufig dieselben Gerichte, weil ihm neue Ideen fehlen.
       - Typischer Satz: «Ich habe keine Lust, nach einem langen Tag noch eine halbe Stunde nach einem Rezept zu suchen.»
-    - **Persona 2: Jonas Keller**
+    - **Persona 2: Jonas Keller – der budgetbewusste Student**
       - Steckbrief: 22 Jahre, studiert Wirtschaftsinformatik an der ZHAW, wohnt in einer Wohngemeinschaft mit Freunden.
       - Ziele und Herausforderungen: Möchte günstig kochen und Lebensmittelverschwendung vermeiden. Hat ein begrenztes monatliches Budget. Hat Schwierigkeiten, die richtigen Zutatenmengen für mehrere Personen zu bestimmen.
       - Typischer Satz: «Ich möchte mit den Zutaten, die ich bereits zu Hause habe, etwas Leckeres kochen, ohne unnötig Geld auszugeben.»
@@ -289,6 +289,17 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Nachweise:** ✏️ TODO Martin: _[Screenshot Meldung «wurde gelöscht» mit Rückgängig]_
 - **Bezug zur Evaluation:** Ja. TP2 hatte «bisschen» Angst, aus Versehen zu löschen (F6, [#5](https://github.com/MartinFilipovic/rezeptbuch/issues/5)).
 
+#### 4.1.7 Illustrationen für die Beispielrezepte
+- **Beschreibung & Nutzen:** Jedes der 20 Beispielrezepte hat eine eigene gezeichnete Illustration (Gericht von oben, im flachen Stil) statt eines Emojis auf einer leeren Fläche. Die Übersicht wirkt dadurch einladender, und man erkennt die Gerichte schneller. Eigene Fotos (Kapitel 4.1.5) ersetzen die Illustration, wenn man eines hochlädt.
+- **Abgrenzung zum Mindestumfang:** Bilder sind nicht verlangt.
+- **Umsetzung:**
+  - 20 SVG-Dateien in [`static/illustrationen/`](static/illustrationen/), von der KI gezeichnet (keine fremden Vorlagen oder Bilder, daher keine Urheberrechtsfragen). Echte Fotos von Bildportalen waren aus der Arbeitsumgebung nicht erreichbar.
+  - Die Beispielrezepte in [`src/lib/server/schema.ts`](src/lib/server/schema.ts) verweisen auf ihre Illustration. Bestehende Datenbanken erhalten die Illustrationen einmalig (`addSeedIllustrations`), aber nur für Beispielrezepte ohne eigenes Foto.
+  - Bildbereich der Karten mit festem Seitenverhältnis, damit Fotos und Illustrationen gleich hoch sind. Alternativtext «Illustration: …» bzw. «Foto: …».
+  - Test in [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts) (Illustrationen werden ergänzt, eigene Fotos bleiben).
+- **Nachweise:** Alle 20 Illustrationen: [`docs/screenshots/illustrationen-uebersicht.png`](docs/screenshots/illustrationen-uebersicht.png). ✏️ TODO Martin: _[Screenshot der Übersicht]_
+- **Bezug zur Evaluation:** Nein. Eigener Wunsch des Studierenden nach dem Wechsel auf Vercel (23.12.2026): Das Design wirkte ohne Bilder «mager».
+
 <!-- Weitere mögliche Erweiterungen: Nährwerte (#3), Einkaufsliste aus mehreren Rezepten, Wochenplaner, Benutzerkonten mit eigener Sammlung. -->
 
 ### 4.2 Weitere Erweiterungen
@@ -297,7 +308,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Beschreibung & Nutzen:** Unit- und Datenbanktests (Vitest mit In-Memory-Postgres) für Validierung, Umrechnung und alle Datenbankoperationen; `AGENTS.md` mit Projektkontext und Arbeitsregeln für KI-Agenten. Nutzen: Änderungen (auch durch KI) werden automatisch geprüft, Agenten arbeiten nach festen Konventionen.
 - **Abgrenzung zum Mindestumfang:** Tests und Agenten-Konfiguration sind nicht verlangt.
 - **Umsetzung:** [`src/lib/recipes.test.ts`](src/lib/recipes.test.ts), [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts), [`AGENTS.md`](AGENTS.md). Ausführen mit `npm run test`.
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Testausgabe «21 passed»]_
+- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Testausgabe «22 passed»]_
 - **Bezug zur Evaluation:** Nein
 
 ## 5. Projektorganisation [Optional]
@@ -319,6 +330,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Entwurf dieser Dokumentation (Gliederung gemäss Vorlage, technische Kapitel 3.4.2, 4, 5, Entwürfe für Ziele und Testaufgaben in 3.5).
   - Usability-Test: Testmaterial als Entwurf; Auswertung, Issue Map und Interpretation (`docs/evaluation/auswertung.md`) aus meinen Protokollen ausformuliert, ohne Inhalte hinzuzufügen.
   - Verbesserungen nach dem Test (Kapitel 4.1.2–4.1.6) und Wechsel auf Vercel/Neon inkl. Fehlerbehebung programmiert (siehe «Probleme und Lösungen» in 3.4.2).
+  - Illustrationen der 20 Beispielrezepte als SVG gezeichnet und eingebaut (Kapitel 4.1.7); den Stil habe ich anhand von 3 Beispielen ausgewählt.
   - Kapitel 3.1: Recherche mit Quellen (UZH/BFS, BLV) gesucht; meine Stichworte und die Kurzbefragung ins README übertragen und daraus die Erkenntnisse formuliert; Feedback zu meinen HMW-Fragen (die endgültige Formulierung habe ich gewählt).
   - Nicht mit KI: ✏️ TODO Martin _[z. B. Skizzen, Figma-Mockup (Vorgabe: ohne KI-Funktionen), Durchführung und Auswertung der Usability-Tests, …]_
 - **Eigene Leistung (Abgrenzung):** ✏️ TODO Martin: _[Themenwahl, Zielgruppe, Anforderungen, Recherche, Skizzen, Mockup, Evaluation, Review und Überarbeitung des Codes, …]_
@@ -327,7 +339,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 - **Arbeitsablauf & Aufgabenverteilung:** Der Agent erhielt das Ziel (Rezeptbuch-App für Studierende), die Kursunterlagen (Aufgabenstellung, Folien, README-Vorlage) und die Vorgaben (SvelteKit, Datenbank, Netlify). Er arbeitete selbständig in der Schleife Planen → Umsetzen → Prüfen (Typprüfung, Tests, Build, Screenshots) und committete jeden funktionierenden Schritt. Konten (GitHub, Netlify) und Deployment-Freigaben blieben beim Studierenden. Nach dem Usability-Test entschied der Studierende, welche Verbesserungen umgesetzt werden (inkl. eigener Idee «Kochmodus mit Timer»); der Agent setzte sie um und dokumentierte sie in Kapitel 3.4 und 4. ✏️ TODO Martin: _[wann und wie hast du eingegriffen?]_
 - **Prompt-Vorgehen & Kontext:** Auftrag in natürlicher Sprache auf Deutsch, ergänzt mit den Kursunterlagen als Kontext. Rückfragen des Agenten (z. B. zu Hosting und Konten) wurden im Chat beantwortet.
 - **Konfiguration & Werkzeuge:** [`AGENTS.md`](AGENTS.md) mit Projektbeschreibung, Befehlen, Struktur, Konventionen und Arbeitsregeln.
-- **Prüfung & Überarbeitung:** Automatisierte Tests (21 Tests), Typprüfung (`npm run check`), manuelle Prüfung im Browser durch den Agenten (Screenshots Desktop/Handy; dabei wurde z. B. ein Fehler gefunden, bei dem der Portionenrechner beim ersten Laden «0 Portionen» zeigte). Verwendete Bibliotheken sind etablierte Open-Source-Pakete (Lizenzen siehe Anhang). ✏️ TODO Martin: _[eigenes Review und eigene Tests beschreiben]_
+- **Prüfung & Überarbeitung:** Automatisierte Tests (22 Tests), Typprüfung (`npm run check`), manuelle Prüfung im Browser durch den Agenten (Screenshots Desktop/Handy; dabei wurde z. B. ein Fehler gefunden, bei dem der Portionenrechner beim ersten Laden «0 Portionen» zeigte). Verwendete Bibliotheken sind etablierte Open-Source-Pakete (Lizenzen siehe Anhang). ✏️ TODO Martin: _[eigenes Review und eigene Tests beschreiben]_
 
 ### 6.3 Reflexion
 ✏️ TODO Martin: _[Nutzen, Grenzen, Risiken/Qualitätssicherung, …]_
@@ -342,7 +354,8 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - PGlite (Apache-2.0 / PostgreSQL License) – https://pglite.dev
   - @netlify/database – https://www.npmjs.com/package/@netlify/database
   - Vitest (MIT) – https://vitest.dev
-  - Icons: System-Emojis des Betriebssystems, keine eingebundenen Bilddateien.
+  - Icons: System-Emojis des Betriebssystems.
+  - Illustrationen der Beispielrezepte (`static/illustrationen/`): eigens für dieses Projekt mit KI als SVG gezeichnet, keine fremden Vorlagen.
   - Beispielrezepte: Texte mit KI erstellt (siehe Kap. 6), allgemein bekannte Grundrezepte.
 - **Testskript & Materialien:** [docs/evaluation/Usability-Test_Rezeptbuch_Vorlage.pdf](docs/evaluation/Usability-Test_Rezeptbuch_Vorlage.pdf)
 - **Rohdaten/Auswertung:** [Protokolle](docs/evaluation/Usability-Test_Rezeptbuch_ausgefuellt.pdf), [Auswertung](docs/evaluation/auswertung.md)
