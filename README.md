@@ -221,8 +221,11 @@ flowchart TD
   - Finden Testpersonen ohne Hilfe ein passendes Rezept (Suche, Filter)?
   - Sind Portionenrechner, Erfassen, Bearbeiten, Favoriten und Löschen verständlich?
   - Was fehlt der Zielgruppe noch (Input für Erweiterungen)?
-- **Vorgehen:** Moderierter Test mit der deployten Version; die Testpersonen lösten 6 Aufgaben, danach wurde mündlich Feedback nach dem Feedback Grid (gut / gestört / unklar / Ideen) eingeholt und vom Testleiter notiert. ✏️ TODO Martin: _[on-site oder remote, Gerät (Handy/Laptop), Thinking Aloud ja/nein ergänzen]_
-- **Stichprobe:** 2 Testpersonen (TP1, TP2), Durchführung am 16.12.2026. ✏️ TODO Martin: _[Profil ergänzen, z. B. Studierende, Alter, Kochgewohnheiten]_
+- **Vorgehen:** Moderierter Test mit der deployten Version; die Testpersonen lösten 6 Aufgaben, danach wurde mündlich Feedback nach dem Feedback Grid (gut / gestört / unklar / Ideen) eingeholt und vom Testleiter notiert. Beide Tests fanden vor Ort statt. TP1 testete auf dem Laptop, TP2 auf dem Handy. So wurden beide Ansichten geprüft. ✏️ TODO Martin: _[Thinking Aloud ja/nein]_
+- **Stichprobe:** 2 Testpersonen (TP1, TP2), Durchführung am 16.12.2026.
+  - **TP1:** Student/in an der ZHAW, besucht ebenfalls das Modul Prototyping, wohnt bei den Eltern, kocht ab und zu selber.
+  - **TP2:** Student/in an der ZHAW, besucht ebenfalls das Modul Prototyping, wohnt bei den Eltern, kocht fast nie selber.
+  - **Einschränkung:** Beide gehören zur Zielgruppe (Studierende), wohnen aber noch bei den Eltern und kochen wenig. Studierende mit eigener Wohnung oder WG (wie die Personas Luca und Jonas) wurden nicht getestet. Weil beide das Fach kennen, sind sie zudem mit Web-Apps vertraut.
 - **Aufgaben/Szenarien:** Ausgangslage: «Sie sind Student:in mit wenig Zeit und Budget und wollen Ihre Rezepte an einem Ort sammeln.»
   1. Sie haben noch Eier im Kühlschrank. Finden Sie ein Rezept, in dem Eier vorkommen.
   2. Heute Abend kommen 6 Freunde zum Essen. Finden Sie heraus, wie viel von jeder Zutat Sie dafür brauchen.
