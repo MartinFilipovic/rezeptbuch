@@ -29,7 +29,7 @@
 			<a href="/" aria-current={onList ? 'page' : undefined}>Rezepte</a>
 			<a href="/?favoriten=1" aria-current={onFavorites ? 'page' : undefined}>Favoriten</a>
 			<a href="/einkaufsliste" aria-current={onShopping ? 'page' : undefined} aria-label="Einkaufsliste{openItems ? `, ${openItems} offen` : ''}"
-				>🛒<span class="long"> Einkaufsliste</span>{#if openItems}<span class="count">{openItems}</span>{/if}</a
+				>🛒<span class="long cart-label">Einkaufsliste</span>{#if openItems}<span class="count">{openItems}</span>{/if}</a
 			>
 			<a href="/rezepte/neu" class="nav-new" aria-current={onNew ? 'page' : undefined}>+ Neu<span class="long">es Rezept</span></a>
 		</nav>
@@ -118,6 +118,10 @@
 		font-size: 0.8rem;
 		text-align: center;
 		padding-block: 2rem;
+	}
+
+	.cart-label {
+		margin-left: 0.3em;
 	}
 
 	@media (max-width: 520px) {

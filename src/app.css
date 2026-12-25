@@ -113,6 +113,12 @@ textarea {
 	color: var(--text);
 }
 
+input[type='checkbox'] {
+	width: 1.1rem;
+	min-height: 0;
+	padding: 0;
+}
+
 textarea {
 	resize: vertical;
 }
