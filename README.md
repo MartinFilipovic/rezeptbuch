@@ -221,7 +221,7 @@ flowchart TD
   - Finden Testpersonen ohne Hilfe ein passendes Rezept (Suche, Filter)?
   - Sind Portionenrechner, Erfassen, Bearbeiten, Favoriten und Löschen verständlich?
   - Was fehlt der Zielgruppe noch (Input für Erweiterungen)?
-- **Vorgehen:** Moderierter Test mit der deployten Version; die Testpersonen lösten 6 Aufgaben, danach wurde mündlich Feedback nach dem Feedback Grid (gut / gestört / unklar / Ideen) eingeholt und vom Testleiter notiert. Beide Tests fanden vor Ort statt. TP1 testete auf dem Laptop, TP2 auf dem Handy. So wurden beide Ansichten geprüft. ✏️ TODO Martin: _[Thinking Aloud ja/nein]_
+- **Vorgehen:** Moderierter Test mit der deployten Version; die Testpersonen lösten 6 Aufgaben, danach wurde mündlich Feedback nach dem Feedback Grid (gut / gestört / unklar / Ideen) eingeholt und vom Testleiter notiert. Beide Tests fanden vor Ort statt. TP1 testete auf dem Laptop, TP2 auf dem Handy. So wurden beide Ansichten geprüft. TP1 dachte während des Tests laut (Thinking Aloud), TP2 nicht. Bei TP2 stützen sich die Beobachtungen deshalb vor allem auf das Verhalten und das Feedback danach.
 - **Stichprobe:** 2 Testpersonen (TP1, TP2), Durchführung am 16.12.2026.
   - **TP1:** 23 Jahre, Student/in an der ZHAW, besucht ebenfalls das Modul Prototyping, wohnt bei den Eltern, kocht ab und zu selber.
   - **TP2:** 22 Jahre, Student/in an der ZHAW, besucht ebenfalls das Modul Prototyping, wohnt bei den Eltern, kocht fast nie selber.
