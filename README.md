@@ -148,7 +148,19 @@ flowchart TD
     D -->|"Schritte abhaken, ⏱ Timer"| D
     D -->|"Löschen → Abbrechen"| D
 ```
-- **User Interface Design:** ✏️ TODO Martin: _[Screenshots der wichtigsten Screens mit kurzen Erläuterungen einfügen, z. B. in `docs/screenshots/`]_
+- **User Interface Design:** 
+  - **Übersicht:** Begrüssungsbereich mit Kennzahlen, Suche und Filter, Rezeptkarten mit Illustration, Kategorie-Etikett, Zeit und Preis pro Portion.
+
+    ![Übersicht Desktop](docs/screenshots/uebersicht.png)
+  - **Detailseite:** Kennzahlen oben, links Zutaten mit Portionenrechner, rechts die Zubereitung zum Abhaken.
+
+    ![Detailseite](docs/screenshots/portionenrechner.png)
+  - **Formular «Neues Rezept»:** in Abschnitte gegliedert (Grunddaten, Zutaten, Zubereitung), Pflichtfelder mit *.
+
+    ![Formular Neues Rezept](docs/screenshots/formular-neu.png)
+  - **Handy-Ansicht:** einspaltig, Filter untereinander, grosse Buttons.
+
+    ![Übersicht Handy](docs/screenshots/uebersicht-handy.png) ![Detailseite Handy](docs/screenshots/detail-handy.png)
 - **Designentscheidungen:**
   - **Mobile first:** Gekocht wird mit dem Handy in der Hand. Grosse Touch-Ziele (mind. 44 px), einspaltiges Layout auf kleinen Bildschirmen, kompakte Navigation.
   - **Kosten pro Portion statt Gesamtkosten** auf den Karten, weil Rezepte mit unterschiedlicher Portionenzahl sonst nicht vergleichbar sind.
@@ -252,42 +264,54 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Beschreibung & Nutzen:** Auf der Detailseite lässt sich die Portionenzahl mit +/− anpassen. Alle Zutatenmengen und die Kosten werden live umgerechnet und als gut lesbare Brüche (½, ¼, ⅓) angezeigt. Nutzen: Meal Prep und Kochen für die WG ohne Kopfrechnen.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt Anzeigen, Erfassen und Bearbeiten von Daten; die Umrechnung ist eine zusätzliche Funktion.
 - **Umsetzung:** Reine Funktionen `scaleAmount` und `formatAmount` in [`src/lib/recipes.ts`](src/lib/recipes.ts), UI in [`src/routes/rezepte/[id]/+page.svelte`](src/routes/rezepte/%5Bid%5D/+page.svelte) (`servings` als `$derived`-Wert, der überschrieben werden kann). Tests in [`src/lib/recipes.test.ts`](src/lib/recipes.test.ts).
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot Detailseite mit umgerechneten Mengen]_
+- **Nachweise:** Shakshuka von 2 auf 4 Portionen umgerechnet, mit Hinweis «Mengen umgerechnet von 2 auf 4 Portionen»:
+
+  ![Portionenrechner](docs/screenshots/portionenrechner.png)
 - **Bezug zur Evaluation:** Nein
 
 #### 4.1.2 Suche, Filter und Sortierung
 - **Beschreibung & Nutzen:** Volltextsuche über Titel, Beschreibung **und Zutaten**, Filter nach Kategorie, Favoriten, **maximalem Preis pro Portion** (bis 2/3/5 CHF) und **maximaler Zeit** (bis 15/30/45 Min.), Sortierung nach neueste/schnellste/günstigste (pro Portion)/Name. «Zurück zur Übersicht» behält Suche und Filter. Nutzen: Rezepte für vorhandene Zutaten und nach den Hauptkriterien der Zielgruppe (Zeit, Preis) finden.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt das Laden und Anzeigen; Suche, Filter und Sortierung gehen darüber hinaus.
 - **Umsetzung:** `listRecipes` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts) (parametrisierte SQL-Abfrage), Filterformular per GET in [`src/routes/+page.svelte`](src/routes/+page.svelte), letzte Übersicht in [`src/lib/list-state.svelte.ts`](src/lib/list-state.svelte.ts). Tests in [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts).
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot Übersicht mit Suchbegriff und Preisfilter]_
+- **Nachweise:** Suche «Tomaten» mit Filter «bis 2 CHF / Portion», 3 Treffer:
+
+  ![Suche und Preisfilter](docs/screenshots/suche-filter.png)
 - **Bezug zur Evaluation:** Teilweise. Suche und Kategorie-Filter wurden im Test gelobt. Preis- und Zeitfilter kamen danach dazu, weil «günstig und schnell» die Hauptkriterien der Zielgruppe sind; mit 20 statt 8 Beispielrezepten (F3) liefern die Filter auch mehr Treffer.
 
 #### 4.1.3 Favoriten
 - **Beschreibung & Nutzen:** Rezepte können mit einem Stern als Favorit markiert und über die Navigation «Favoriten» gesammelt angezeigt werden.
 - **Abgrenzung zum Mindestumfang:** Zusätzliche Funktion über Erfassen/Bearbeiten hinaus.
 - **Umsetzung:** Form Action `favorite` in [`src/routes/rezepte/[id]/+page.server.ts`](src/routes/rezepte/%5Bid%5D/+page.server.ts), `setFavorite` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts). Nach dem Test: Bestätigung «Zu deinen Favoriten hinzugefügt» mit Link «Favoriten ansehen».
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot mit Bestätigung]_
+- **Nachweise:** Bestätigung nach dem Klick auf «Favorit»:
+
+  ![Favorit Bestätigung](docs/screenshots/favorit-bestaetigung.png)
 - **Bezug zur Evaluation:** Ja. Die Favoriten wurden gelobt, TP2 fand die Favoriten-Liste aber erst nach einem Moment (F5, [#4](https://github.com/MartinFilipovic/rezeptbuch/issues/4)). Die Bestätigung mit Link löst das.
 
 #### 4.1.4 Kochmodus: Schritte abhaken und Timer
 - **Beschreibung & Nutzen:** Beim Kochen lassen sich die Zubereitungsschritte abhaken (durchgestrichen, Anzeige «2 von 5 erledigt»). Enthält ein Schritt eine Zeitangabe («10 Minuten köcheln», «5–7 Minuten»), erscheint ein Timer-Knopf; der Timer zählt herunter und meldet sich am Ende mit Signalton und Vibration. Nutzen: Man verliert am Herd nicht den Überblick und braucht keine separate Timer-App.
 - **Abgrenzung zum Mindestumfang:** Reine Zusatzfunktion für die Nutzung beim Kochen.
 - **Umsetzung:** `findStepMinutes` und `formatCountdown` in [`src/lib/recipes.ts`](src/lib/recipes.ts) (mit Tests), Komponente [`src/lib/components/StepTimer.svelte`](src/lib/components/StepTimer.svelte), Abhaken in [`src/routes/rezepte/[id]/+page.svelte`](src/routes/rezepte/%5Bid%5D/+page.svelte).
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot Detailseite mit abgehakten Schritten und laufendem Timer]_
+- **Nachweise:** Linsen-Dal mit 2 abgehakten Schritten («2 von 5 erledigt») und laufendem 20-Minuten-Timer:
+
+  ![Kochmodus](docs/screenshots/kochmodus.png)
 - **Bezug zur Evaluation:** Nein. Eigene Idee des Studierenden nach dem Test.
 
 #### 4.1.5 Foto-Upload
 - **Beschreibung & Nutzen:** Statt einer Bild-Adresse kann direkt ein Foto vom Handy oder Computer hochgeladen werden, mit Vorschau. Grosse Fotos werden im Browser auf höchstens 1200 px verkleinert. Beim Bearbeiten kann das Bild ersetzt oder entfernt werden.
 - **Abgrenzung zum Mindestumfang:** Datei-Upload und Bildspeicherung gehen über das Erfassen von Textdaten hinaus.
 - **Umsetzung:** Upload und Verkleinerung in [`src/lib/components/RecipeForm.svelte`](src/lib/components/RecipeForm.svelte), Prüfung und Speicherung in [`src/lib/server/images.ts`](src/lib/server/images.ts) (nur JPG/PNG/WebP, max. 3 MB), Auslieferung über [`src/routes/bilder/[id]/+server.ts`](src/routes/bilder/%5Bid%5D/+server.ts). Test in [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts).
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot Formular mit Fotovorschau und Rezeptkarte mit Foto]_
+- **Nachweise:** Formular «Bearbeiten» mit Vorschau eines hochgeladenen Testbilds:
+
+  ![Foto-Upload Vorschau](docs/screenshots/foto-upload-vorschau.png)
 - **Bezug zur Evaluation:** Ja. Beide Testpersonen vermissten Bilder (F2, [#2](https://github.com/MartinFilipovic/rezeptbuch/issues/2)).
 
 #### 4.1.6 Löschen rückgängig machen
 - **Beschreibung & Nutzen:** Nach dem Löschen erscheint «↶ Rückgängig». Gelöschte Rezepte lassen sich 24 Stunden lang wiederherstellen, danach werden sie endgültig entfernt. Die Bestätigung weist darauf hin, dass das Rezept für alle gelöscht wird.
 - **Abgrenzung zum Mindestumfang:** Der Mindestumfang verlangt kein Löschen und keine Wiederherstellung.
 - **Umsetzung:** Soft Delete mit Spalte `deleted_at`, Funktionen `deleteRecipe` und `restoreRecipe` in [`src/lib/server/recipes.ts`](src/lib/server/recipes.ts), Form Action `restore` in [`src/routes/+page.server.ts`](src/routes/+page.server.ts). Tests in [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts).
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot Meldung «wurde gelöscht» mit Rückgängig]_
+- **Nachweise:** Bestätigung vor dem Löschen und Meldung mit «↶ Rückgängig» danach:
+
+  ![Bestätigung Löschen](docs/screenshots/loeschen-bestaetigung.png) ![Meldung gelöscht mit Rückgängig](docs/screenshots/geloescht-rueckgaengig.png)
 - **Bezug zur Evaluation:** Ja. TP2 hatte «bisschen» Angst, aus Versehen zu löschen (F6, [#5](https://github.com/MartinFilipovic/rezeptbuch/issues/5)).
 
 #### 4.1.7 Illustrationen für die Beispielrezepte
@@ -298,7 +322,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
   - Die Beispielrezepte in [`src/lib/server/schema.ts`](src/lib/server/schema.ts) verweisen auf ihre Illustration. Bestehende Datenbanken erhalten die Illustrationen einmalig (`addSeedIllustrations`), aber nur für Beispielrezepte ohne eigenes Foto.
   - Bildbereich der Karten mit festem Seitenverhältnis, damit Fotos und Illustrationen gleich hoch sind. Alternativtext «Illustration: …» bzw. «Foto: …».
   - Test in [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts) (Illustrationen werden ergänzt, eigene Fotos bleiben).
-- **Nachweise:** Alle 20 Illustrationen: [`docs/screenshots/illustrationen-uebersicht.png`](docs/screenshots/illustrationen-uebersicht.png). ✏️ TODO Martin: _[Screenshot der Übersicht]_
+- **Nachweise:** Alle 20 Illustrationen: [`docs/screenshots/illustrationen-uebersicht.png`](docs/screenshots/illustrationen-uebersicht.png). Übersicht: ![Übersicht mit Illustrationen](docs/screenshots/uebersicht.png)
 - **Bezug zur Evaluation:** Nein. Eigener Wunsch des Studierenden nach dem Wechsel auf Vercel (23.12.2026): Das Design wirkte ohne Bilder «mager».
 
 #### 4.1.8 Design-Feinschliff der Übersicht
@@ -308,7 +332,9 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
   - **Stern auf jeder Karte:** Favoriten direkt in der Übersicht markieren oder entfernen, ohne das Rezept zu öffnen.
 - **Abgrenzung zum Mindestumfang:** Nicht verlangt.
 - **Umsetzung:** [`src/routes/+page.svelte`](src/routes/+page.svelte) (Begrüssungsbereich, Kennzahlen mit `$derived.by`, Stern als eigenes Formular neben dem Link, mit `use:enhance`, funktioniert auch ohne JavaScript), Action `favorite` in [`src/routes/+page.server.ts`](src/routes/+page.server.ts), Kategorie-Farben in [`src/app.css`](src/app.css) (Textkontrast geprüft, dunkle Schrift auf hellem Grund). Lokal geprüft auf Desktop und Handy, mit und ohne JavaScript.
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Übersicht mit Begrüssungsbereich]_
+- **Nachweise:** 
+
+  ![Übersicht mit Begrüssungsbereich](docs/screenshots/uebersicht.png)
 - **Bezug zur Evaluation:** Teilweise. Die Favoritenfunktion gefiel TP1 sehr (F5), der Stern macht sie schneller erreichbar. Der Rest ist ein eigener Wunsch nach dem Test (23.12.2026), weil die Seite «mager» wirkte.
 
 #### 4.1.9 Einkaufsliste
@@ -320,7 +346,9 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
   - Seite [`src/routes/einkaufsliste/+page.svelte`](src/routes/einkaufsliste/+page.svelte), Button auf der Rezeptseite, Link mit Zähler im Layout.
   - **Entscheid:** Die Einkaufsliste liegt bewusst nicht in der gemeinsamen Datenbank, sondern nur im eigenen Browser. Sonst würden alle (wie bei den Rezepten, siehe F1 in der Evaluation) dieselbe Liste sehen und sich gegenseitig Artikel abhaken. Ohne Benutzerkonten ist eine persönliche Liste nur so möglich.
   - Bekannte Grenze: Einzahl und Mehrzahl werden nicht zusammengezählt («Knoblauchzehe» und «Knoblauchzehen» erscheinen getrennt).
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot Einkaufsliste mit abgehakten Artikeln]_
+- **Nachweise:** Shakshuka und Linsen-Dal auf der Liste, 3 von 16 Artikeln abgehakt:
+
+  ![Einkaufsliste](docs/screenshots/einkaufsliste.png)
 - **Bezug zur Evaluation:** Nein, aber zur eigenen Recherche (3.1): Persona Jonas kocht für die WG und hat ein knappes Budget; mit der Liste kauft er genau die Mengen ein, die er für die gewählte Anzahl Personen braucht (HMW-Frage 3). Eigener Wunsch des Studierenden (23.12.2026).
 
 <!-- Weitere mögliche Erweiterungen: Nährwerte (Protein, kcal) pro Portion als Richtwerte (#3), «Was habe ich zuhause?» mit mehreren Zutaten, Wochenplaner, Benutzerkonten mit eigener Sammlung. -->
@@ -331,7 +359,9 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
 - **Beschreibung & Nutzen:** Unit- und Datenbanktests (Vitest mit In-Memory-Postgres) für Validierung, Umrechnung und alle Datenbankoperationen; `AGENTS.md` mit Projektkontext und Arbeitsregeln für KI-Agenten. Nutzen: Änderungen (auch durch KI) werden automatisch geprüft, Agenten arbeiten nach festen Konventionen.
 - **Abgrenzung zum Mindestumfang:** Tests und Agenten-Konfiguration sind nicht verlangt.
 - **Umsetzung:** [`src/lib/recipes.test.ts`](src/lib/recipes.test.ts), [`src/lib/server/recipes.test.ts`](src/lib/server/recipes.test.ts), [`AGENTS.md`](AGENTS.md). Ausführen mit `npm run test`.
-- **Nachweise:** ✏️ TODO Martin: _[Screenshot der Testausgabe «27 passed»]_
+- **Nachweise:** 
+
+  ![Testausgabe 27 passed](docs/screenshots/tests-27-passed.png)
 - **Bezug zur Evaluation:** Nein
 
 ## 5. Projektorganisation [Optional]
