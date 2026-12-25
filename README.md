@@ -351,7 +351,7 @@ Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erwe
   ![Einkaufsliste](docs/screenshots/einkaufsliste.png)
 - **Bezug zur Evaluation:** Nein, aber zur eigenen Recherche (3.1): Persona Jonas kocht für die WG und hat ein knappes Budget; mit der Liste kauft er genau die Mengen ein, die er für die gewählte Anzahl Personen braucht (HMW-Frage 3). Eigener Wunsch des Studierenden (23.12.2026).
 
-<!-- Weitere mögliche Erweiterungen: Nährwerte (Protein, kcal) pro Portion als Richtwerte (#3), «Was habe ich zuhause?» mit mehreren Zutaten, Wochenplaner, Benutzerkonten mit eigener Sammlung. -->
+<!-- Weitere mögliche Erweiterungen: Bildschirm im Kochmodus wach halten (Screen Wake Lock API, Idee des Studierenden vom 25.12.2026), Nährwerte (Protein, kcal) pro Portion als Richtwerte (#3), «Was habe ich zuhause?» mit mehreren Zutaten, Wochenplaner, Benutzerkonten mit eigener Sammlung. -->
 
 ### 4.2 Weitere Erweiterungen
 
