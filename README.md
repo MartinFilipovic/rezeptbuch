@@ -117,7 +117,17 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
 
 ### 3.3 Decide
 - **Gewählte Variante & Begründung:** ✏️ TODO Martin: _[Entscheidkriterien nennen]_
-- **End-to-End-Ablauf:** ✏️ TODO Martin: _[Beschreibung inkl. User Journey Map]_
+- **End-to-End-Ablauf:** Der Hauptablauf ist: Rezept finden → ansehen und Portionen wählen → Zutaten auf die Einkaufsliste → einkaufen → kochen. Eigene Rezepte erfasst man über «+ Neues Rezept». Die einzelnen Schritte zeigt das Ablaufdiagramm in [3.4](#34-prototype).
+  - **User Journey Map** (Persona Jonas, ein Kochabend in der WG; Entwurf mit KI auf Basis der Persona und der Kurzbefragung, siehe Kap. 6):
+
+    | Phase | Was macht Jonas? | Was denkt oder fühlt er? | Problem | Wie hilft die App? |
+    |---|---|---|---|---|
+    | 1. Hunger, keine Idee | Steht nach der Vorlesung vor dem Kühlschrank, die WG will mitessen | «Schon wieder Pasta?» – unmotiviert | Kocht immer dasselbe, keine Ideen | Übersicht mit Beispielrezepten und Kategorien gibt Ideen |
+    | 2. Rezept suchen | Sucht nach etwas Günstigem mit Reis, den er noch hat | «Hoffentlich nicht wieder 30 Minuten YouTube» – leicht gestresst | Online-Suche dauert lange, Preise fehlen | Suche nach Zutat, Filter nach Preis und Zeit, Preis pro Portion auf jeder Karte |
+    | 3. Rezept ansehen | Öffnet «Gebratener Reis mit Ei», stellt 4 Portionen ein | «Wie viel brauche ich für vier?» – unsicher | Mengen für mehrere Personen umrechnen ist mühsam | Portionenrechner rechnet Mengen und Kosten automatisch um |
+    | 4. Einkaufen | Setzt die Zutaten auf die Einkaufsliste und geht in die Migros | «Nur kaufen, was fehlt» – will sparen | Vergisst Zutaten oder kauft zu viel | Einkaufsliste mit genauen Mengen zum Abhaken |
+    | 5. Kochen | Kocht mit dem Handy in der Hand | «Bei welchem Schritt war ich?» – konzentriert | Verliert am Herd den Überblick | Schritte abhaken, Timer direkt beim Schritt |
+    | 6. Danach | Die WG fand es gut, er will es wieder kochen | Zufrieden, günstig gegessen | Gute Rezepte gehen sonst verloren | Als Favorit speichern oder eigenes Rezept erfassen |
 - **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Selbst in Figma erstellt, ohne KI-Funktionen. 4 verlinkte Screens für den Hauptablauf: Rezept finden, ansehen, erfassen und einkaufen.
 
   | Rezeptübersicht | Rezeptdetails | Neues Rezept | Einkaufsliste |
@@ -411,6 +421,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Design-Feinschliff der Übersicht (Kapitel 4.1.8) und Einkaufsliste (Kapitel 4.1.9) nach meinem Wunsch umgesetzt.
   - Illustrationen der 20 Beispielrezepte als SVG gezeichnet und eingebaut (Kapitel 4.1.7); den Stil habe ich anhand von 3 Beispielen ausgewählt.
   - Kapitel 3.1: Recherche mit Quellen (UZH/BFS, BLV) gesucht; meine Stichworte und die Kurzbefragung ins README übertragen und daraus die Erkenntnisse formuliert; Feedback zu meinen HMW-Fragen (die endgültige Formulierung habe ich gewählt).
+  - Kapitel 3.3: Entwurf der User Journey Map auf Basis meiner Persona Jonas und der Kurzbefragung (von mir geprüft).
   - Nicht mit KI: ✏️ TODO Martin _[z. B. Skizzen, Figma-Mockup (Vorgabe: ohne KI-Funktionen), Durchführung und Auswertung der Usability-Tests, …]_
 - **Eigene Leistung (Abgrenzung):** ✏️ TODO Martin: _[Themenwahl, Zielgruppe, Anforderungen, Recherche, Skizzen, Mockup, Evaluation, Review und Überarbeitung des Codes, …]_
 
