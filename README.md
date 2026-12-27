@@ -118,7 +118,15 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
 ### 3.3 Decide
 - **Gewählte Variante & Begründung:** ✏️ TODO Martin: _[Entscheidkriterien nennen]_
 - **End-to-End-Ablauf:** ✏️ TODO Martin: _[Beschreibung inkl. User Journey Map]_
-- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). ✏️ TODO Martin: _[Screenshots mit kurzen Beschreibungen]_
+- **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Selbst in Figma erstellt, ohne KI-Funktionen. 4 verlinkte Screens für den Hauptablauf: Rezept finden, ansehen, erfassen und einkaufen.
+
+  | Übersicht | Rezeptdetail | Neues Rezept | Einkaufsliste |
+  |---|---|---|---|
+  | ✏️ _[Bild folgt]_ | ✏️ _[Bild folgt]_ | ✏️ _[Bild folgt]_ | ✏️ _[Bild folgt]_ |
+  | ✏️ _[kurze Beschreibung]_ | ✏️ _[kurze Beschreibung]_ | ✏️ _[kurze Beschreibung]_ | ✏️ _[kurze Beschreibung]_ |
+
+  - **Verlinkungen (klickbar):** ✏️ TODO Martin: _[z. B. Rezeptkarte → Rezeptdetail, «+ Neu» → Neues Rezept, «Auf die Einkaufsliste» → Einkaufsliste, «Zurück» → Übersicht]_
+  - **Designentscheide:** ✏️ TODO Martin: _[eigene Begründungen, z. B. Mobile first, Art der Navigation, warum Filter unter der Suche, warum Einkaufsliste als 4. Screen]_
 
 ### 3.4 Prototype
 
