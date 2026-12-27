@@ -154,30 +154,23 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
 
 #### 3.4.1. Entwurf (Design)
 - **Informationsarchitektur:**
-  - Hauptnavigation (oben, immer sichtbar): «Rezepte» (Übersicht), «Favoriten» (gefilterte Übersicht), «+ Neues Rezept» (primäre Aktion, farbig hervorgehoben).
+  - Hauptnavigation (oben, immer sichtbar): «Rezepte» (Übersicht), «Favoriten» (gefilterte Übersicht), «Einkaufsliste», «+ Neues Rezept» (primäre Aktion, farbig hervorgehoben).
   - Übersicht → Detail → Bearbeiten; von jeder Unterseite führt ein «Zurück»-Link eine Ebene nach oben.
-  - Seiten: Übersicht `/`, Detail `/rezepte/[id]`, Erfassen `/rezepte/neu`, Bearbeiten `/rezepte/[id]/bearbeiten`.
+  - Seiten: Übersicht `/`, Detail `/rezepte/[id]`, Erfassen `/rezepte/neu`, Bearbeiten `/rezepte/[id]/bearbeiten`, Einkaufsliste `/einkaufsliste`.
   - Workflows des Prototyps:
 
 ```mermaid
-flowchart TD
-    U["Übersicht<br/>(Suche, Kategorie, Sortierung)"] -->|Rezept anklicken| D["Detailseite<br/>Zutaten, Zubereitung"]
-    U -->|"Favoriten (Navigation)"| F["Übersicht gefiltert:<br/>nur Favoriten"]
-    F -->|Rezept anklicken| D
-    U -->|"+ Neues Rezept"| N["Formular: Rezept erfassen"]
-    N -->|Speichern, Eingaben gültig| D
-    N -->|Eingaben ungültig| N
-    N -->|Abbrechen| U
-    D -->|"+ / − Portionen"| D
-    D -->|"☆ Favorit"| D
-    D -->|Bearbeiten| E["Formular: Rezept bearbeiten"]
+flowchart LR
+    U["Übersicht<br/>Suche und Filter"] -->|Rezept anklicken| D["Rezeptdetail"]
+    U -->|"+ Neues Rezept"| N["Rezept erfassen"]
+    N -->|Speichern| D
+    D -->|Bearbeiten| E["Rezept bearbeiten"]
     E -->|Speichern| D
-    E -->|Abbrechen| D
-    D -->|"Löschen → Bestätigen"| U
-    U -->|"↶ Rückgängig (24 h)"| D
-    D -->|"Schritte abhaken, ⏱ Timer"| D
-    D -->|"Löschen → Abbrechen"| D
+    D -->|"Auf die Einkaufsliste"| L["Einkaufsliste"]
+    D -->|Löschen| U
 ```
+
+  Innerhalb der Detailseite: Portionen anpassen, als Favorit markieren, Schritte abhaken und Timer starten. Über die Navigation oben erreicht man jederzeit Rezepte, Favoriten, Einkaufsliste und «+ Neues Rezept»; «Zurück» führt eine Ebene nach oben. Nach dem Löschen kann man es 24 Stunden lang rückgängig machen.
 - **User Interface Design:** 
   - **Übersicht:** Begrüssungsbereich mit Kennzahlen, Suche und Filter, Rezeptkarten mit Illustration, Kategorie-Etikett, Zeit und Preis pro Portion.
 
