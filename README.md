@@ -116,7 +116,13 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
 - **Skizzen:** ✏️ TODO Martin: _[Eigene Skizzen mehrerer Varianten (z. B. Kartenübersicht vs. Liste, Formular auf einer Seite vs. Schritt-für-Schritt-Assistent); Unterschiede kurz dokumentieren.]_
 
 ### 3.3 Decide
-- **Gewählte Variante & Begründung:** ✏️ TODO Martin: _[Entscheidkriterien nennen]_
+- **Gewählte Variante & Begründung:** Gewählt habe ich die Variante, die im Mockup unten umgesetzt ist: eine Desktop-Ansicht mit der Navigation oben, mit Suche und Filtern direkt über den Rezeptkarten und mit der Einkaufsliste als eigenem Screen. ✏️ TODO Martin (nach den Skizzen): _[kurz nennen, welche anderen Varianten es gab und warum sie verworfen wurden]_
+  - **Entscheidkriterien:**
+    - **Schnell ein Rezept finden:** In der Kurzbefragung suchten die Studierenden oft lange auf YouTube oder kochten immer dasselbe. Deshalb sind Suche und Filter (Kategorie, Preis, Zeit) gleich oben.
+    - **Budget sichtbar machen:** Der Preis pro Portion steht auf jeder Rezeptkarte, und die Einkaufsliste hilft, nur das Nötige zu kaufen (Persona Jonas, HMW-Frage zum Budget).
+    - **Mengen ohne Rechnen:** Der Portionenrechner auf der Detailseite rechnet die Zutaten für mehrere Personen um (Problem von Jonas in der WG).
+    - **Einfache Bedienung:** Die Navigation ist auf jedem Screen gleich und das Design schlicht, damit man sich ohne Erklärung zurechtfindet.
+    - **Machbar im Zeitrahmen:** Die Variante ist mit wenigen Seiten umsetzbar, da ich das Projekt allein mache.
 - **End-to-End-Ablauf:** Der Hauptablauf ist: Rezept finden → ansehen und Portionen wählen → Zutaten auf die Einkaufsliste → einkaufen → kochen. Eigene Rezepte erfasst man über «+ Neues Rezept». Die einzelnen Schritte zeigt das Ablaufdiagramm in [3.4](#34-prototype).
   - **User Journey Map** (Persona Jonas, ein Kochabend in der WG; Entwurf mit KI auf Basis der Persona und der Kurzbefragung, siehe Kap. 6):
 
