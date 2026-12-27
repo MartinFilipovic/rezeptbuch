@@ -127,9 +127,18 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
 
   Die Rezeptkarte ist als wiederverwendbare Komponente («Rezeptkarte / Wireframe») angelegt.
 
-  - **Verlinkungen (klickbar):** Navigation oben auf jedem Screen (Rezepte, Einkaufsliste, + Neues Rezept), «← Zurück zur Übersicht», «Auf die Einkaufsliste» → Einkaufsliste. ✏️ TODO Martin: _[prüfen und ergänzen, z. B. Rezeptkarte → Rezeptdetails]_
+  - **Verlinkungen (klickbar):**
+    - Klick auf die erste Rezeptkarte öffnet die Rezeptdetails.
+    - «+ Neues Rezept» öffnet das Formular; «Rezept speichern» und «Abbrechen» führen zurück zur Übersicht.
+    - «Auf die Einkaufsliste» öffnet die Einkaufsliste.
+    - Über die Navigation oben (Rezepte, Einkaufsliste, Neues Rezept) und «← Zurück zur Übersicht» wechselt man zwischen den Hauptseiten.
   - **Abweichungen der App vom Mockup:** In der App kamen später u. a. Preis- und Zeitfilter, Favoriten, Kochmodus mit Timer, Illustrationen und die Handy-Ansicht dazu (siehe Kapitel 4).
-  - **Designentscheide:** ✏️ TODO Martin: _[eigene Begründungen, z. B. Mobile first, Art der Navigation, warum Filter unter der Suche, warum Einkaufsliste als 4. Screen]_
+  - **Designentscheide:**
+    - **Navigation oben:** auf jedem Screen gleich, für eine einheitliche Orientierung und schnellen Zugriff auf die wichtigsten Funktionen.
+    - **Desktop-Ansicht:** mehr Platz für Rezeptkarten, Zutaten und Formulare, dadurch bessere Übersicht. (Die App wurde später zusätzlich für das Handy optimiert.)
+    - **Suche und Filter oben:** Rezepte schnell finden, ohne lange scrollen zu müssen.
+    - **Einkaufsliste als 4. Screen:** erleichtert die Einkaufsplanung und hilft, unnötige Einkäufe zu vermeiden (passt zu Persona Jonas und zur HMW-Frage zum Budget).
+    - **Schlichtes Design:** Fokus auf Benutzerfreundlichkeit und Funktion statt auf visuelle Details; Bildplatzhalter zeigen, wo später Bilder hinkommen.
 
 ### 3.4 Prototype
 
