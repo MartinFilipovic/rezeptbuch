@@ -12,7 +12,7 @@
 | Aktuelle App | https://rezeptbuch-nu.vercel.app (seit 23.12.2026 auf Vercel, siehe «Probleme und Lösungen» in [3.4.2](#342-umsetzung-technik)) |
 | Getestete Version | https://rezeptbuch-martin.netlify.app (Stand 16.12.2026, bleibt online, solange das Netlify-Kontingent reicht) – Tag [`v0.1-usability-test`](https://github.com/MartinFilipovic/rezeptbuch/releases/tag/v0.1-usability-test). Der App-Code entspricht dem getesteten Commit [`7ca42b2`](https://github.com/MartinFilipovic/rezeptbuch/commit/7ca42b23326f4b37b5d1bc8460b9c3007274b7d0); danach wurde bis zum Tag nur die Dokumentation ergänzt. |
 | Testzugänge | Nicht erforderlich (keine Anmeldung) |
-| Figma / Referenz-Mockup | ✏️ TODO Martin: _[Direkter Link zum eigenen Figma-Mockup]_ |
+| Figma / Referenz-Mockup | [Figma-Datei mit 4 verlinkten Screens](https://www.figma.com/design/9pSpULTlFUKCo4f8uDAeeU/Ohne-Namen?node-id=0-1) (abspielen mit ▶ oben rechts) |
 | Weitere Artefakte [Optional] | _[Links, z. B. User Journey Map oder Projektboard]_ |
 
 > **Zugriff:** Stellt sicher, dass alle Dozierenden auf das Repository, die App und die verlinkten Artefakte zugreifen können.
@@ -120,12 +120,15 @@ Die Artefakte zu Understand, Sketch und Decide wurden im Dezember 2026 erstellt,
 - **End-to-End-Ablauf:** ✏️ TODO Martin: _[Beschreibung inkl. User Journey Map]_
 - **Mockup:** Link siehe «Figma / Referenz-Mockup» in der [Projektübersicht](#projektübersicht--zugänge). Selbst in Figma erstellt, ohne KI-Funktionen. 4 verlinkte Screens für den Hauptablauf: Rezept finden, ansehen, erfassen und einkaufen.
 
-  | Übersicht | Rezeptdetail | Neues Rezept | Einkaufsliste |
+  | Rezeptübersicht | Rezeptdetails | Neues Rezept | Einkaufsliste |
   |---|---|---|---|
-  | ✏️ _[Bild folgt]_ | ✏️ _[Bild folgt]_ | ✏️ _[Bild folgt]_ | ✏️ _[Bild folgt]_ |
-  | ✏️ _[kurze Beschreibung]_ | ✏️ _[kurze Beschreibung]_ | ✏️ _[kurze Beschreibung]_ | ✏️ _[kurze Beschreibung]_ |
+  | <img src="docs/mockup/01-rezeptuebersicht.png" width="200"> | <img src="docs/mockup/02-rezeptdetails.png" width="200"> | <img src="docs/mockup/03-neues-rezept.png" width="200"> | <img src="docs/mockup/04-einkaufsliste.png" width="200"> |
+  | Titel «Günstig & schnell kochen», Suche mit Kategorie und Sortierung, Rezeptkarten mit Bildplatzhalter, Kategorie, Zeit und Preis pro Portion | Kennzahlen oben, Button «Auf die Einkaufsliste», Zutaten mit Portionen +/−, Zubereitung in Schritten, Gesamtkosten | Formular in Abschnitten (Grunddaten, Zutaten, Zubereitung), Pflichtfelder mit *, «+ Zutat hinzufügen» | Zutaten des gewählten Rezepts zum Abhaken, geschätzte Kosten, «Weitere Rezepte ansehen» |
 
-  - **Verlinkungen (klickbar):** ✏️ TODO Martin: _[z. B. Rezeptkarte → Rezeptdetail, «+ Neu» → Neues Rezept, «Auf die Einkaufsliste» → Einkaufsliste, «Zurück» → Übersicht]_
+  Die Rezeptkarte ist als wiederverwendbare Komponente («Rezeptkarte / Wireframe») angelegt.
+
+  - **Verlinkungen (klickbar):** Navigation oben auf jedem Screen (Rezepte, Einkaufsliste, + Neues Rezept), «← Zurück zur Übersicht», «Auf die Einkaufsliste» → Einkaufsliste. ✏️ TODO Martin: _[prüfen und ergänzen, z. B. Rezeptkarte → Rezeptdetails]_
+  - **Abweichungen der App vom Mockup:** In der App kamen später u. a. Preis- und Zeitfilter, Favoriten, Kochmodus mit Timer, Illustrationen und die Handy-Ansicht dazu (siehe Kapitel 4).
   - **Designentscheide:** ✏️ TODO Martin: _[eigene Begründungen, z. B. Mobile first, Art der Navigation, warum Filter unter der Suche, warum Einkaufsliste als 4. Screen]_
 
 ### 3.4 Prototype
