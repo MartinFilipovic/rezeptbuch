@@ -421,7 +421,6 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Illustrationen der 20 Beispielrezepte als SVG gezeichnet und eingebaut (Kapitel 4.1.7); den Stil habe ich anhand von 3 Beispielen ausgewählt.
   - Kapitel 3.1: Recherche mit Quellen (UZH/BFS, BLV) gesucht; meine Stichworte und die Kurzbefragung ins README übertragen und daraus die Erkenntnisse formuliert; Feedback zu meinen HMW-Fragen (die endgültige Formulierung habe ich gewählt).
   - Kapitel 3.3: Entwurf der User Journey Map auf Basis meiner Persona Jonas und der Kurzbefragung (von mir geprüft).
-  - Figma-Mockup: Screens, Layout und Verlinkungen habe ich von Hand gestaltet; nur die Ebenen (Layer) habe ich mit der KI-Funktion von Figma benennen lassen.
   - Nicht mit KI: ✏️ TODO Martin _[z. B. Skizzen, Figma-Mockup (Vorgabe: ohne KI-Funktionen), Durchführung und Auswertung der Usability-Tests, …]_
 - **Eigene Leistung (Abgrenzung):** ✏️ TODO Martin: _[Themenwahl, Zielgruppe, Anforderungen, Recherche, Skizzen, Mockup, Evaluation, Review und Überarbeitung des Codes, …]_
 
